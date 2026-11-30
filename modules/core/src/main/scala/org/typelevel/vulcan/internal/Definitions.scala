@@ -21,7 +21,7 @@ private[vulcan] final class Definitions(writerSchema: Schema) {
   private lazy val definitions: collection.Map[String, Schema.Named] =
     SchemaNames.definitions(writerSchema)
 
-  private val decoders: mutable.Map[(Codec[_], String), Definitions.Reference[_]] =
+  private val decoders: mutable.Map[(Codec[_], String), Definitions.DecoderReference[_]] =
     mutable.Map.empty
 
   def get(fullName: String): Option[Schema.Named] =
@@ -35,10 +35,10 @@ private[vulcan] final class Definitions(writerSchema: Schema) {
   def decoder[A](codec: Codec[A], named: Schema.Named)(resolve: => Decoder[A]): Decoder[A] =
     decoders.get((codec, named.fullName)) match {
       case Some(reference) =>
-        reference.asInstanceOf[Definitions.Reference[A]].resolved
+        reference.asInstanceOf[Definitions.DecoderReference[A]].resolved
 
       case None =>
-        val reference = new Definitions.Reference[A]
+        val reference = new Definitions.DecoderReference[A]
         decoders.update((codec, named.fullName), reference)
         val decoder = resolve
         reference.decoder = decoder
@@ -86,7 +86,7 @@ private[vulcan] final class Definitions(writerSchema: Schema) {
 private object Definitions {
 
   /** A decoder, which is being resolved if references are recursive. */
-  private final class Reference[A] extends Decoder[A] {
+  private final class DecoderReference[A] extends Decoder[A] {
     var decoder: Decoder[A] =
       null
 
