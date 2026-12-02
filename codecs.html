@@ -11,8 +11,8 @@
   <meta name="author" content="Viktor Rudebeck"/>
   
   
-  <meta name="description" content="Functional Avro encodings for Scala using the official Apache Avro library."/>
-  <meta property="og:description" content="Functional Avro encodings for Scala using the official Apache Avro library."/>
+  <meta name="description" content="Functional Avro encodings for Scala on the JVM, Scala.js, and Scala Native."/>
+  <meta property="og:description" content="Functional Avro encodings for Scala on the JVM, Scala.js, and Scala Native."/>
   
   <meta name="theme-color" content="#2a1b12"/>
   <meta property="og:type" content="website"/>
@@ -46,14 +46,14 @@
     <header id="top-bar" class="light-inverted dark-inverted">
 
   <div class="row">
-    <a id="nav-icon">
+    <button id="nav-icon" type="button" aria-label="Navigation" aria-controls="sidebar" aria-expanded="false">
       <i class="icofont-laika navigationMenu" title="Navigation">&#xefa2;</i>
-    </a>
-    
+    </button>
+
     
   </div>
 
-  <a class="icon-link svg-link home-link" href="index.html"><span><svg xmlns="http://www.w3.org/2000/svg" width="433" height="500" viewBox="0 0 433.013 500" role="img" aria-labelledby="vulcan-logo-title">
+  <a class="icon-link svg-link home-link" href="index.html"><span><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="433" height="500" viewBox="0 0 433.013 500" role="img" aria-labelledby="vulcan-logo-title">
   <title id="vulcan-logo-title">Vulcan</title>
   <polygon points="216.506,0 433.013,125 433.013,375 216.506,500 0,375 0,125" fill="#F6BD5C"/>
   <g transform="translate(0 -26)">
@@ -70,45 +70,88 @@
 
   <div class="row links">
     
-    <a class="icon-link svg-link" href="api/vulcan/"><span class="api" title="API Documentation"><svg class="svg-icon" width="100%" height="100%" viewBox="0 0 16 16" version="1.1" xmlns="http://www.w3.org/2000/svg">
+    <a class="icon-link svg-link" href="api/org/typelevel/vulcan.html"><span class="api" title="API Documentation"><svg class="svg-icon" width="100%" height="100%" viewBox="0 0 16 16" version="1.1" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <!--
+    Bootstrap Icons (https://icons.getbootstrap.com/)
+    Copyright 2019-2024 The Bootstrap Authors
+    Licensed under MIT (https://github.com/twbs/icons/blob/main/LICENSE)
+  -->
   <g class="svg-shape">
     <path d="M9.293 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V4.707A1 1 0 0 0 13.707 4L10 .293A1 1 0 0 0 9.293 0M9.5 3.5v-2l3 3h-2a1 1 0 0 1-1-1M6.646 7.646a.5.5 0 1 1 .708.708L5.707 10l1.647 1.646a.5.5 0 0 1-.708.708l-2-2a.5.5 0 0 1 0-.708zm2.708 0 2 2a.5.5 0 0 1 0 .708l-2 2a.5.5 0 0 1-.708-.708L10.293 10 8.646 8.354a.5.5 0 1 1 .708-.708"/>
   </g>
 </svg></span></a>
     
-    <a class="icon-link svg-link" href="https://github.com/typelevel/vulcan"><span class="github" title="GitHub"><svg class="svg-icon" width="100%" height="100%" viewBox="0 0 100 100" version="1.1" xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;">
+    <a class="icon-link svg-link" href="https://github.com/typelevel/vulcan"><span class="github" title="GitHub"><svg class="svg-icon" width="100%" height="100%" viewBox="0 0 16 16" version="1.1" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <!--
+    Bootstrap Icons (https://icons.getbootstrap.com/)
+    Copyright 2019-2024 The Bootstrap Authors
+    Licensed under MIT (https://github.com/twbs/icons/blob/main/LICENSE)
+  -->
   <g class="svg-shape">
-    <path d="M49.995,1c-27.609,-0 -49.995,22.386 -49.995,50.002c-0,22.09 14.325,40.83 34.194,47.444c2.501,0.458 3.413,-1.086 3.413,-2.412c0,-1.185 -0.043,-4.331 -0.067,-8.503c-13.908,3.021 -16.843,-6.704 -16.843,-6.704c-2.274,-5.773 -5.552,-7.311 -5.552,-7.311c-4.54,-3.103 0.344,-3.042 0.344,-3.042c5.018,0.356 7.658,5.154 7.658,5.154c4.46,7.64 11.704,5.433 14.552,4.156c0.454,-3.232 1.744,-5.436 3.174,-6.685c-11.102,-1.262 -22.775,-5.553 -22.775,-24.713c-0,-5.457 1.949,-9.92 5.147,-13.416c-0.516,-1.265 -2.231,-6.348 0.488,-13.233c0,0 4.199,-1.344 13.751,5.126c3.988,-1.108 8.266,-1.663 12.518,-1.682c4.245,0.019 8.523,0.574 12.517,1.682c9.546,-6.47 13.736,-5.126 13.736,-5.126c2.728,6.885 1.013,11.968 0.497,13.233c3.204,3.496 5.141,7.959 5.141,13.416c0,19.209 -11.691,23.436 -22.83,24.673c1.795,1.544 3.394,4.595 3.394,9.26c0,6.682 -0.061,12.076 -0.061,13.715c0,1.338 0.899,2.894 3.438,2.406c19.853,-6.627 34.166,-25.354 34.166,-47.438c-0,-27.616 -22.389,-50.002 -50.005,-50.002"/>
+    <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/>
   </g>
 </svg></span></a>
     
-    <a class="icon-link svg-link" href="https://discord.gg/Q8KBnyC776"><span class="discord" title="Discord"><svg class="svg-icon" width="100%" height="100%" viewBox="0 0 16 16" version="1.1" xmlns="http://www.w3.org/2000/svg">
+    <a class="icon-link svg-link" href="https://discord.gg/Q8KBnyC776"><span class="discord" title="Discord"><svg class="svg-icon" width="100%" height="100%" viewBox="0 0 16 16" version="1.1" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <!--
+    Bootstrap Icons (https://icons.getbootstrap.com/)
+    Copyright 2019-2024 The Bootstrap Authors
+    Licensed under MIT (https://github.com/twbs/icons/blob/main/LICENSE)
+  -->
   <g class="svg-shape">
     <path d="M13.545 2.907a13.2 13.2 0 0 0-3.257-1.011.05.05 0 0 0-.052.025c-.141.25-.297.577-.406.833a12.2 12.2 0 0 0-3.658 0 8 8 0 0 0-.412-.833.05.05 0 0 0-.052-.025c-1.125.194-2.22.534-3.257 1.011a.04.04 0 0 0-.021.018C.356 6.024-.213 9.047.066 12.032q.003.022.021.037a13.3 13.3 0 0 0 3.995 2.02.05.05 0 0 0 .056-.019q.463-.63.818-1.329a.05.05 0 0 0-.01-.059l-.018-.011a9 9 0 0 1-1.248-.595.05.05 0 0 1-.02-.066l.015-.019q.127-.095.248-.195a.05.05 0 0 1 .051-.007c2.619 1.196 5.454 1.196 8.041 0a.05.05 0 0 1 .053.007q.121.1.248.195a.05.05 0 0 1-.004.085 8 8 0 0 1-1.249.594.05.05 0 0 0-.03.03.05.05 0 0 0 .003.041c.24.465.515.909.817 1.329a.05.05 0 0 0 .056.019 13.2 13.2 0 0 0 4.001-2.02.05.05 0 0 0 .021-.037c.334-3.451-.559-6.449-2.366-9.106a.03.03 0 0 0-.02-.019m-8.198 7.307c-.789 0-1.438-.724-1.438-1.612s.637-1.613 1.438-1.613c.807 0 1.45.73 1.438 1.613 0 .888-.637 1.612-1.438 1.612m5.316 0c-.788 0-1.438-.724-1.438-1.612s.637-1.613 1.438-1.613c.807 0 1.451.73 1.438 1.613 0 .888-.631 1.612-1.438 1.612"/>
   </g>
 </svg></span></a>
     
-  </div>  
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const navIcon = document.getElementById("nav-icon");
+      const sidebar = document.getElementById("sidebar");
+      if (navIcon && sidebar) {
+        new MutationObserver(() => {
+          navIcon.setAttribute("aria-expanded", sidebar.classList.contains("nav-open"));
+        }).observe(sidebar, { attributeFilter: ["class"] });
+      }
+    });
+  </script>
 
 </header>
+
     
     <nav id="sidebar">
 
   <div class="row">
     
-    <a class="icon-link svg-link" href="api/vulcan/"><span class="api" title="API Documentation"><svg class="svg-icon" width="100%" height="100%" viewBox="0 0 16 16" version="1.1" xmlns="http://www.w3.org/2000/svg">
+    <a class="icon-link svg-link" href="api/org/typelevel/vulcan.html"><span class="api" title="API Documentation"><svg class="svg-icon" width="100%" height="100%" viewBox="0 0 16 16" version="1.1" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <!--
+    Bootstrap Icons (https://icons.getbootstrap.com/)
+    Copyright 2019-2024 The Bootstrap Authors
+    Licensed under MIT (https://github.com/twbs/icons/blob/main/LICENSE)
+  -->
   <g class="svg-shape">
     <path d="M9.293 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V4.707A1 1 0 0 0 13.707 4L10 .293A1 1 0 0 0 9.293 0M9.5 3.5v-2l3 3h-2a1 1 0 0 1-1-1M6.646 7.646a.5.5 0 1 1 .708.708L5.707 10l1.647 1.646a.5.5 0 0 1-.708.708l-2-2a.5.5 0 0 1 0-.708zm2.708 0 2 2a.5.5 0 0 1 0 .708l-2 2a.5.5 0 0 1-.708-.708L10.293 10 8.646 8.354a.5.5 0 1 1 .708-.708"/>
   </g>
 </svg></span></a>
     
-    <a class="icon-link svg-link" href="https://github.com/typelevel/vulcan"><span class="github" title="GitHub"><svg class="svg-icon" width="100%" height="100%" viewBox="0 0 100 100" version="1.1" xmlns="http://www.w3.org/2000/svg" xml:space="preserve" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;">
+    <a class="icon-link svg-link" href="https://github.com/typelevel/vulcan"><span class="github" title="GitHub"><svg class="svg-icon" width="100%" height="100%" viewBox="0 0 16 16" version="1.1" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <!--
+    Bootstrap Icons (https://icons.getbootstrap.com/)
+    Copyright 2019-2024 The Bootstrap Authors
+    Licensed under MIT (https://github.com/twbs/icons/blob/main/LICENSE)
+  -->
   <g class="svg-shape">
-    <path d="M49.995,1c-27.609,-0 -49.995,22.386 -49.995,50.002c-0,22.09 14.325,40.83 34.194,47.444c2.501,0.458 3.413,-1.086 3.413,-2.412c0,-1.185 -0.043,-4.331 -0.067,-8.503c-13.908,3.021 -16.843,-6.704 -16.843,-6.704c-2.274,-5.773 -5.552,-7.311 -5.552,-7.311c-4.54,-3.103 0.344,-3.042 0.344,-3.042c5.018,0.356 7.658,5.154 7.658,5.154c4.46,7.64 11.704,5.433 14.552,4.156c0.454,-3.232 1.744,-5.436 3.174,-6.685c-11.102,-1.262 -22.775,-5.553 -22.775,-24.713c-0,-5.457 1.949,-9.92 5.147,-13.416c-0.516,-1.265 -2.231,-6.348 0.488,-13.233c0,0 4.199,-1.344 13.751,5.126c3.988,-1.108 8.266,-1.663 12.518,-1.682c4.245,0.019 8.523,0.574 12.517,1.682c9.546,-6.47 13.736,-5.126 13.736,-5.126c2.728,6.885 1.013,11.968 0.497,13.233c3.204,3.496 5.141,7.959 5.141,13.416c0,19.209 -11.691,23.436 -22.83,24.673c1.795,1.544 3.394,4.595 3.394,9.26c0,6.682 -0.061,12.076 -0.061,13.715c0,1.338 0.899,2.894 3.438,2.406c19.853,-6.627 34.166,-25.354 34.166,-47.438c-0,-27.616 -22.389,-50.002 -50.005,-50.002"/>
+    <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/>
   </g>
 </svg></span></a>
     
-    <a class="icon-link svg-link" href="https://discord.gg/Q8KBnyC776"><span class="discord" title="Discord"><svg class="svg-icon" width="100%" height="100%" viewBox="0 0 16 16" version="1.1" xmlns="http://www.w3.org/2000/svg">
+    <a class="icon-link svg-link" href="https://discord.gg/Q8KBnyC776"><span class="discord" title="Discord"><svg class="svg-icon" width="100%" height="100%" viewBox="0 0 16 16" version="1.1" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <!--
+    Bootstrap Icons (https://icons.getbootstrap.com/)
+    Copyright 2019-2024 The Bootstrap Authors
+    Licensed under MIT (https://github.com/twbs/icons/blob/main/LICENSE)
+  -->
   <g class="svg-shape">
     <path d="M13.545 2.907a13.2 13.2 0 0 0-3.257-1.011.05.05 0 0 0-.052.025c-.141.25-.297.577-.406.833a12.2 12.2 0 0 0-3.658 0 8 8 0 0 0-.412-.833.05.05 0 0 0-.052-.025c-1.125.194-2.22.534-3.257 1.011a.04.04 0 0 0-.021.018C.356 6.024-.213 9.047.066 12.032q.003.022.021.037a13.3 13.3 0 0 0 3.995 2.02.05.05 0 0 0 .056-.019q.463-.63.818-1.329a.05.05 0 0 0-.01-.059l-.018-.011a9 9 0 0 1-1.248-.595.05.05 0 0 1-.02-.066l.015-.019q.127-.095.248-.195a.05.05 0 0 1 .051-.007c2.619 1.196 5.454 1.196 8.041 0a.05.05 0 0 1 .053.007q.121.1.248.195a.05.05 0 0 1-.004.085 8 8 0 0 1-1.249.594.05.05 0 0 0-.03.03.05.05 0 0 0 .003.041c.24.465.515.909.817 1.329a.05.05 0 0 0 .056.019 13.2 13.2 0 0 0 4.001-2.02.05.05 0 0 0 .021-.037c.334-3.451-.559-6.449-2.366-9.106a.03.03 0 0 0-.02-.019m-8.198 7.307c-.789 0-1.438-.724-1.438-1.612s.637-1.613 1.438-1.613c.807 0 1.45.73 1.438 1.613 0 .888-.637 1.612-1.438 1.612m5.316 0c-.788 0-1.438-.724-1.438-1.612s.637-1.613 1.438-1.613c.807 0 1.451.73 1.438 1.613 0 .888-.631 1.612-1.438 1.612"/>
   </g>
@@ -138,115 +181,78 @@
     <li class="level1 nav-leaf"><a href="#enumerations">Enumerations</a></li>
     <li class="level1 nav-leaf"><a href="#fixed">Fixed</a></li>
     <li class="level1 nav-leaf"><a href="#records">Records</a></li>
+    <li class="level1 nav-leaf"><a href="#recursive-types">Recursive Types</a></li>
     <li class="level1 nav-leaf"><a href="#unions">Unions</a></li>
   </ul>
 
-  <p class="footer"><a href="https://github.com/typelevel/vulcan/tree/series/1.x/docs/codecs.md"><i class="icofont-laika edit" title="Edit">&#xef10;</i>Source for this page</a></p>
+  <p class="footer"><a href="https://github.com/typelevel/vulcan/tree/main/docs/codecs.md"><i class="icofont-laika edit" title="Edit">&#xef10;</i>Source for this page</a></p>
 </nav>
 
 
       <main class="content">
 
         <h1 id="codecs" class="title">Codecs</h1>
-        <p><a class="api" href="api/vulcan/Codec.html">Codec</a> is the central concept in the library. <a class="api" href="api/vulcan/Codec.html">Codec</a>s represent an Avro <code>schema</code>, together with an <code>encode</code> and <code>decode</code> function for converting between Scala types and types recognized by the Apache Avro library. There are default <a class="api" href="api/vulcan/Codec.html">Codec</a>s defined for many standard library types. For example, we can check what the default <code>Option[Instant]</code> encoding is by asking for a <a class="api" href="api/vulcan/Codec.html">Codec</a> instance.</p>
-        <pre><code class="nohighlight"><span class="keyword">import</span><span> </span><span class="identifier">java</span><span>.</span><span class="identifier">time</span><span>.</span><span class="type-name">Instant</span><span>
-</span><span class="keyword">import</span><span> </span><span class="identifier">vulcan</span><span>.</span><span class="type-name">Codec</span><span>
+        <p><a class="api" href="api/org/typelevel/vulcan/Codec.html">Codec</a> is the central concept in the library. <a class="api" href="api/org/typelevel/vulcan/Codec.html">Codec</a>s represent an Avro <code>schema</code>, together with encoders and decoders for converting between Scala types and Avro. There are default <a class="api" href="api/org/typelevel/vulcan/Codec.html">Codec</a>s defined for many standard library types. For example, we can check what the default <code>Option[Instant]</code> encoding is by asking for a <a class="api" href="api/org/typelevel/vulcan/Codec.html">Codec</a> instance.</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">import</span><span> </span><span class="identifier">java</span><span>.</span><span class="identifier">time</span><span>.</span><span class="type-name">Instant</span><span>
+</span><span class="keyword">import</span><span> </span><span class="identifier">org</span><span>.</span><span class="identifier">typelevel</span><span>.</span><span class="identifier">vulcan</span><span>.</span><span class="type-name">Codec</span><span>
 
 </span><span class="type-name">Codec</span><span>[</span><span class="type-name">Option</span><span>[</span><span class="type-name">Instant</span><span>]]
-</span><span class="comment">// res1: Codec[Option[Instant]] = WithTypeName(
-//   codec = Validated(
-//     codec = OptionCodec(
-//       codec = WithTypeName(
-//         codec = Validated(
-//           codec = WithLogicalType(
-//             codec = Validated(
-//               codec = ImapErrors(
-//                 codec = Codec(&quot;long&quot;),
-//                 f = vulcan.Codec$WithValidSchema$$Lambda/0x00007fe86de63a08@794d8aaa,
-//                 g = vulcan.Codec$WithValidSchema$$Lambda/0x00007fe86de63dd8@5ec67d0b
-//               ),
-//               validSchema = &quot;long&quot;
-//             ),
-//             logicalType = org.apache.avro.LogicalTypes$TimestampMillis@18041c8
-//           ),
-//           validSchema = {&quot;type&quot;:&quot;long&quot;,&quot;logicalType&quot;:&quot;timestamp-millis&quot;}
-//         ),
-//         typeName = &quot;Instant&quot;
-//       )
-//     ),
-//     validSchema = [&quot;null&quot;,{&quot;type&quot;:&quot;long&quot;,&quot;logicalType&quot;:&quot;timestamp-millis&quot;}]
-//   ),
-//   typeName = &quot;Option&quot;
-// )</span></code></pre>
-        <p>In some cases, it&#39;s not possible to generate Avro schemas. This is why <a class="api" href="api/vulcan/Codec.html">Codec</a> <code>schema</code>s are wrapped in <code>Either</code> with error type <a class="api" href="api/vulcan/AvroError.html">AvroError</a>. For example, Avro doesn&#39;t support nested unions, so what would happen when we try to ask for a <a class="api" href="api/vulcan/Codec.html">Codec</a> for <code>Option[Option[Instant]]</code>?</p>
+</span><span class="comment">// res1: Codec[Option[Instant]] = Codec([
+//   &quot;null&quot;,
+//   {
+//     &quot;type&quot; : &quot;long&quot;,
+//     &quot;logicalType&quot; : &quot;timestamp-millis&quot;
+//   }
+// ])</span></code></pre>
+        <p>In some cases, it&#39;s not possible to generate Avro schemas. This is why <a class="api" href="api/org/typelevel/vulcan/Codec.html">Codec</a> <code>schema</code>s are wrapped in <code>Either</code> with error type <a class="api" href="api/org/typelevel/vulcan/AvroException.html">AvroException</a>. For example, Avro doesn&#39;t support nested unions, so what would happen when we try to ask for a <a class="api" href="api/org/typelevel/vulcan/Codec.html">Codec</a> for <code>Option[Option[Instant]]</code>?</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="type-name">Codec</span><span>[</span><span class="type-name">Option</span><span>[</span><span class="type-name">Option</span><span>[</span><span class="type-name">Instant</span><span>]]]
-</span><span class="comment">// res2: Codec[Option[Option[Instant]]] = Fail(
-//   error = AvroError(org.apache.avro.AvroRuntimeException: Duplicate in union:null)
-// )</span></code></pre>
-        <p>Encoding and decoding with a <a class="api" href="api/vulcan/Codec.html">Codec</a> might also be unsuccessful, so results are wrapped in <code>Either</code> with error type <a class="api" href="api/vulcan/AvroError.html">AvroError</a>. Encoding accepts a value to be encoded according to the schema defined by the <a class="api" href="api/vulcan/Codec.html">Codec</a>, and decoding accepts a value and a schema to decode the value against. For example, what happens if we try to decode <code>Int</code>s using a <code>Boolean</code> schema?</p>
-        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">import</span><span> </span><span class="identifier">org</span><span>.</span><span class="identifier">apache</span><span>.</span><span class="identifier">avro</span><span>.</span><span class="type-name">SchemaBuilder</span><span>
+</span><span class="comment">// res2: Codec[Option[Option[Instant]]] = org.typelevel.vulcan.AvroException$DuplicateUnionType: Duplicate null in union [&quot;null&quot;,&quot;null&quot;,{&quot;type&quot;:&quot;long&quot;,&quot;logicalType&quot;:&quot;timestamp-millis&quot;}]</span></code></pre>
+        <p>A <a class="api" href="api/org/typelevel/vulcan/Codec.html">Codec</a> compiles encoders for its schema, and decoders for the schema values were written with, called the writer schema. They are compiled when requested, so request them once and reuse them for any number of values. Encoding and decoding might also be unsuccessful, so results are wrapped in <code>Either</code> with error type <a class="api" href="api/org/typelevel/vulcan/AvroException.html">AvroException</a>. For example, what happens if we try to decode <code>Int</code>s written using a <code>Boolean</code> schema?</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">import</span><span> </span><span class="identifier">org</span><span>.</span><span class="identifier">typelevel</span><span>.</span><span class="identifier">vulcan</span><span>.</span><span class="type-name">AvroValue</span><span>
+</span><span class="keyword">import</span><span> </span><span class="identifier">org</span><span>.</span><span class="identifier">typelevel</span><span>.</span><span class="identifier">vulcan</span><span>.</span><span class="type-name">Schema</span><span>
 
-</span><span class="type-name">Codec</span><span>[</span><span class="type-name">Int</span><span>].</span><span class="identifier">decode</span><span>(</span><span class="number-literal">10</span><span>, </span><span class="type-name">SchemaBuilder</span><span>.</span><span class="identifier">builder</span><span>.</span><span class="identifier">booleanType</span><span>)
-</span><span class="comment">// res3: Either[vulcan.AvroError, Int] = Left(
-//   value = ErrorDecodingType(
-//     decodingTypeName = &quot;Int&quot;,
-//     cause = AvroError(Got unexpected schema type BOOLEAN, expected schema type INT)
-//   )
+</span><span class="keyword">for</span><span> {
+  </span><span class="identifier">decoder</span><span> &lt;- </span><span class="type-name">Codec</span><span>[</span><span class="type-name">Int</span><span>].</span><span class="identifier">decoder</span><span>(</span><span class="type-name">Schema</span><span>.</span><span class="type-name">Boolean</span><span>)
+  </span><span class="identifier">result</span><span> &lt;- </span><span class="identifier">decoder</span><span>.</span><span class="identifier">decode</span><span>(</span><span class="type-name">AvroValue</span><span>.</span><span class="type-name">Boolean</span><span>(</span><span class="boolean-literal">true</span><span>))
+} </span><span class="keyword">yield</span><span> </span><span class="identifier">result</span><span>
+</span><span class="comment">// res3: Either[AvroException, Int] = Left(
+//   org.typelevel.vulcan.AvroException$ErrorDecodingType: Error decoding Int: Got unexpected schema type boolean, expected schema type int
 // )</span></code></pre>
-        <p>Since the Apache Avro library encodes and decodes using <code>Object</code>, <a class="api" href="api/vulcan/Codec.html">Codec</a>s encode and decode between Scala types and <code>Any</code>. This means type safety is lost and tests should be used to ensure <a class="api" href="api/vulcan/Codec.html">Codec</a>s work as intended. This becomes important when we define <a class="api" href="api/vulcan/Codec.html">Codec</a>s from scratch. Note <code>Schema</code>s are treated as effectively immutable, even though they&#39;re in fact mutable.</p>
-        <p><a class="api" href="api/vulcan/Codec.html">Codec</a>s form <a href="https://typelevel.org/cats/typeclasses/invariant.html">invariant functors</a>, which means you can easily use an existing <a class="api" href="api/vulcan/Codec.html">Codec</a> to encode and decode a different type, by mapping back-and-forth between the <a class="api" href="api/vulcan/Codec.html">Codec</a>&#39;s existing type argument and the new type. This becomes useful when dealing with newtypes, like <code>InstallationTime</code> in the following example.</p>
-        <pre><code class="nohighlight"><span class="keyword">final</span><span> </span><span class="keyword">case</span><span> </span><span class="keyword">class</span><span> </span><span class="type-name">InstallationTime</span><span>(</span><span class="identifier">value</span><span>: </span><span class="type-name">Instant</span><span>)
+        <p><a class="api" href="api/org/typelevel/vulcan/Codec.html">Codec</a>s encode Scala types as <code>AvroValue</code>s, and decode <code>AvroValue</code>s using the schema they were written with. Encoded values are not checked against the schema until they are written as Avro binary or JSON, so tests should be used to ensure <a class="api" href="api/org/typelevel/vulcan/Codec.html">Codec</a>s work as intended. This becomes important when we define <a class="api" href="api/org/typelevel/vulcan/Codec.html">Codec</a>s from scratch.</p>
+        <p><a class="api" href="api/org/typelevel/vulcan/Codec.html">Codec</a>s form <a href="https://typelevel.org/cats/typeclasses/invariant.html">invariant functors</a>, which means you can easily use an existing <a class="api" href="api/org/typelevel/vulcan/Codec.html">Codec</a> to encode and decode a different type, by mapping back-and-forth between the <a class="api" href="api/org/typelevel/vulcan/Codec.html">Codec</a>&#39;s existing type argument and the new type. This becomes useful when dealing with newtypes, like <code>InstallationTime</code> in the following example.</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">final</span><span> </span><span class="keyword">case</span><span> </span><span class="keyword">class</span><span> </span><span class="type-name">InstallationTime</span><span>(</span><span class="identifier">value</span><span>: </span><span class="type-name">Instant</span><span>)
 
 </span><span class="type-name">Codec</span><span>[</span><span class="type-name">Instant</span><span>].</span><span class="identifier">imap</span><span>(</span><span class="type-name">InstallationTime</span><span>(</span><span class="identifier">_</span><span>))(</span><span class="identifier">_</span><span>.</span><span class="identifier">value</span><span>)
-</span><span class="comment">// res4: Codec.Aux[Codec.instant.AvroType, InstallationTime] = ImapErrors(
-//   codec = WithTypeName(
-//     codec = Validated(
-//       codec = WithLogicalType(
-//         codec = Validated(
-//           codec = ImapErrors(
-//             codec = Codec(&quot;long&quot;),
-//             f = vulcan.Codec$WithValidSchema$$Lambda/0x00007fe86de63a08@794d8aaa,
-//             g = vulcan.Codec$WithValidSchema$$Lambda/0x00007fe86de63dd8@5ec67d0b
-//           ),
-//           validSchema = &quot;long&quot;
-//         ),
-//         logicalType = org.apache.avro.LogicalTypes$TimestampMillis@18041c8
-//       ),
-//       validSchema = {&quot;type&quot;:&quot;long&quot;,&quot;logicalType&quot;:&quot;timestamp-millis&quot;}
-//     ),
-//     typeName = &quot;Instant&quot;
-//   ),
-//   f = vulcan.Codec$WithValidSchema$$Lambda/0x00007fe86de63a08@5a09035f,
-//   g = vulcan.Codec$WithValidSchema$$Lambda/0x00007fe86de63dd8@5c79f992
-// )</span></code></pre>
-        <p>When we have a newtype where we ensure values are valid, we can use <code>imapError</code> instead.</p>
-        <pre><code class="nohighlight"><span class="keyword">import</span><span> </span><span class="identifier">vulcan</span><span>.</span><span class="type-name">AvroError</span><span>
+</span><span class="comment">// res4: Codec[InstallationTime] = Codec({
+//   &quot;type&quot; : &quot;long&quot;,
+//   &quot;logicalType&quot; : &quot;timestamp-millis&quot;
+// })</span></code></pre>
+        <p>When we have a newtype where we ensure values are valid, we can use <code>narrow</code> instead.</p>
+        <pre><code class="nohighlight"><span class="keyword">import</span><span> </span><span class="identifier">org</span><span>.</span><span class="identifier">typelevel</span><span>.</span><span class="identifier">vulcan</span><span>.</span><span class="type-name">AvroException</span><span>
 
 </span><span class="keyword">sealed</span><span> </span><span class="keyword">abstract</span><span> </span><span class="keyword">case</span><span> </span><span class="keyword">class</span><span> </span><span class="type-name">SerialNumber</span><span>(</span><span class="identifier">value</span><span>: </span><span class="type-name">String</span><span>)
 
 </span><span class="keyword">object</span><span> </span><span class="type-name">SerialNumber</span><span> {
-  </span><span class="keyword">def</span><span> </span><span class="declaration-name">apply</span><span>(</span><span class="identifier">value</span><span>: </span><span class="type-name">String</span><span>): </span><span class="type-name">Either</span><span>[</span><span class="type-name">AvroError</span><span>, </span><span class="type-name">SerialNumber</span><span>] =
+  </span><span class="keyword">def</span><span> </span><span class="declaration-name">apply</span><span>(</span><span class="identifier">value</span><span>: </span><span class="type-name">String</span><span>): </span><span class="type-name">Either</span><span>[</span><span class="type-name">AvroException</span><span>, </span><span class="type-name">SerialNumber</span><span>] =
     </span><span class="keyword">if</span><span>(</span><span class="identifier">value</span><span>.</span><span class="identifier">length</span><span> == </span><span class="number-literal">12</span><span> &amp;&amp; </span><span class="identifier">value</span><span>.</span><span class="identifier">forall</span><span>(</span><span class="identifier">_</span><span>.</span><span class="identifier">isDigit</span><span>))
       </span><span class="type-name">Right</span><span>(</span><span class="keyword">new</span><span> </span><span class="type-name">SerialNumber</span><span>(</span><span class="identifier">value</span><span>) {})
-    </span><span class="keyword">else</span><span> </span><span class="type-name">Left</span><span>(</span><span class="type-name">AvroError</span><span>(</span><span class="string-literal">s&quot;</span><span class="substitution">$value</span><span class="string-literal"> is not a serial number&quot;</span><span>))
+    </span><span class="keyword">else</span><span> </span><span class="type-name">Left</span><span>(</span><span class="type-name">AvroException</span><span>(</span><span class="string-literal">s&quot;</span><span class="substitution">$value</span><span class="string-literal"> is not a serial number&quot;</span><span>))
 }
 
-</span><span class="type-name">Codec</span><span>[</span><span class="type-name">String</span><span>].</span><span class="identifier">imapError</span><span>(</span><span class="type-name">SerialNumber</span><span>(</span><span class="identifier">_</span><span>))(</span><span class="identifier">_</span><span>.</span><span class="identifier">value</span><span>)
-</span><span class="comment">// res5: Codec.Aux[Codec.string.AvroType, SerialNumber] = ImapErrors(
-//   codec = Codec(&quot;string&quot;),
-//   f = &lt;function1&gt;,
-//   g = vulcan.Codec$$Lambda/0x00007fe86df0edf0@66565ea4
-// )</span></code></pre>
+</span><span class="type-name">Codec</span><span>[</span><span class="type-name">String</span><span>].</span><span class="identifier">narrow</span><span>(</span><span class="type-name">SerialNumber</span><span>(</span><span class="identifier">_</span><span>))(</span><span class="identifier">_</span><span>.</span><span class="identifier">value</span><span>)
+</span><span class="comment">// res5: Codec[SerialNumber] = Codec(&quot;string&quot;)</span></code></pre>
+        <p>When encoding might be unsuccessful instead, we can use <code>widen</code>, and when both directions might be unsuccessful, we can use <code>exmap</code>.</p>
         
         <h2 id="decimals" class="section"><a class="anchor-link left" href="#decimals"><i class="icofont-laika link">&#xef71;</i></a>Decimals</h2>
         <p>Avro decimals closely correspond to <code>BigDecimal</code>s with a fixed precision and scale.</p>
-        <p><code>Codec.decimal</code> can be used to create a <a class="api" href="api/vulcan/Codec.html">Codec</a> for <code>BigDecimal</code> given the precision and scale. When encoding, the <a class="api" href="api/vulcan/Codec.html">Codec</a> checks the precision and scale of the <code>BigDecimal</code> to make sure it matches the precision and scale defined in the schema. When decoding, we check the precision is not exceeded.</p>
+        <p><code>Codec.decimal</code> can be used to create a <a class="api" href="api/org/typelevel/vulcan/Codec.html">Codec</a> for <code>BigDecimal</code> given the precision and scale. When encoding, the <a class="api" href="api/org/typelevel/vulcan/Codec.html">Codec</a> checks the precision and scale of the <code>BigDecimal</code> to make sure it matches the precision and scale defined in the schema. When decoding, we check the precision is not exceeded.</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="type-name">Codec</span><span>.</span><span class="identifier">decimal</span><span>(</span><span class="identifier">precision</span><span> = </span><span class="number-literal">10</span><span>, </span><span class="identifier">scale</span><span> = </span><span class="number-literal">2</span><span>)
-</span><span class="comment">// res6: Codec.Aux[vulcan.Avro.Bytes, BigDecimal] = DecimalCodec(
-//   precision = 10,
-//   scale = 2,
-//   validSchema = {&quot;type&quot;:&quot;bytes&quot;,&quot;logicalType&quot;:&quot;decimal&quot;,&quot;precision&quot;:10,&quot;scale&quot;:2}
-// )</span></code></pre>
+</span><span class="comment">// res6: Codec[BigDecimal] = Codec({
+//   &quot;type&quot; : &quot;bytes&quot;,
+//   &quot;logicalType&quot; : &quot;decimal&quot;,
+//   &quot;precision&quot; : 10,
+//   &quot;scale&quot; : 2
+// })</span></code></pre>
         
         <h2 id="enumerations" class="section"><a class="anchor-link left" href="#enumerations"><i class="icofont-laika link">&#xef71;</i></a>Enumerations</h2>
         <p>Avro enumerations closely correspond to <code>sealed trait</code>s with <code>case object</code>s.</p>
@@ -270,58 +276,52 @@
     </span><span class="keyword">case</span><span> </span><span class="string-literal">&quot;apple&quot;</span><span>  =&gt; </span><span class="type-name">Right</span><span>(</span><span class="type-name">Apple</span><span>)
     </span><span class="keyword">case</span><span> </span><span class="string-literal">&quot;banana&quot;</span><span> =&gt; </span><span class="type-name">Right</span><span>(</span><span class="type-name">Banana</span><span>)
     </span><span class="keyword">case</span><span> </span><span class="string-literal">&quot;cherry&quot;</span><span> =&gt; </span><span class="type-name">Right</span><span>(</span><span class="type-name">Cherry</span><span>)
-    </span><span class="keyword">case</span><span> </span><span class="identifier">other</span><span>    =&gt; </span><span class="type-name">Left</span><span>(</span><span class="type-name">AvroError</span><span>(</span><span class="string-literal">s&quot;</span><span class="substitution">$other</span><span class="string-literal"> is not a Fruit&quot;</span><span>))
+    </span><span class="keyword">case</span><span> </span><span class="identifier">other</span><span>    =&gt; </span><span class="type-name">Left</span><span>(</span><span class="type-name">AvroException</span><span>(</span><span class="string-literal">s&quot;</span><span class="substitution">$other</span><span class="string-literal"> is not a Fruit&quot;</span><span>))
   },
-  </span><span class="keyword">default</span><span> = </span><span class="type-name">Some</span><span>(</span><span class="type-name">Banana</span><span>)
+  </span><span class="identifier">default</span><span> = </span><span class="type-name">Some</span><span>(</span><span class="type-name">Banana</span><span>)
 )
-</span><span class="comment">// res7: Codec.Aux[vulcan.Avro.EnumSymbol, Fruit] = WithTypeName(
-//   codec = Validated(
-//     codec = Codec({
+</span><span class="comment">// res7: Codec[Fruit] = Codec({
 //   &quot;type&quot; : &quot;enum&quot;,
 //   &quot;name&quot; : &quot;Fruit&quot;,
 //   &quot;namespace&quot; : &quot;com.example&quot;,
 //   &quot;doc&quot; : &quot;A selection of different fruits&quot;,
-//   &quot;symbols&quot; : [ &quot;apple&quot;, &quot;banana&quot;, &quot;cherry&quot; ],
+//   &quot;symbols&quot; : [
+//     &quot;apple&quot;,
+//     &quot;banana&quot;,
+//     &quot;cherry&quot;
+//   ],
 //   &quot;default&quot; : &quot;banana&quot;
-// }),
-//     validSchema = {&quot;type&quot;:&quot;enum&quot;,&quot;name&quot;:&quot;Fruit&quot;,&quot;namespace&quot;:&quot;com.example&quot;,&quot;doc&quot;:&quot;A selection of different fruits&quot;,&quot;symbols&quot;:[&quot;apple&quot;,&quot;banana&quot;,&quot;cherry&quot;],&quot;default&quot;:&quot;banana&quot;}
-//   ),
-//   typeName = &quot;com.example.Fruit&quot;
-// )</span></code></pre>
+// })</span></code></pre>
         <p>Derivation for enumeration types can be partly automated using the <a href="derivation.html#enumerations">generic</a> or <a href="integrations/enumeratum.html">enumeratum</a> modules.</p>
         
         <h2 id="fixed" class="section"><a class="anchor-link left" href="#fixed"><i class="icofont-laika link">&#xef71;</i></a>Fixed</h2>
-        <p>Avro fixed types correspond to <code>Array[Byte]</code>s with a fixed size.</p>
+        <p>Avro fixed types correspond to <code>ByteVector</code>s with a fixed size.</p>
         <p>We can use <code>Codec.fixed</code> to define a codec.</p>
-        <pre><code class="nohighlight"><span class="keyword">sealed</span><span> </span><span class="keyword">abstract</span><span> </span><span class="keyword">case</span><span> </span><span class="keyword">class</span><span> </span><span class="type-name">Pence</span><span>(</span><span class="identifier">value</span><span>: </span><span class="type-name">Byte</span><span>)
+        <pre><code class="nohighlight"><span class="keyword">import</span><span> </span><span class="identifier">scodec</span><span>.</span><span class="identifier">bits</span><span>.</span><span class="type-name">ByteVector</span><span>
+
+</span><span class="keyword">sealed</span><span> </span><span class="keyword">abstract</span><span> </span><span class="keyword">case</span><span> </span><span class="keyword">class</span><span> </span><span class="type-name">Pence</span><span>(</span><span class="identifier">value</span><span>: </span><span class="type-name">Byte</span><span>)
 
 </span><span class="keyword">object</span><span> </span><span class="type-name">Pence</span><span> {
-  </span><span class="keyword">def</span><span> </span><span class="declaration-name">apply</span><span>(</span><span class="identifier">value</span><span>: </span><span class="type-name">Byte</span><span>): </span><span class="type-name">Either</span><span>[</span><span class="type-name">AvroError</span><span>, </span><span class="type-name">Pence</span><span>] =
+  </span><span class="keyword">def</span><span> </span><span class="declaration-name">apply</span><span>(</span><span class="identifier">value</span><span>: </span><span class="type-name">Byte</span><span>): </span><span class="type-name">Either</span><span>[</span><span class="type-name">AvroException</span><span>, </span><span class="type-name">Pence</span><span>] =
     </span><span class="keyword">if</span><span>(</span><span class="number-literal">0</span><span> &lt;= </span><span class="identifier">value</span><span> &amp;&amp; </span><span class="identifier">value</span><span> &lt; </span><span class="number-literal">100</span><span>) </span><span class="type-name">Right</span><span>(</span><span class="keyword">new</span><span> </span><span class="type-name">Pence</span><span>(</span><span class="identifier">value</span><span>) {})
-    </span><span class="keyword">else</span><span> </span><span class="type-name">Left</span><span>(</span><span class="type-name">AvroError</span><span>(</span><span class="string-literal">s&quot;Expected pence value, got </span><span class="substitution">$value</span><span class="string-literal">&quot;</span><span>))
+    </span><span class="keyword">else</span><span> </span><span class="type-name">Left</span><span>(</span><span class="type-name">AvroException</span><span>(</span><span class="string-literal">s&quot;Expected pence value, got </span><span class="substitution">$value</span><span class="string-literal">&quot;</span><span>))
 }
 
 </span><span class="type-name">Codec</span><span>.</span><span class="identifier">fixed</span><span>[</span><span class="type-name">Pence</span><span>](
   </span><span class="identifier">name</span><span> = </span><span class="string-literal">&quot;Pence&quot;</span><span>,
   </span><span class="identifier">namespace</span><span> = </span><span class="string-literal">&quot;com.example&quot;</span><span>,
   </span><span class="identifier">size</span><span> = </span><span class="number-literal">1</span><span>,
-  </span><span class="identifier">encode</span><span> = </span><span class="identifier">pence</span><span> =&gt; </span><span class="type-name">Array</span><span>[</span><span class="type-name">Byte</span><span>](</span><span class="identifier">pence</span><span>.</span><span class="identifier">value</span><span>),
+  </span><span class="identifier">encode</span><span> = </span><span class="identifier">pence</span><span> =&gt; </span><span class="type-name">ByteVector</span><span>(</span><span class="identifier">pence</span><span>.</span><span class="identifier">value</span><span>),
   </span><span class="identifier">decode</span><span> = </span><span class="identifier">bytes</span><span> =&gt; </span><span class="type-name">Pence</span><span>(</span><span class="identifier">bytes</span><span>.</span><span class="identifier">head</span><span>),
   </span><span class="identifier">doc</span><span> = </span><span class="type-name">Some</span><span>(</span><span class="string-literal">&quot;Amount of pence as a single byte&quot;</span><span>)
 )
-</span><span class="comment">// res8: Codec.Aux[vulcan.Avro.Fixed, Pence] = WithTypeName(
-//   codec = Validated(
-//     codec = Codec({
+</span><span class="comment">// res8: Codec[Pence] = Codec({
 //   &quot;type&quot; : &quot;fixed&quot;,
 //   &quot;name&quot; : &quot;Pence&quot;,
 //   &quot;namespace&quot; : &quot;com.example&quot;,
 //   &quot;doc&quot; : &quot;Amount of pence as a single byte&quot;,
 //   &quot;size&quot; : 1
-// }),
-//     validSchema = {&quot;type&quot;:&quot;fixed&quot;,&quot;name&quot;:&quot;Pence&quot;,&quot;namespace&quot;:&quot;com.example&quot;,&quot;doc&quot;:&quot;Amount of pence as a single byte&quot;,&quot;size&quot;:1}
-//   ),
-//   typeName = &quot;com.example.Pence&quot;
-// )</span></code></pre>
+// })</span></code></pre>
         
         <h2 id="records" class="section"><a class="anchor-link left" href="#records"><i class="icofont-laika link">&#xef71;</i></a>Records</h2>
         <p>Avro records closely correspond to <code>case class</code>es.</p>
@@ -339,37 +339,115 @@
   (
     </span><span class="identifier">field</span><span>(</span><span class="string-literal">&quot;firstName&quot;</span><span>, </span><span class="identifier">_</span><span>.</span><span class="identifier">firstName</span><span>),
     </span><span class="identifier">field</span><span>(</span><span class="string-literal">&quot;lastName&quot;</span><span>, </span><span class="identifier">_</span><span>.</span><span class="identifier">lastName</span><span>, </span><span class="identifier">doc</span><span> = </span><span class="type-name">Some</span><span>(</span><span class="string-literal">&quot;the last name&quot;</span><span>)),
-    </span><span class="identifier">field</span><span>(</span><span class="string-literal">&quot;age&quot;</span><span>, </span><span class="identifier">_</span><span>.</span><span class="identifier">age</span><span>, </span><span class="keyword">default</span><span> = </span><span class="type-name">Some</span><span>(</span><span class="type-name">None</span><span>))
+    </span><span class="identifier">field</span><span>(</span><span class="string-literal">&quot;age&quot;</span><span>, </span><span class="identifier">_</span><span>.</span><span class="identifier">age</span><span>, </span><span class="identifier">default</span><span> = </span><span class="type-name">Some</span><span>(</span><span class="type-name">None</span><span>))
   ).</span><span class="identifier">mapN</span><span>(</span><span class="type-name">Person</span><span>(</span><span class="identifier">_</span><span>, </span><span class="identifier">_</span><span>, </span><span class="identifier">_</span><span>))
 }
-</span><span class="comment">// res9: Codec.Aux[vulcan.Avro.Record, Person] = WithTypeName(
-//   codec = Validated(
-//     codec = Codec({
+</span><span class="comment">// res9: Codec[Person] = Codec({
 //   &quot;type&quot; : &quot;record&quot;,
 //   &quot;name&quot; : &quot;Person&quot;,
 //   &quot;namespace&quot; : &quot;com.example&quot;,
 //   &quot;doc&quot; : &quot;Person with a full name and optional age&quot;,
-//   &quot;fields&quot; : [ {
-//     &quot;name&quot; : &quot;fullName&quot;,
-//     &quot;type&quot; : &quot;string&quot;
-//   }, {
-//     &quot;name&quot; : &quot;firstName&quot;,
-//     &quot;type&quot; : &quot;string&quot;
-//   }, {
-//     &quot;name&quot; : &quot;lastName&quot;,
-//     &quot;type&quot; : &quot;string&quot;,
-//     &quot;doc&quot; : &quot;the last name&quot;
-//   }, {
-//     &quot;name&quot; : &quot;age&quot;,
-//     &quot;type&quot; : [ &quot;null&quot;, &quot;int&quot; ],
-//     &quot;default&quot; : null
-//   } ]
-// }),
-//     validSchema = {&quot;type&quot;:&quot;record&quot;,&quot;name&quot;:&quot;Person&quot;,&quot;namespace&quot;:&quot;com.example&quot;,&quot;doc&quot;:&quot;Person with a full name and optional age&quot;,&quot;fields&quot;:[{&quot;name&quot;:&quot;fullName&quot;,&quot;type&quot;:&quot;string&quot;},{&quot;name&quot;:&quot;firstName&quot;,&quot;type&quot;:&quot;string&quot;},{&quot;name&quot;:&quot;lastName&quot;,&quot;type&quot;:&quot;string&quot;,&quot;doc&quot;:&quot;the last name&quot;},{&quot;name&quot;:&quot;age&quot;,&quot;type&quot;:[&quot;null&quot;,&quot;int&quot;],&quot;default&quot;:null}]}
-//   ),
-//   typeName = &quot;com.example.Person&quot;
-// )</span></code></pre>
+//   &quot;fields&quot; : [
+//     {
+//       &quot;name&quot; : &quot;fullName&quot;,
+//       &quot;type&quot; : &quot;string&quot;
+//     },
+//     {
+//       &quot;name&quot; : &quot;firstName&quot;,
+//       &quot;type&quot; : &quot;string&quot;
+//     },
+//     {
+//       &quot;name&quot; : &quot;lastName&quot;,
+//       &quot;type&quot; : &quot;string&quot;,
+//       &quot;doc&quot; : &quot;the last name&quot;
+//     },
+//     {
+//       &quot;name&quot; : &quot;age&quot;,
+//       &quot;type&quot; : [
+//         &quot;null&quot;,
+//         &quot;int&quot;
+//       ],
+//       &quot;default&quot; : null
+//     }
+//   ]
+// })</span></code></pre>
         <p>For generic derivation support, refer to the <a href="derivation.html#records">generic module</a>.</p>
+        
+        <h2 id="recursive-types" class="section"><a class="anchor-link left" href="#recursive-types"><i class="icofont-laika link">&#xef71;</i></a>Recursive Types</h2>
+        <p>Avro records can contain themselves, for example in an optional field or in an array. Record <a class="api" href="api/org/typelevel/vulcan/Codec.html">Codec</a>s build their fields on first use, so the <a class="api" href="api/org/typelevel/vulcan/Codec.html">Codec</a> of a recursive type can refer to itself, and the schema refers to the enclosing record by name.</p>
+        <pre><code class="nohighlight"><span class="keyword">final</span><span> </span><span class="keyword">case</span><span> </span><span class="keyword">class</span><span> </span><span class="type-name">Category</span><span>(</span><span class="identifier">name</span><span>: </span><span class="type-name">String</span><span>, </span><span class="identifier">subcategories</span><span>: </span><span class="type-name">List</span><span>[</span><span class="type-name">Category</span><span>])
+
+</span><span class="keyword">object</span><span> </span><span class="type-name">Category</span><span> {
+  </span><span class="keyword">given</span><span> </span><span class="type-name">Codec</span><span>[</span><span class="type-name">Category</span><span>] =
+    </span><span class="type-name">Codec</span><span>.</span><span class="identifier">record</span><span>[</span><span class="type-name">Category</span><span>](
+      </span><span class="identifier">name</span><span> = </span><span class="string-literal">&quot;Category&quot;</span><span>,
+      </span><span class="identifier">namespace</span><span> = </span><span class="string-literal">&quot;com.example&quot;</span><span>
+    ) { </span><span class="identifier">field</span><span> =&gt;
+      (
+        </span><span class="identifier">field</span><span>(</span><span class="string-literal">&quot;name&quot;</span><span>, </span><span class="identifier">_</span><span>.</span><span class="identifier">name</span><span>),
+        </span><span class="identifier">field</span><span>(</span><span class="string-literal">&quot;subcategories&quot;</span><span>, </span><span class="identifier">_</span><span>.</span><span class="identifier">subcategories</span><span>, </span><span class="identifier">default</span><span> = </span><span class="type-name">Some</span><span>(</span><span class="type-name">Nil</span><span>))
+      ).</span><span class="identifier">mapN</span><span>(</span><span class="type-name">Category</span><span>(</span><span class="identifier">_</span><span>, </span><span class="identifier">_</span><span>))
+    }
+}
+
+</span><span class="type-name">Codec</span><span>[</span><span class="type-name">Category</span><span>]
+</span><span class="comment">// res10: Codec[Category] = Codec({
+//   &quot;type&quot; : &quot;record&quot;,
+//   &quot;name&quot; : &quot;Category&quot;,
+//   &quot;namespace&quot; : &quot;com.example&quot;,
+//   &quot;fields&quot; : [
+//     {
+//       &quot;name&quot; : &quot;name&quot;,
+//       &quot;type&quot; : &quot;string&quot;
+//     },
+//     {
+//       &quot;name&quot; : &quot;subcategories&quot;,
+//       &quot;type&quot; : {
+//         &quot;type&quot; : &quot;array&quot;,
+//         &quot;items&quot; : &quot;Category&quot;
+//       },
+//       &quot;default&quot; : [
+//       ]
+//     }
+//   ]
+// })</span></code></pre>
+        <p>Recursive <a class="api" href="api/org/typelevel/vulcan/Codec.html">Codec</a>s must refer to themselves, rather than to a new <a class="api" href="api/org/typelevel/vulcan/Codec.html">Codec</a> for the same record, otherwise an error is raised. When the <a class="api" href="api/org/typelevel/vulcan/Codec.html">Codec</a> is a <code>def</code>, for example for a generic type, <code>Codec.recursive</code> can be used to pass the <a class="api" href="api/org/typelevel/vulcan/Codec.html">Codec</a> to itself, like in the following example.</p>
+        <pre><code class="nohighlight"><span class="keyword">final</span><span> </span><span class="keyword">case</span><span> </span><span class="keyword">class</span><span> </span><span class="type-name">Node</span><span>[</span><span class="type-name">A</span><span>](</span><span class="identifier">value</span><span>: </span><span class="type-name">A</span><span>, </span><span class="identifier">next</span><span>: </span><span class="type-name">Option</span><span>[</span><span class="type-name">Node</span><span>[</span><span class="type-name">A</span><span>]])
+
+</span><span class="keyword">object</span><span> </span><span class="type-name">Node</span><span> {
+   </span><span class="keyword">given</span><span> [</span><span class="type-name">A</span><span>: </span><span class="type-name">Codec</span><span>]: </span><span class="type-name">Codec</span><span>[</span><span class="type-name">Node</span><span>[</span><span class="type-name">A</span><span>]] =
+    </span><span class="type-name">Codec</span><span>.</span><span class="identifier">recursive</span><span> { </span><span class="keyword">implicit</span><span> </span><span class="identifier">codec</span><span> =&gt;
+      </span><span class="type-name">Codec</span><span>.</span><span class="identifier">record</span><span>[</span><span class="type-name">Node</span><span>[</span><span class="type-name">A</span><span>]](
+        </span><span class="identifier">name</span><span> = </span><span class="string-literal">&quot;Node&quot;</span><span>,
+        </span><span class="identifier">namespace</span><span> = </span><span class="string-literal">&quot;com.example&quot;</span><span>
+      ) { </span><span class="identifier">field</span><span> =&gt;
+        (
+          </span><span class="identifier">field</span><span>(</span><span class="string-literal">&quot;value&quot;</span><span>, </span><span class="identifier">_</span><span>.</span><span class="identifier">value</span><span>),
+          </span><span class="identifier">field</span><span>(</span><span class="string-literal">&quot;next&quot;</span><span>, </span><span class="identifier">_</span><span>.</span><span class="identifier">next</span><span>)
+        ).</span><span class="identifier">mapN</span><span>(</span><span class="type-name">Node</span><span>(</span><span class="identifier">_</span><span>, </span><span class="identifier">_</span><span>))
+      }
+    }
+}
+
+</span><span class="type-name">Codec</span><span>[</span><span class="type-name">Node</span><span>[</span><span class="type-name">Int</span><span>]]
+</span><span class="comment">// res11: Codec[Node[Int]] = Codec({
+//   &quot;type&quot; : &quot;record&quot;,
+//   &quot;name&quot; : &quot;Node&quot;,
+//   &quot;namespace&quot; : &quot;com.example&quot;,
+//   &quot;fields&quot; : [
+//     {
+//       &quot;name&quot; : &quot;value&quot;,
+//       &quot;type&quot; : &quot;int&quot;
+//     },
+//     {
+//       &quot;name&quot; : &quot;next&quot;,
+//       &quot;type&quot; : [
+//         &quot;null&quot;,
+//         &quot;Node&quot;
+//       ]
+//     }
+//   ]
+// })</span></code></pre>
         
         <h2 id="unions" class="section"><a class="anchor-link left" href="#unions"><i class="icofont-laika link">&#xef71;</i></a>Unions</h2>
         <p>Avro unions closely correspond to <code>sealed trait</code>s.</p>
@@ -391,18 +469,10 @@
 </span><span class="type-name">Codec</span><span>.</span><span class="identifier">union</span><span>[</span><span class="type-name">FirstOrSecond</span><span>] { </span><span class="identifier">alt</span><span> =&gt;
   </span><span class="identifier">alt</span><span>[</span><span class="type-name">First</span><span>] |+| </span><span class="identifier">alt</span><span>[</span><span class="type-name">Second</span><span>]
 }
-</span><span class="comment">// res10: Codec.Aux[Any, FirstOrSecond] = WithTypeName(
-//   codec = Validated(
-//     codec = UnionCodec(
-//       alts = Append(
-//         leftNE = Singleton(a = vulcan.Codec$Alt$$anon$6@22b51aa1),
-//         rightNE = Singleton(a = vulcan.Codec$Alt$$anon$6@449f3623)
-//       )
-//     ),
-//     validSchema = [&quot;int&quot;,&quot;string&quot;]
-//   ),
-//   typeName = &quot;union&quot;
-// )</span></code></pre>
+</span><span class="comment">// res12: Codec[FirstOrSecond] = Codec([
+//   &quot;int&quot;,
+//   &quot;string&quot;
+// ])</span></code></pre>
         <p>For generic derivation support, refer to the <a href="derivation.html#unions">generic module</a>.</p>
 
         

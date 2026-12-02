@@ -1,0 +1,1736 @@
+<!DOCTYPE html><html data-pathToRoot="../../" data-rawLocation="org/typelevel/vulcan" data-dynamicSideMenu="false"><head><meta charset="utf-8"></meta><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"></meta><title>org.typelevel.vulcan</title><link rel="canonical" href="https://typelevel.org/vulcan/api/org/typelevel/vulcan.html"></link><link rel="shortcut icon" type="image/x-icon" href="../../favicon.ico"></link><script type="text/javascript" src="../../scripts/theme.js"></script><script type="text/javascript" src="../../scripts/searchData.js" defer="true"></script><script type="text/javascript" src="../../scripts/scastieConfiguration.js" defer="true"></script><link rel="stylesheet" href="../../styles/theme/bundle.css"></link><link rel="stylesheet" href="../../styles/theme/components/bundle.css"></link><link rel="stylesheet" href="../../styles/theme/components/button/bundle.css"></link><link rel="stylesheet" href="../../styles/theme/layout/bundle.css"></link><link rel="stylesheet" href="../../styles/dotty-icons.css"></link><link rel="stylesheet" href="../../styles/filter-bar.css"></link><link rel="stylesheet" href="../../styles/searchbar.css"></link><link rel="stylesheet" href="../../styles/social-links.css"></link><link rel="stylesheet" href="../../styles/versions-dropdown.css"></link><link rel="stylesheet" href="../../styles/content-contributors.css"></link><script type="text/javascript" src="../../hljs/highlight.pack.js" defer="true"></script><script type="text/javascript" src="../../scripts/hljs-scala3.js" defer="true"></script><script type="text/javascript" src="../../scripts/ux.js" defer="true"></script><script type="text/javascript" src="../../scripts/common/component.js" defer="true"></script><script type="text/javascript" src="../../scripts/common/utils.js" defer="true"></script><script type="text/javascript" src="../../scripts/components/FilterBar.js" defer="true"></script><script type="text/javascript" src="../../scripts/components/DocumentableList.js" defer="true"></script><script type="text/javascript" src="../../scripts/components/Input.js" defer="true"></script><script type="text/javascript" src="../../scripts/components/FilterGroup.js" defer="true"></script><script type="text/javascript" src="../../scripts/components/Filter.js" defer="true"></script><script type="text/javascript" src="../../scripts/scaladoc-scalajs.js" defer="true"></script><script type="text/javascript" src="../../scripts/contributors.js" defer="true"></script><script type="text/javascript" src="https://d3js.org/d3.v6.min.js" defer="true"></script><script type="text/javascript" src="https://cdn.jsdelivr.net/npm/graphlib-dot@0.6.2/dist/graphlib-dot.min.js" defer="true"></script><script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/dagre-d3/0.6.1/dagre-d3.min.js" defer="true"></script><script type="text/javascript" src="https://scastie.scala-lang.org/embedded.js" defer="true"></script><script type="text/javascript" src="../../scripts/data.js" defer="true"></script><script>var pathToRoot = "../../";</script></head><body><div id=""><div id="header" class="body-small"><div class="header-container-left"><a href="../../" class="logo-container"><span id="project-logo" class="project-logo"><img src="../../project-logo/logo.svg"></img></span><span id="dark-project-logo" class="project-logo"><img src="../../project-logo/logo.svg"></img></span><span class="project-name h300">Vulcan</span></a><span onclick="dropdownHandler(event)" class="text-button with-arrow" id="dropdown-trigger"><a><div class="projectVersion">v2.0.0-M1</div></a></span><div id="version-dropdown" class="dropdown-menu"></div></div><div class="header-container-right"><button id="search-toggle" class="icon-button"></button><span id="theme-toggle" class="icon-button"></span><span id="mobile-menu-toggle" class="icon-button hamburger"></span></div></div><div id="mobile-menu"><div class="mobile-menu-header body-small"><span class="mobile-menu-logo"><span id="project-logo" class="project-logo"><img src="../../project-logo/logo.svg"></img></span><span id="dark-project-logo" class="project-logo"><img src="../../project-logo/logo.svg"></img></span><span class="project-name h300">Vulcan</span></span><button id="mobile-menu-close" class="icon-button close"></button></div><div class="mobile-menu-container body-medium"><input id="mobile-scaladoc-searchbar-input" class="scaladoc-searchbar-input" type="search" placeholder="Find anything"></input><span id="mobile-theme-toggle" class="mobile-menu-item mode"></span></div></div><span id="mobile-sidebar-toggle" class="floating-button"></span><div id="leftColumn" class="body-small"><div class="switcher-container"><a id="api-nav-button" class="switcher h100 selected" href="../../index.html">API</a></div><nav id="api-nav" class="side-menu"><div class="ni n0 expanded"><span class="nh h100 selected"><button class="ar icon-button expanded"></button><a href="#"><span class="micon pa"></span><span>org.typelevel.vulcan</span></a></span><div class="ni n1"><span class="nh "><button class="ar icon-button "></button><a href="vulcan/enumeratum.html"><span class="micon pa"></span><span>enumeratum</span></a></span><div class="ni n2"><span class="nh "><button class="ar icon-button "></button><a href="vulcan/enumeratum/values.html"><span class="micon pa"></span><span>values</span></a></span><div class="ni n3 "><span class="nh "><a href="vulcan/enumeratum/values/ByteVulcanEnum.html"><span class="micon tr"></span><span>ByteVulcanEnum</span></a></span></div><div class="ni n3 "><span class="nh "><a href="vulcan/enumeratum/values/CharVulcanEnum.html"><span class="micon tr"></span><span>CharVulcanEnum</span></a></span></div><div class="ni n3 "><span class="nh "><a href="vulcan/enumeratum/values/IntVulcanEnum.html"><span class="micon tr"></span><span>IntVulcanEnum</span></a></span></div><div class="ni n3 "><span class="nh "><a href="vulcan/enumeratum/values/LongVulcanEnum.html"><span class="micon tr"></span><span>LongVulcanEnum</span></a></span></div><div class="ni n3 "><span class="nh "><a href="vulcan/enumeratum/values/ShortVulcanEnum.html"><span class="micon tr"></span><span>ShortVulcanEnum</span></a></span></div><div class="ni n3 "><span class="nh "><a href="vulcan/enumeratum/values/StringVulcanEnum.html"><span class="micon tr"></span><span>StringVulcanEnum</span></a></span></div><div class="ni n3 "><span class="nh "><a href="vulcan/enumeratum/values/Vulcan$.html"><span class="micon ob"></span><span>Vulcan</span></a></span></div><div class="ni n3 "><span class="nh "><a href="vulcan/enumeratum/values/VulcanValueEnum.html"><span class="micon tr"></span><span>VulcanValueEnum</span></a></span></div></div><div class="ni n2 "><span class="nh "><a href="vulcan/enumeratum/Vulcan$.html"><span class="micon ob"></span><span>Vulcan</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/enumeratum/VulcanEnum.html"><span class="micon tr"></span><span>VulcanEnum</span></a></span></div></div><div class="ni n1"><span class="nh "><button class="ar icon-button "></button><a href="vulcan/generic.html"><span class="micon pa"></span><span>generic</span></a></span><div class="ni n2 "><span class="nh "><a href="vulcan/generic/AvroAlias.html"><span class="micon cl"></span><span>AvroAlias</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/generic/AvroDoc.html"><span class="micon cl"></span><span>AvroDoc</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/generic/AvroName.html"><span class="micon cl"></span><span>AvroName</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/generic/AvroNamespace.html"><span class="micon cl"></span><span>AvroNamespace</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/generic/AvroNullDefault.html"><span class="micon cl"></span><span>AvroNullDefault</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/generic/AvroProps.html"><span class="micon cl"></span><span>AvroProps</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/generic/MagnoliaCodec.html"><span class="micon cl"></span><span>MagnoliaCodec</span></a></span></div></div><div class="ni n1"><span class="nh "><button class="ar icon-button "></button><a href="vulcan/internal.html"><span class="micon pa"></span><span>internal</span></a></span><div class="ni n2 "><span class="nh "><a href="vulcan/internal/Names.html"><span class="micon cl"></span><span>Names</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/internal/Names$.html"><span class="micon ob"></span><span>Names</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/internal/NamesMacro$.html"><span class="micon ob"></span><span>NamesMacro</span></a></span></div></div><div class="ni n1 "><span class="nh "><a href="vulcan/refined.html"><span class="micon pa"></span><span>refined</span></a></span></div><div class="ni n1"><span class="nh "><button class="ar icon-button "></button><a href="vulcan/AvroException$.html"><span class="micon ob"></span><span>AvroException</span></a></span><div class="ni n2 "><span class="nh "><a href="vulcan/AvroException$$BinarySizeExceeded.html"><span class="micon cl"></span><span>BinarySizeExceeded</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/AvroException$$ConflictingDefinitions.html"><span class="micon cl"></span><span>ConflictingDefinitions</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/AvroException$$DateSizeExceeded.html"><span class="micon cl"></span><span>DateSizeExceeded</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/AvroException$$DecimalScaleMismatch.html"><span class="micon cl"></span><span>DecimalScaleMismatch</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/AvroException$$DecodeDecimalPrecisionExceeded.html"><span class="micon cl"></span><span>DecodeDecimalPrecisionExceeded</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/AvroException$$DecodeFixedSizeMismatch.html"><span class="micon cl"></span><span>DecodeFixedSizeMismatch</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/AvroException$$DecodeSymbolNotInSchema.html"><span class="micon cl"></span><span>DecodeSymbolNotInSchema</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/AvroException$$DuplicateField.html"><span class="micon cl"></span><span>DuplicateField</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/AvroException$$DuplicateSymbol.html"><span class="micon cl"></span><span>DuplicateSymbol</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/AvroException$$DuplicateUnionType.html"><span class="micon cl"></span><span>DuplicateUnionType</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/AvroException$$EmptyCollection.html"><span class="micon cl"></span><span>EmptyCollection</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/AvroException$$EmptyDecimal.html"><span class="micon cl"></span><span>EmptyDecimal</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/AvroException$$EncodeDecimalPrecisionExceeded.html"><span class="micon cl"></span><span>EncodeDecimalPrecisionExceeded</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/AvroException$$EncodeFixedSizeExceeded.html"><span class="micon cl"></span><span>EncodeFixedSizeExceeded</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/AvroException$$EncodeSymbolNotInSchema.html"><span class="micon cl"></span><span>EncodeSymbolNotInSchema</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/AvroException$$EpochSizeExceeded.html"><span class="micon cl"></span><span>EpochSizeExceeded</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/AvroException$$ErrorDecodingType.html"><span class="micon cl"></span><span>ErrorDecodingType</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/AvroException$$ErrorEncodingType.html"><span class="micon cl"></span><span>ErrorEncodingType</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/AvroException$$ExhaustedAlternatives.html"><span class="micon cl"></span><span>ExhaustedAlternatives</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/AvroException$$HashCollisionsExceeded.html"><span class="micon cl"></span><span>HashCollisionsExceeded</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/AvroException$$IncompatibleWriterSchema.html"><span class="micon cl"></span><span>IncompatibleWriterSchema</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/AvroException$$InfiniteRecord.html"><span class="micon cl"></span><span>InfiniteRecord</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/AvroException$$InvalidBinary.html"><span class="micon cl"></span><span>InvalidBinary</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/AvroException$$InvalidChar.html"><span class="micon cl"></span><span>InvalidChar</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/AvroException$$InvalidDecimalPrecision.html"><span class="micon cl"></span><span>InvalidDecimalPrecision</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/AvroException$$InvalidDecimalScale.html"><span class="micon cl"></span><span>InvalidDecimalScale</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/AvroException$$InvalidEnumDefault.html"><span class="micon cl"></span><span>InvalidEnumDefault</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/AvroException$$InvalidEnumValue.html"><span class="micon cl"></span><span>InvalidEnumValue</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/AvroException$$InvalidFieldDefault.html"><span class="micon cl"></span><span>InvalidFieldDefault</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/AvroException$$InvalidFixedSize.html"><span class="micon cl"></span><span>InvalidFixedSize</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/AvroException$$InvalidFixedValue.html"><span class="micon cl"></span><span>InvalidFixedValue</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/AvroException$$InvalidJson.html"><span class="micon cl"></span><span>InvalidJson</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/AvroException$$InvalidName.html"><span class="micon cl"></span><span>InvalidName</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/AvroException$$InvalidRecordValue.html"><span class="micon cl"></span><span>InvalidRecordValue</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/AvroException$$InvalidSchema.html"><span class="micon cl"></span><span>InvalidSchema</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/AvroException$$InvalidUnionValue.html"><span class="micon cl"></span><span>InvalidUnionValue</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/AvroException$$InvalidUuid.html"><span class="micon cl"></span><span>InvalidUuid</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/AvroException$$InvalidValue.html"><span class="micon cl"></span><span>InvalidValue</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/AvroException$$MissingAlternative.html"><span class="micon cl"></span><span>MissingAlternative</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/AvroException$$MissingField.html"><span class="micon cl"></span><span>MissingField</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/AvroException$$NestedUnion.html"><span class="micon cl"></span><span>NestedUnion</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/AvroException$$RecursiveCodecMismatch.html"><span class="micon cl"></span><span>RecursiveCodecMismatch</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/AvroException$$RecursiveCodecWithoutRecord.html"><span class="micon cl"></span><span>RecursiveCodecWithoutRecord</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/AvroException$$ReservedName.html"><span class="micon cl"></span><span>ReservedName</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/AvroException$$ReservedProperty.html"><span class="micon cl"></span><span>ReservedProperty</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/AvroException$$UndefinedName.html"><span class="micon cl"></span><span>UndefinedName</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/AvroException$$UnexpectedFixedSize.html"><span class="micon cl"></span><span>UnexpectedFixedSize</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/AvroException$$UnexpectedLogicalType.html"><span class="micon cl"></span><span>UnexpectedLogicalType</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/AvroException$$UnexpectedSchemaType.html"><span class="micon cl"></span><span>UnexpectedSchemaType</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/AvroException$$UninitializedCodec.html"><span class="micon cl"></span><span>UninitializedCodec</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/AvroException$$UnsupportedLogicalType.html"><span class="micon cl"></span><span>UnsupportedLogicalType</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/AvroException$$ValueOutOfRange.html"><span class="micon cl"></span><span>ValueOutOfRange</span></a></span></div></div><div class="ni n1 "><span class="nh "><a href="vulcan/AvroException.html"><span class="micon cl"></span><span>AvroException</span></a></span></div><div class="ni n1 "><span class="nh "><a href="vulcan/AvroValue.html"><span class="micon cl"></span><span>AvroValue</span></a></span></div><div class="ni n1"><span class="nh "><button class="ar icon-button "></button><a href="vulcan/AvroValue$.html"><span class="micon ob"></span><span>AvroValue</span></a></span><div class="ni n2 "><span class="nh "><a href="vulcan/AvroValue$$Array.html"><span class="micon cl"></span><span>Array</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/AvroValue$$Boolean.html"><span class="micon cl"></span><span>Boolean</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/AvroValue$$Bytes.html"><span class="micon cl"></span><span>Bytes</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/AvroValue$$Double.html"><span class="micon cl"></span><span>Double</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/AvroValue$$Enum.html"><span class="micon cl"></span><span>Enum</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/AvroValue$$Fixed.html"><span class="micon cl"></span><span>Fixed</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/AvroValue$$Float.html"><span class="micon cl"></span><span>Float</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/AvroValue$$Int.html"><span class="micon cl"></span><span>Int</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/AvroValue$$Long.html"><span class="micon cl"></span><span>Long</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/AvroValue$$Map.html"><span class="micon cl"></span><span>Map</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/AvroValue$$Null$.html"><span class="micon ob"></span><span>Null</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/AvroValue$$Record.html"><span class="micon cl"></span><span>Record</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/AvroValue$$String.html"><span class="micon cl"></span><span>String</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/AvroValue$$Union.html"><span class="micon cl"></span><span>Union</span></a></span></div></div><div class="ni n1 "><span class="nh "><a href="vulcan/BinaryDecoder.html"><span class="micon tr"></span><span>BinaryDecoder</span></a></span></div><div class="ni n1 "><span class="nh "><a href="vulcan/BinaryDecoder$.html"><span class="micon ob"></span><span>BinaryDecoder</span></a></span></div><div class="ni n1 "><span class="nh "><a href="vulcan/BinaryEncoder.html"><span class="micon tr"></span><span>BinaryEncoder</span></a></span></div><div class="ni n1 "><span class="nh "><a href="vulcan/BinaryEncoder$.html"><span class="micon ob"></span><span>BinaryEncoder</span></a></span></div><div class="ni n1 "><span class="nh "><a href="vulcan/Codec.html"><span class="micon cl"></span><span>Codec</span></a></span></div><div class="ni n1"><span class="nh "><button class="ar icon-button "></button><a href="vulcan/Codec$.html"><span class="micon ob"></span><span>Codec</span></a></span><div class="ni n2 "><span class="nh "><a href="vulcan/Codec$$Alt.html"><span class="micon cl"></span><span>Alt</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/Codec$$AltBuilder.html"><span class="micon cl"></span><span>AltBuilder</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/Codec$$Field.html"><span class="micon cl"></span><span>Field</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/Codec$$FieldBuilder.html"><span class="micon cl"></span><span>FieldBuilder</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/Codec$$InstantMicros.html"><span class="micon cl"></span><span>InstantMicros</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/Codec$$InstantMicros$.html"><span class="micon ob"></span><span>InstantMicros</span></a></span></div></div><div class="ni n1 "><span class="nh "><a href="vulcan/Decoder.html"><span class="micon tr"></span><span>Decoder</span></a></span></div><div class="ni n1 "><span class="nh "><a href="vulcan/Decoder$.html"><span class="micon ob"></span><span>Decoder</span></a></span></div><div class="ni n1 "><span class="nh "><a href="vulcan/Encoder.html"><span class="micon tr"></span><span>Encoder</span></a></span></div><div class="ni n1 "><span class="nh "><a href="vulcan/Encoder$.html"><span class="micon ob"></span><span>Encoder</span></a></span></div><div class="ni n1 "><span class="nh "><a href="vulcan/JsonDecoder.html"><span class="micon tr"></span><span>JsonDecoder</span></a></span></div><div class="ni n1 "><span class="nh "><a href="vulcan/JsonDecoder$.html"><span class="micon ob"></span><span>JsonDecoder</span></a></span></div><div class="ni n1 "><span class="nh "><a href="vulcan/JsonEncoder.html"><span class="micon tr"></span><span>JsonEncoder</span></a></span></div><div class="ni n1 "><span class="nh "><a href="vulcan/JsonEncoder$.html"><span class="micon ob"></span><span>JsonEncoder</span></a></span></div><div class="ni n1 "><span class="nh "><a href="vulcan/LogicalType.html"><span class="micon cl"></span><span>LogicalType</span></a></span></div><div class="ni n1"><span class="nh "><button class="ar icon-button "></button><a href="vulcan/LogicalType$.html"><span class="micon ob"></span><span>LogicalType</span></a></span><div class="ni n2 "><span class="nh "><a href="vulcan/LogicalType$$Decimal$.html"><span class="micon ob"></span><span>Decimal</span></a></span></div></div><div class="ni n1 "><span class="nh "><a href="vulcan/Prism.html"><span class="micon cl"></span><span>Prism</span></a></span></div><div class="ni n1 "><span class="nh "><a href="vulcan/Prism$.html"><span class="micon ob"></span><span>Prism</span></a></span></div><div class="ni n1 "><span class="nh "><a href="vulcan/Schema.html"><span class="micon cl"></span><span>Schema</span></a></span></div><div class="ni n1"><span class="nh "><button class="ar icon-button "></button><a href="vulcan/Schema$.html"><span class="micon ob"></span><span>Schema</span></a></span><div class="ni n2 "><span class="nh "><a href="vulcan/Schema$$Array.html"><span class="micon cl"></span><span>Array</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/Schema$$Array$.html"><span class="micon ob"></span><span>Array</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/Schema$$Boolean.html"><span class="micon cl"></span><span>Boolean</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/Schema$$Boolean$.html"><span class="micon ob"></span><span>Boolean</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/Schema$$Bytes.html"><span class="micon cl"></span><span>Bytes</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/Schema$$Bytes$.html"><span class="micon ob"></span><span>Bytes</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/Schema$$Double.html"><span class="micon cl"></span><span>Double</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/Schema$$Double$.html"><span class="micon ob"></span><span>Double</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/Schema$$Enum.html"><span class="micon cl"></span><span>Enum</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/Schema$$Enum$.html"><span class="micon ob"></span><span>Enum</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/Schema$$Field.html"><span class="micon cl"></span><span>Field</span></a></span></div><div class="ni n2"><span class="nh "><button class="ar icon-button "></button><a href="vulcan/Schema$$Field$.html"><span class="micon ob"></span><span>Field</span></a></span><div class="ni n3 "><span class="nh "><a href="vulcan/Schema$$Field$$Order.html"><span class="micon cl"></span><span>Order</span></a></span></div><div class="ni n3"><span class="nh "><button class="ar icon-button "></button><a href="vulcan/Schema$$Field$$Order$.html"><span class="micon ob"></span><span>Order</span></a></span><div class="ni n4 "><span class="nh "><a href="vulcan/Schema$$Field$$Order$$Ascending$.html"><span class="micon ob"></span><span>Ascending</span></a></span></div><div class="ni n4 "><span class="nh "><a href="vulcan/Schema$$Field$$Order$$Descending$.html"><span class="micon ob"></span><span>Descending</span></a></span></div><div class="ni n4 "><span class="nh "><a href="vulcan/Schema$$Field$$Order$$Ignore$.html"><span class="micon ob"></span><span>Ignore</span></a></span></div></div></div><div class="ni n2 "><span class="nh "><a href="vulcan/Schema$$Fixed.html"><span class="micon cl"></span><span>Fixed</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/Schema$$Fixed$.html"><span class="micon ob"></span><span>Fixed</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/Schema$$Float.html"><span class="micon cl"></span><span>Float</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/Schema$$Float$.html"><span class="micon ob"></span><span>Float</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/Schema$$Int.html"><span class="micon cl"></span><span>Int</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/Schema$$Int$.html"><span class="micon ob"></span><span>Int</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/Schema$$Long.html"><span class="micon cl"></span><span>Long</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/Schema$$Long$.html"><span class="micon ob"></span><span>Long</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/Schema$$Map.html"><span class="micon cl"></span><span>Map</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/Schema$$Map$.html"><span class="micon ob"></span><span>Map</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/Schema$$Name.html"><span class="micon cl"></span><span>Name</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/Schema$$Name$.html"><span class="micon ob"></span><span>Name</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/Schema$$Named.html"><span class="micon cl"></span><span>Named</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/Schema$$Null.html"><span class="micon cl"></span><span>Null</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/Schema$$Null$.html"><span class="micon ob"></span><span>Null</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/Schema$$Record.html"><span class="micon cl"></span><span>Record</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/Schema$$Record$.html"><span class="micon ob"></span><span>Record</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/Schema$$Ref.html"><span class="micon cl"></span><span>Ref</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/Schema$$Ref$.html"><span class="micon ob"></span><span>Ref</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/Schema$$String.html"><span class="micon cl"></span><span>String</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/Schema$$String$.html"><span class="micon ob"></span><span>String</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/Schema$$Union.html"><span class="micon cl"></span><span>Union</span></a></span></div><div class="ni n2 "><span class="nh "><a href="vulcan/Schema$$Union$.html"><span class="micon ob"></span><span>Union</span></a></span></div></div></div></nav></div><div id="footer" class="body-small"><div class="left-container">Generated with</div><div class="right-container"><a href="https://github.com/typelevel/vulcan"><button class="icon-button gh"></button></a><a href="https://discord.gg/Q8KBnyC776"><button class="icon-button discord"></button></a><div class="text">Licensed under Apache License, Version 2.0.</div></div><div class="text-mobile">Licensed under Apache License, Version 2.0.</div></div><div id="scaladoc-searchBar"></div><div id="main"><div class="breadcrumbs container"><a href="../../index.html">Vulcan</a>/<a href="vulcan.html">org.typelevel.vulcan</a></div><div id="content" class="body-medium"><div><div class="cover-header">
+ <span class="icon"><span class="micon pa"></span></span>
+ <h1 class="h600 single">org.typelevel.vulcan</h1>
+</div>
+<div class="fqname body-large">
+ <span></span>
+</div>
+<div class="main-signature mono-small-block">
+ <div class="signature">
+  <span class="modifiers"></span><span class="kind"><span t="k">package </span></span><a href="vulcan.html" t="n" class="documentableName ">org.typelevel.vulcan</a>
+ </div>
+</div>
+<section id="members-list">
+ <h2 class="h500">Members list</h2>
+ <div class="documentableFilter">
+  <div class="filtersContainer"></div>
+  <input class="filterableInput" placeholder="Filter by any phrase" data-test-id="filterBarInput" type="search"><button class="clearButton label-only-button" data-test-id="filterBarClearButton">Clear all</button>
+ </div>
+ <div class="membersList expand">
+  <div class="tabs">
+   <div class="contents">
+    <section id="Packages">
+     <div data-togglable="packages" class="tab expand">
+      <div class="documentableList expand">
+       <div class="documentableList-expander">
+        <button class="icon-button show-content expand"></button>
+        <h3 class="groupHeader h400">Packages</h3>
+       </div>
+       <div class="documentableElement">
+        <div class="documentableElement-expander">
+         <div class="header monospace mono-medium">
+          <div class="signature">
+           <span class="modifiers"></span><span class="kind"><span t="k">package </span></span><a href="vulcan/enumeratum.html" t="n" class="documentableName ">org.typelevel.vulcan.enumeratum</a>
+          </div>
+         </div>
+        </div>
+       </div>
+       <div class="documentableElement">
+        <div class="documentableElement-expander">
+         <div class="header monospace mono-medium">
+          <div class="signature">
+           <span class="modifiers"></span><span class="kind"><span t="k">package </span></span><a href="vulcan/generic.html" t="n" class="documentableName ">org.typelevel.vulcan.generic</a>
+          </div>
+         </div>
+        </div>
+       </div>
+       <div class="documentableElement">
+        <div class="documentableElement-expander">
+         <div class="header monospace mono-medium">
+          <div class="signature">
+           <span class="modifiers"></span><span class="kind"><span t="k">package </span></span><a href="vulcan/internal.html" t="n" class="documentableName ">org.typelevel.vulcan.internal</a>
+          </div>
+         </div>
+        </div>
+       </div>
+       <div class="documentableElement">
+        <div class="documentableElement-expander">
+         <div class="header monospace mono-medium">
+          <div class="signature">
+           <span class="modifiers"></span><span class="kind"><span t="k">package </span></span><a href="vulcan/refined.html" t="n" class="documentableName ">org.typelevel.vulcan.refined</a>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section>
+    <section id="Type-members">
+     <div data-togglable="Type members" class="tab expand">
+      <div class="member-group-header">
+       <h3 data-togglable="Type members" class="h400">Type members</h3>
+      </div>
+      <section id="Classlikes">
+       <div class="documentableList expand">
+        <div class="documentableList-expander">
+         <button class="icon-button show-content expand"></button>
+         <h4 class="groupHeader h200">Classlikes</h4>
+        </div>
+        <div class="documentableElement">
+         <div class="documentableElement-expander">
+          <button class="icon-button ar show-content"></button>
+          <div class="header monospace mono-medium">
+           <div class="signature">
+            <span class="modifiers"></span><span class="kind"><span t="k">object </span></span><a href="vulcan/AvroException$.html" t="n" class="documentableName ">AvroException</a>
+           </div>
+          </div>
+         </div>
+         <div class="docs">
+          <span class="modifiers"></span>
+          <div>
+           <div class="originInfo"></div>
+           <div class="memberDocumentation">
+            <div class="cover">
+             <div class="doc"></div>
+             <h2 class="h200">Attributes</h2>
+             <dl class="attributes attributes-small">
+              <dt class="body-small">Companion</dt>
+              <dd class="body-medium">
+               <a href="vulcan/AvroException.html">class</a>
+              </dd>
+              <dt class="body-small">Source</dt>
+              <dd class="body-medium">
+               <a href="https://github.com/typelevel/vulcan/blob/853f9cf6a395eb89f1790365ffc299165222c815/modules/core/src/main/scala/org/typelevel/vulcan/AvroException.scala#L26" target="_blank">AvroException.scala</a>
+              </dd>
+              <dt class="body-small">Supertypes</dt>
+              <dd class="body-medium">
+               <div class="mono-small-block supertypes">
+                <div>
+                 class <span data-unresolved-link="" t="n">Object</span>
+                </div>
+                <div>
+                 trait <span data-unresolved-link="" t="n">Matchable</span>
+                </div>
+                <div>
+                 class <span data-unresolved-link="" t="n">Any</span>
+                </div>
+                <span></span>
+               </div>
+              </dd>
+              <dt class="body-small">Self type</dt>
+              <dd class="body-medium">
+               <div class="mono-small-block supertypes">
+                <span></span>
+                <div>
+                 <a href="vulcan/AvroException$.html" t="n">AvroException</a>.<span t="k">type</span>
+                </div>
+               </div>
+              </dd>
+             </dl>
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+        <div class="documentableElement">
+         <div class="documentableElement-expander">
+          <button class="icon-button ar show-content"></button>
+          <div class="header monospace mono-medium">
+           <div class="signature">
+            <span class="signature-short"><span class="modifiers"></span><span class="kind"><span t="k">class </span></span><a href="vulcan/AvroException.html" t="n" class="documentableName ">AvroException</a><span t="k"> extends </span><span data-unresolved-link="" t="t">RuntimeException</span><span t="k">, </span></span><span class="signature-long"><a href="https://www.scala-lang.org/api/2.13.18/scala/util/control/NoStackTrace.html" t="t">NoStackTrace</a></span>
+           </div>
+          </div>
+         </div>
+         <div class="docs">
+          <span class="modifiers"></span>
+          <div>
+           <div class="originInfo"></div>
+           <div class="memberDocumentation">
+            <div class="documentableBrief doc">
+             <p><span>Exception raised when generating a schema, or when encoding or decoding fails.</span></p>
+            </div>
+            <div class="cover">
+             <div class="doc">
+              <div>
+               <p><span><span>Exception raised when generating a schema, or when encoding or decoding fails.</span></span></p>
+               <p><span>Use <code>AvroException(message)</code> or <code>AvroException(message, cause)</code> to create exceptions, for example when decoding fails in custom codecs. </span></p>
+              </div>
+             </div>
+             <h2 class="h200">Attributes</h2>
+             <dl class="attributes attributes-small">
+              <dt class="body-small">Companion</dt>
+              <dd class="body-medium">
+               <a href="vulcan/AvroException$.html">object</a>
+              </dd>
+              <dt class="body-small">Source</dt>
+              <dd class="body-medium">
+               <a href="https://github.com/typelevel/vulcan/blob/853f9cf6a395eb89f1790365ffc299165222c815/modules/core/src/main/scala/org/typelevel/vulcan/AvroException.scala#L22" target="_blank">AvroException.scala</a>
+              </dd>
+              <dt class="body-small">Supertypes</dt>
+              <dd class="body-medium">
+               <div class="mono-small-block supertypes">
+                <div>
+                 trait <a href="https://www.scala-lang.org/api/2.13.18/scala/util/control/NoStackTrace.html" t="n">NoStackTrace</a>
+                </div>
+                <div>
+                 class <span data-unresolved-link="" t="n">RuntimeException</span>
+                </div>
+                <div>
+                 class <span data-unresolved-link="" t="n">Exception</span>
+                </div>
+                <div>
+                 class <span data-unresolved-link="" t="n">Throwable</span>
+                </div>
+                <div>
+                 trait <span data-unresolved-link="" t="n">Serializable</span>
+                </div>
+                <div>
+                 class <span data-unresolved-link="" t="n">Object</span>
+                </div>
+                <div>
+                 trait <span data-unresolved-link="" t="n">Matchable</span>
+                </div>
+                <div>
+                 class <span data-unresolved-link="" t="n">Any</span>
+                </div>
+                <span class="show-all-code show-content text-button h100">Show all</span>
+               </div>
+              </dd>
+              <dt class="body-small">Known subtypes</dt>
+              <dd class="body-medium">
+               <div class="mono-small-block subtypes">
+                <div>
+                 class <a href="vulcan/AvroException$$BinarySizeExceeded.html" t="n">BinarySizeExceeded</a>
+                </div>
+                <div>
+                 class <a href="vulcan/AvroException$$ConflictingDefinitions.html" t="n">ConflictingDefinitions</a>
+                </div>
+                <div>
+                 class <a href="vulcan/AvroException$$DateSizeExceeded.html" t="n">DateSizeExceeded</a>
+                </div>
+                <div>
+                 class <a href="vulcan/AvroException$$DecimalScaleMismatch.html" t="n">DecimalScaleMismatch</a>
+                </div>
+                <div>
+                 class <a href="vulcan/AvroException$$DecodeDecimalPrecisionExceeded.html" t="n">DecodeDecimalPrecisionExceeded</a>
+                </div>
+                <div>
+                 class <a href="vulcan/AvroException$$DecodeFixedSizeMismatch.html" t="n">DecodeFixedSizeMismatch</a>
+                </div>
+                <div>
+                 class <a href="vulcan/AvroException$$DecodeSymbolNotInSchema.html" t="n">DecodeSymbolNotInSchema</a>
+                </div>
+                <div>
+                 class <a href="vulcan/AvroException$$DuplicateField.html" t="n">DuplicateField</a>
+                </div>
+                <div>
+                 class <a href="vulcan/AvroException$$DuplicateSymbol.html" t="n">DuplicateSymbol</a>
+                </div>
+                <div>
+                 class <a href="vulcan/AvroException$$DuplicateUnionType.html" t="n">DuplicateUnionType</a>
+                </div>
+                <div>
+                 class <a href="vulcan/AvroException$$EmptyCollection.html" t="n">EmptyCollection</a>
+                </div>
+                <div>
+                 class <a href="vulcan/AvroException$$EmptyDecimal.html" t="n">EmptyDecimal</a>
+                </div>
+                <div>
+                 class <a href="vulcan/AvroException$$EncodeDecimalPrecisionExceeded.html" t="n">EncodeDecimalPrecisionExceeded</a>
+                </div>
+                <div>
+                 class <a href="vulcan/AvroException$$EncodeFixedSizeExceeded.html" t="n">EncodeFixedSizeExceeded</a>
+                </div>
+                <div>
+                 class <a href="vulcan/AvroException$$EncodeSymbolNotInSchema.html" t="n">EncodeSymbolNotInSchema</a>
+                </div>
+                <div>
+                 class <a href="vulcan/AvroException$$EpochSizeExceeded.html" t="n">EpochSizeExceeded</a>
+                </div>
+                <div>
+                 class <a href="vulcan/AvroException$$ErrorDecodingType.html" t="n">ErrorDecodingType</a>
+                </div>
+                <div>
+                 class <a href="vulcan/AvroException$$ErrorEncodingType.html" t="n">ErrorEncodingType</a>
+                </div>
+                <div>
+                 class <a href="vulcan/AvroException$$ExhaustedAlternatives.html" t="n">ExhaustedAlternatives</a>
+                </div>
+                <div>
+                 class <a href="vulcan/AvroException$$HashCollisionsExceeded.html" t="n">HashCollisionsExceeded</a>
+                </div>
+                <div>
+                 class <a href="vulcan/AvroException$$IncompatibleWriterSchema.html" t="n">IncompatibleWriterSchema</a>
+                </div>
+                <div>
+                 class <a href="vulcan/AvroException$$InfiniteRecord.html" t="n">InfiniteRecord</a>
+                </div>
+                <div>
+                 class <a href="vulcan/AvroException$$InvalidBinary.html" t="n">InvalidBinary</a>
+                </div>
+                <div>
+                 class <a href="vulcan/AvroException$$InvalidChar.html" t="n">InvalidChar</a>
+                </div>
+                <div>
+                 class <a href="vulcan/AvroException$$InvalidDecimalPrecision.html" t="n">InvalidDecimalPrecision</a>
+                </div>
+                <div>
+                 class <a href="vulcan/AvroException$$InvalidDecimalScale.html" t="n">InvalidDecimalScale</a>
+                </div>
+                <div>
+                 class <a href="vulcan/AvroException$$InvalidEnumDefault.html" t="n">InvalidEnumDefault</a>
+                </div>
+                <div>
+                 class <a href="vulcan/AvroException$$InvalidEnumValue.html" t="n">InvalidEnumValue</a>
+                </div>
+                <div>
+                 class <a href="vulcan/AvroException$$InvalidFieldDefault.html" t="n">InvalidFieldDefault</a>
+                </div>
+                <div>
+                 class <a href="vulcan/AvroException$$InvalidFixedSize.html" t="n">InvalidFixedSize</a>
+                </div>
+                <div>
+                 class <a href="vulcan/AvroException$$InvalidFixedValue.html" t="n">InvalidFixedValue</a>
+                </div>
+                <div>
+                 class <a href="vulcan/AvroException$$InvalidJson.html" t="n">InvalidJson</a>
+                </div>
+                <div>
+                 class <a href="vulcan/AvroException$$InvalidName.html" t="n">InvalidName</a>
+                </div>
+                <div>
+                 class <a href="vulcan/AvroException$$InvalidRecordValue.html" t="n">InvalidRecordValue</a>
+                </div>
+                <div>
+                 class <a href="vulcan/AvroException$$InvalidSchema.html" t="n">InvalidSchema</a>
+                </div>
+                <div>
+                 class <a href="vulcan/AvroException$$InvalidUnionValue.html" t="n">InvalidUnionValue</a>
+                </div>
+                <div>
+                 class <a href="vulcan/AvroException$$InvalidUuid.html" t="n">InvalidUuid</a>
+                </div>
+                <div>
+                 class <a href="vulcan/AvroException$$InvalidValue.html" t="n">InvalidValue</a>
+                </div>
+                <div>
+                 class <a href="vulcan/AvroException$$MissingAlternative.html" t="n">MissingAlternative</a>
+                </div>
+                <div>
+                 class <a href="vulcan/AvroException$$MissingField.html" t="n">MissingField</a>
+                </div>
+                <div>
+                 class <a href="vulcan/AvroException$$NestedUnion.html" t="n">NestedUnion</a>
+                </div>
+                <div>
+                 class <a href="vulcan/AvroException$$RecursiveCodecMismatch.html" t="n">RecursiveCodecMismatch</a>
+                </div>
+                <div>
+                 class <a href="vulcan/AvroException$$RecursiveCodecWithoutRecord.html" t="n">RecursiveCodecWithoutRecord</a>
+                </div>
+                <div>
+                 class <a href="vulcan/AvroException$$ReservedName.html" t="n">ReservedName</a>
+                </div>
+                <div>
+                 class <a href="vulcan/AvroException$$ReservedProperty.html" t="n">ReservedProperty</a>
+                </div>
+                <div>
+                 class <a href="vulcan/AvroException$$UndefinedName.html" t="n">UndefinedName</a>
+                </div>
+                <div>
+                 class <a href="vulcan/AvroException$$UnexpectedFixedSize.html" t="n">UnexpectedFixedSize</a>
+                </div>
+                <div>
+                 class <a href="vulcan/AvroException$$UnexpectedLogicalType.html" t="n">UnexpectedLogicalType</a>
+                </div>
+                <div>
+                 class <a href="vulcan/AvroException$$UnexpectedSchemaType.html" t="n">UnexpectedSchemaType</a>
+                </div>
+                <div>
+                 class <a href="vulcan/AvroException$$UninitializedCodec.html" t="n">UninitializedCodec</a>
+                </div>
+                <div>
+                 class <a href="vulcan/AvroException$$UnsupportedLogicalType.html" t="n">UnsupportedLogicalType</a>
+                </div>
+                <div>
+                 class <a href="vulcan/AvroException$$ValueOutOfRange.html" t="n">ValueOutOfRange</a>
+                </div>
+                <span class="show-all-code show-content text-button h100">Show all</span>
+               </div>
+              </dd>
+             </dl>
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+        <div class="documentableElement" data-f-keywords="sealed,abstract">
+         <div class="documentableElement-expander">
+          <button class="icon-button ar show-content"></button>
+          <div class="header monospace mono-medium">
+           <div class="signature">
+            <span class="signature-short"><span class="modifiers"><span t="k">sealed abstract </span></span><span class="kind"><span t="k">class </span></span><a href="vulcan/AvroValue.html" t="n" class="documentableName ">AvroValue</a><span t="k"> extends </span><a href="https://www.scala-lang.org/api/2.13.18/scala/Product.html" t="t">Product</a><span t="k">, </span></span><span class="signature-long"><a href="https://www.scala-lang.org/api/2.13.18/scala.html#Serializable" t="t">Serializable</a></span>
+           </div>
+          </div>
+         </div>
+         <div class="docs">
+          <span class="modifiers"></span>
+          <div>
+           <div class="originInfo"></div>
+           <div class="memberDocumentation">
+            <div class="documentableBrief doc">
+             <p><span><span>Avro value interpreted according to a <a href="vulcan/Schema.html">Schema</a></span>.</span></p>
+            </div>
+            <div class="cover">
+             <div class="doc">
+              <p><span><span><span>Avro value interpreted according to a <a href="vulcan/Schema.html">Schema</a></span>.</span></span></p>
+             </div>
+             <h2 class="h200">Attributes</h2>
+             <dl class="attributes attributes-small">
+              <dt class="body-small">Companion</dt>
+              <dd class="body-medium">
+               <a href="vulcan/AvroValue$.html">object</a>
+              </dd>
+              <dt class="body-small">Source</dt>
+              <dd class="body-medium">
+               <a href="https://github.com/typelevel/vulcan/blob/853f9cf6a395eb89f1790365ffc299165222c815/modules/core/src/main/scala/org/typelevel/vulcan/AvroValue.scala#L14" target="_blank">AvroValue.scala</a>
+              </dd>
+              <dt class="body-small">Supertypes</dt>
+              <dd class="body-medium">
+               <div class="mono-small-block supertypes">
+                <div>
+                 trait <span data-unresolved-link="" t="n">Serializable</span>
+                </div>
+                <div>
+                 trait <a href="https://www.scala-lang.org/api/2.13.18/scala/Product.html" t="n">Product</a>
+                </div>
+                <div>
+                 trait <a href="https://www.scala-lang.org/api/2.13.18/scala/Equals.html" t="n">Equals</a>
+                </div>
+                <div>
+                 class <span data-unresolved-link="" t="n">Object</span>
+                </div>
+                <div>
+                 trait <span data-unresolved-link="" t="n">Matchable</span>
+                </div>
+                <div>
+                 class <span data-unresolved-link="" t="n">Any</span>
+                </div>
+                <span class="show-all-code show-content text-button h100">Show all</span>
+               </div>
+              </dd>
+              <dt class="body-small">Known subtypes</dt>
+              <dd class="body-medium">
+               <div class="mono-small-block subtypes">
+                <div>
+                 class <a href="vulcan/AvroValue$$Array.html" t="n">Array</a>
+                </div>
+                <div>
+                 class <a href="vulcan/AvroValue$$Boolean.html" t="n">Boolean</a>
+                </div>
+                <div>
+                 class <a href="vulcan/AvroValue$$Bytes.html" t="n">Bytes</a>
+                </div>
+                <div>
+                 class <a href="vulcan/AvroValue$$Double.html" t="n">Double</a>
+                </div>
+                <div>
+                 class <a href="vulcan/AvroValue$$Enum.html" t="n">Enum</a>
+                </div>
+                <div>
+                 class <a href="vulcan/AvroValue$$Fixed.html" t="n">Fixed</a>
+                </div>
+                <div>
+                 class <a href="vulcan/AvroValue$$Float.html" t="n">Float</a>
+                </div>
+                <div>
+                 class <a href="vulcan/AvroValue$$Int.html" t="n">Int</a>
+                </div>
+                <div>
+                 class <a href="vulcan/AvroValue$$Long.html" t="n">Long</a>
+                </div>
+                <div>
+                 class <a href="vulcan/AvroValue$$Map.html" t="n">Map</a>
+                </div>
+                <div>
+                 object <a href="vulcan/AvroValue$$Null$.html" t="n">Null</a>
+                </div>
+                <div>
+                 class <a href="vulcan/AvroValue$$Record.html" t="n">Record</a>
+                </div>
+                <div>
+                 class <a href="vulcan/AvroValue$$String.html" t="n">String</a>
+                </div>
+                <div>
+                 class <a href="vulcan/AvroValue$$Union.html" t="n">Union</a>
+                </div>
+                <span class="show-all-code show-content text-button h100">Show all</span>
+               </div>
+              </dd>
+             </dl>
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+        <div class="documentableElement">
+         <div class="documentableElement-expander">
+          <button class="icon-button ar show-content"></button>
+          <div class="header monospace mono-medium">
+           <div class="signature">
+            <span class="modifiers"></span><span class="kind"><span t="k">object </span></span><a href="vulcan/AvroValue$.html" t="n" class="documentableName ">AvroValue</a>
+           </div>
+          </div>
+         </div>
+         <div class="docs">
+          <span class="modifiers"></span>
+          <div>
+           <div class="originInfo"></div>
+           <div class="memberDocumentation">
+            <div class="cover">
+             <div class="doc"></div>
+             <h2 class="h200">Attributes</h2>
+             <dl class="attributes attributes-small">
+              <dt class="body-small">Companion</dt>
+              <dd class="body-medium">
+               <a href="vulcan/AvroValue.html">class</a>
+              </dd>
+              <dt class="body-small">Source</dt>
+              <dd class="body-medium">
+               <a href="https://github.com/typelevel/vulcan/blob/853f9cf6a395eb89f1790365ffc299165222c815/modules/core/src/main/scala/org/typelevel/vulcan/AvroValue.scala#L16" target="_blank">AvroValue.scala</a>
+              </dd>
+              <dt class="body-small">Supertypes</dt>
+              <dd class="body-medium">
+               <div class="mono-small-block supertypes">
+                <div>
+                 trait <span data-unresolved-link="" t="n">Sum</span>
+                </div>
+                <div>
+                 trait <span data-unresolved-link="" t="n">Mirror</span>
+                </div>
+                <div>
+                 class <span data-unresolved-link="" t="n">Object</span>
+                </div>
+                <div>
+                 trait <span data-unresolved-link="" t="n">Matchable</span>
+                </div>
+                <div>
+                 class <span data-unresolved-link="" t="n">Any</span>
+                </div>
+                <span></span>
+               </div>
+              </dd>
+              <dt class="body-small">Self type</dt>
+              <dd class="body-medium">
+               <div class="mono-small-block supertypes">
+                <span></span>
+                <div>
+                 <a href="vulcan/AvroValue$.html" t="n">AvroValue</a>.<span t="k">type</span>
+                </div>
+               </div>
+              </dd>
+             </dl>
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+        <div class="documentableElement">
+         <div class="documentableElement-expander">
+          <button class="icon-button ar show-content"></button>
+          <div class="header monospace mono-medium">
+           <div class="signature">
+            <span class="modifiers"></span><span class="kind"><span t="k">trait </span></span><a href="vulcan/BinaryDecoder.html" t="n" class="documentableName ">BinaryDecoder</a>[<span t="k"></span><span data-unresolved-link="" t="t">A</span>]
+           </div>
+          </div>
+         </div>
+         <div class="docs">
+          <span class="modifiers"></span>
+          <div>
+           <div class="originInfo"></div>
+           <div class="memberDocumentation">
+            <div class="documentableBrief doc">
+             <p><span><span>Decodes Avro binary, written using a writer schema, to type <code>A</code></span>.</span></p>
+            </div>
+            <div class="cover">
+             <div class="doc">
+              <div>
+               <p><span><span><span>Decodes Avro binary, written using a writer schema, to type <code>A</code></span>.</span></span></p>
+               <p><span>Note decoders are compiled once for the writer schema using the <a href="vulcan/Codec.html#binaryDecoder-fffffbeb">Codec#binaryDecoder</a> function, and can be reused as many times as required, while also supporting concurrent decodes. </span></p>
+              </div>
+             </div>
+             <h2 class="h200">Attributes</h2>
+             <dl class="attributes attributes-small">
+              <dt class="body-small">Companion</dt>
+              <dd class="body-medium">
+               <a href="vulcan/BinaryDecoder$.html">object</a>
+              </dd>
+              <dt class="body-small">Source</dt>
+              <dd class="body-medium">
+               <a href="https://github.com/typelevel/vulcan/blob/853f9cf6a395eb89f1790365ffc299165222c815/modules/core/src/main/scala/org/typelevel/vulcan/BinaryDecoder.scala#L27" target="_blank">BinaryDecoder.scala</a>
+              </dd>
+              <dt class="body-small">Supertypes</dt>
+              <dd class="body-medium">
+               <div class="mono-small-block supertypes">
+                <div>
+                 class <span data-unresolved-link="" t="n">Object</span>
+                </div>
+                <div>
+                 trait <span data-unresolved-link="" t="n">Matchable</span>
+                </div>
+                <div>
+                 class <span data-unresolved-link="" t="n">Any</span>
+                </div>
+                <span></span>
+               </div>
+              </dd>
+             </dl>
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+        <div class="documentableElement">
+         <div class="documentableElement-expander">
+          <button class="icon-button ar show-content"></button>
+          <div class="header monospace mono-medium">
+           <div class="signature">
+            <span class="modifiers"></span><span class="kind"><span t="k">object </span></span><a href="vulcan/BinaryDecoder$.html" t="n" class="documentableName ">BinaryDecoder</a>
+           </div>
+          </div>
+         </div>
+         <div class="docs">
+          <span class="modifiers"></span>
+          <div>
+           <div class="originInfo"></div>
+           <div class="memberDocumentation">
+            <div class="cover">
+             <div class="doc"></div>
+             <h2 class="h200">Attributes</h2>
+             <dl class="attributes attributes-small">
+              <dt class="body-small">Companion</dt>
+              <dd class="body-medium">
+               <a href="vulcan/BinaryDecoder.html">trait</a>
+              </dd>
+              <dt class="body-small">Source</dt>
+              <dd class="body-medium">
+               <a href="https://github.com/typelevel/vulcan/blob/853f9cf6a395eb89f1790365ffc299165222c815/modules/core/src/main/scala/org/typelevel/vulcan/BinaryDecoder.scala#L33" target="_blank">BinaryDecoder.scala</a>
+              </dd>
+              <dt class="body-small">Supertypes</dt>
+              <dd class="body-medium">
+               <div class="mono-small-block supertypes">
+                <div>
+                 class <span data-unresolved-link="" t="n">Object</span>
+                </div>
+                <div>
+                 trait <span data-unresolved-link="" t="n">Matchable</span>
+                </div>
+                <div>
+                 class <span data-unresolved-link="" t="n">Any</span>
+                </div>
+                <span></span>
+               </div>
+              </dd>
+              <dt class="body-small">Self type</dt>
+              <dd class="body-medium">
+               <div class="mono-small-block supertypes">
+                <span></span>
+                <div>
+                 <a href="vulcan/BinaryDecoder$.html" t="n">BinaryDecoder</a>.<span t="k">type</span>
+                </div>
+               </div>
+              </dd>
+             </dl>
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+        <div class="documentableElement">
+         <div class="documentableElement-expander">
+          <button class="icon-button ar show-content"></button>
+          <div class="header monospace mono-medium">
+           <div class="signature">
+            <span class="modifiers"></span><span class="kind"><span t="k">trait </span></span><a href="vulcan/BinaryEncoder.html" t="n" class="documentableName ">BinaryEncoder</a>[<span t="k"></span><span data-unresolved-link="" t="t">A</span>]
+           </div>
+          </div>
+         </div>
+         <div class="docs">
+          <span class="modifiers"></span>
+          <div>
+           <div class="originInfo"></div>
+           <div class="memberDocumentation">
+            <div class="documentableBrief doc">
+             <p><span><span>Encodes values of type <code>A</code> to Avro binary</span>.</span></p>
+            </div>
+            <div class="cover">
+             <div class="doc">
+              <div>
+               <p><span><span><span>Encodes values of type <code>A</code> to Avro binary</span>.</span></span></p>
+               <p><span>Note encoders are compiled once for the schema using the <code>Codec#binaryEncoder</code> functions, and can be reused as many times as needed, supporting concurrent encodes. </span></p>
+              </div>
+             </div>
+             <h2 class="h200">Attributes</h2>
+             <dl class="attributes attributes-small">
+              <dt class="body-small">Companion</dt>
+              <dd class="body-medium">
+               <a href="vulcan/BinaryEncoder$.html">object</a>
+              </dd>
+              <dt class="body-small">Source</dt>
+              <dd class="body-medium">
+               <a href="https://github.com/typelevel/vulcan/blob/853f9cf6a395eb89f1790365ffc299165222c815/modules/core/src/main/scala/org/typelevel/vulcan/BinaryEncoder.scala#L27" target="_blank">BinaryEncoder.scala</a>
+              </dd>
+              <dt class="body-small">Supertypes</dt>
+              <dd class="body-medium">
+               <div class="mono-small-block supertypes">
+                <div>
+                 class <span data-unresolved-link="" t="n">Object</span>
+                </div>
+                <div>
+                 trait <span data-unresolved-link="" t="n">Matchable</span>
+                </div>
+                <div>
+                 class <span data-unresolved-link="" t="n">Any</span>
+                </div>
+                <span></span>
+               </div>
+              </dd>
+             </dl>
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+        <div class="documentableElement">
+         <div class="documentableElement-expander">
+          <button class="icon-button ar show-content"></button>
+          <div class="header monospace mono-medium">
+           <div class="signature">
+            <span class="modifiers"></span><span class="kind"><span t="k">object </span></span><a href="vulcan/BinaryEncoder$.html" t="n" class="documentableName ">BinaryEncoder</a>
+           </div>
+          </div>
+         </div>
+         <div class="docs">
+          <span class="modifiers"></span>
+          <div>
+           <div class="originInfo"></div>
+           <div class="memberDocumentation">
+            <div class="cover">
+             <div class="doc"></div>
+             <h2 class="h200">Attributes</h2>
+             <dl class="attributes attributes-small">
+              <dt class="body-small">Companion</dt>
+              <dd class="body-medium">
+               <a href="vulcan/BinaryEncoder.html">trait</a>
+              </dd>
+              <dt class="body-small">Source</dt>
+              <dd class="body-medium">
+               <a href="https://github.com/typelevel/vulcan/blob/853f9cf6a395eb89f1790365ffc299165222c815/modules/core/src/main/scala/org/typelevel/vulcan/BinaryEncoder.scala#L33" target="_blank">BinaryEncoder.scala</a>
+              </dd>
+              <dt class="body-small">Supertypes</dt>
+              <dd class="body-medium">
+               <div class="mono-small-block supertypes">
+                <div>
+                 class <span data-unresolved-link="" t="n">Object</span>
+                </div>
+                <div>
+                 trait <span data-unresolved-link="" t="n">Matchable</span>
+                </div>
+                <div>
+                 class <span data-unresolved-link="" t="n">Any</span>
+                </div>
+                <span></span>
+               </div>
+              </dd>
+              <dt class="body-small">Self type</dt>
+              <dd class="body-medium">
+               <div class="mono-small-block supertypes">
+                <span></span>
+                <div>
+                 <a href="vulcan/BinaryEncoder$.html" t="n">BinaryEncoder</a>.<span t="k">type</span>
+                </div>
+               </div>
+              </dd>
+             </dl>
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+        <div class="documentableElement" data-f-keywords="sealed,abstract">
+         <div class="documentableElement-expander">
+          <button class="icon-button ar show-content"></button>
+          <div class="header monospace mono-medium">
+           <div class="signature">
+            <span class="modifiers"><span t="k">sealed abstract </span></span><span class="kind"><span t="k">class </span></span><a href="vulcan/Codec.html" t="n" class="documentableName ">Codec</a>[<span t="k"></span><span data-unresolved-link="" t="t">A</span>]
+           </div>
+          </div>
+         </div>
+         <div class="docs">
+          <span class="modifiers"></span>
+          <div>
+           <div class="originInfo"></div>
+           <div class="memberDocumentation">
+            <div class="documentableBrief doc">
+             <p><span>Provides a schema, along with encoders and decoders for a given type.</span></p>
+            </div>
+            <div class="cover">
+             <div class="doc">
+              <div>
+               <p><span><span>Provides a schema, along with encoders and decoders for a given type.</span></span></p>
+               <p>Note encoders and decoders are compiled when requested, so make sure to request them once and reuse them as many times as required.</p>
+              </div>
+             </div>
+             <h2 class="h200">Attributes</h2>
+             <dl class="attributes attributes-small">
+              <dt class="body-small">Companion</dt>
+              <dd class="body-medium">
+               <a href="vulcan/Codec$.html">object</a>
+              </dd>
+              <dt class="body-small">Source</dt>
+              <dd class="body-medium">
+               <a href="https://github.com/typelevel/vulcan/blob/853f9cf6a395eb89f1790365ffc299165222c815/modules/core/src/main/scala/org/typelevel/vulcan/Codec.scala#L50" target="_blank">Codec.scala</a>
+              </dd>
+              <dt class="body-small">Supertypes</dt>
+              <dd class="body-medium">
+               <div class="mono-small-block supertypes">
+                <div>
+                 class <span data-unresolved-link="" t="n">Object</span>
+                </div>
+                <div>
+                 trait <span data-unresolved-link="" t="n">Matchable</span>
+                </div>
+                <div>
+                 class <span data-unresolved-link="" t="n">Any</span>
+                </div>
+                <span></span>
+               </div>
+              </dd>
+             </dl>
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+        <div class="documentableElement">
+         <div class="documentableElement-expander">
+          <button class="icon-button ar show-content"></button>
+          <div class="header monospace mono-medium">
+           <div class="signature">
+            <span class="modifiers"></span><span class="kind"><span t="k">object </span></span><a href="vulcan/Codec$.html" t="n" class="documentableName ">Codec</a>
+           </div>
+          </div>
+         </div>
+         <div class="docs">
+          <span class="modifiers"></span>
+          <div>
+           <div class="originInfo"></div>
+           <div class="memberDocumentation">
+            <div class="cover">
+             <div class="doc"></div>
+             <h2 class="h200">Attributes</h2>
+             <dl class="attributes attributes-small">
+              <dt class="body-small">Companion</dt>
+              <dd class="body-medium">
+               <a href="vulcan/Codec.html">class</a>
+              </dd>
+              <dt class="body-small">Source</dt>
+              <dd class="body-medium">
+               <a href="https://github.com/typelevel/vulcan/blob/853f9cf6a395eb89f1790365ffc299165222c815/modules/core/src/main/scala/org/typelevel/vulcan/Codec.scala#L296" target="_blank">Codec.scala</a>
+              </dd>
+              <dt class="body-small">Supertypes</dt>
+              <dd class="body-medium">
+               <div class="mono-small-block supertypes">
+                <div>
+                 class <span data-unresolved-link="" t="n">Object</span>
+                </div>
+                <div>
+                 trait <span data-unresolved-link="" t="n">Matchable</span>
+                </div>
+                <div>
+                 class <span data-unresolved-link="" t="n">Any</span>
+                </div>
+                <span></span>
+               </div>
+              </dd>
+              <dt class="body-small">Self type</dt>
+              <dd class="body-medium">
+               <div class="mono-small-block supertypes">
+                <span></span>
+                <div>
+                 <a href="vulcan/Codec$.html" t="n">Codec</a>.<span t="k">type</span>
+                </div>
+               </div>
+              </dd>
+             </dl>
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+        <div class="documentableElement">
+         <div class="documentableElement-expander">
+          <button class="icon-button ar show-content"></button>
+          <div class="header monospace mono-medium">
+           <div class="signature">
+            <span class="modifiers"></span><span class="kind"><span t="k">trait </span></span><a href="vulcan/Decoder.html" t="n" class="documentableName ">Decoder</a>[<span t="k"></span><span data-unresolved-link="" t="t">A</span>]
+           </div>
+          </div>
+         </div>
+         <div class="docs">
+          <span class="modifiers"></span>
+          <div>
+           <div class="originInfo"></div>
+           <div class="memberDocumentation">
+            <div class="documentableBrief doc">
+             <p><span><span>Decodes Avro values, written using a writer schema, to type <code>A</code></span>.</span></p>
+            </div>
+            <div class="cover">
+             <div class="doc">
+              <div>
+               <p><span><span><span>Decodes Avro values, written using a writer schema, to type <code>A</code></span>.</span></span></p>
+               <p><span>Note decoders are compiled once for the writer schema using the <a href="vulcan/Codec.html#decoder-fffffbeb">Codec#decoder</a> function, and can be reused as many times as required, while also supporting concurrent decodes. </span></p>
+              </div>
+             </div>
+             <h2 class="h200">Attributes</h2>
+             <dl class="attributes attributes-small">
+              <dt class="body-small">Companion</dt>
+              <dd class="body-medium">
+               <a href="vulcan/Decoder$.html">object</a>
+              </dd>
+              <dt class="body-small">Source</dt>
+              <dd class="body-medium">
+               <a href="https://github.com/typelevel/vulcan/blob/853f9cf6a395eb89f1790365ffc299165222c815/modules/core/src/main/scala/org/typelevel/vulcan/Decoder.scala#L19" target="_blank">Decoder.scala</a>
+              </dd>
+              <dt class="body-small">Supertypes</dt>
+              <dd class="body-medium">
+               <div class="mono-small-block supertypes">
+                <div>
+                 class <span data-unresolved-link="" t="n">Object</span>
+                </div>
+                <div>
+                 trait <span data-unresolved-link="" t="n">Matchable</span>
+                </div>
+                <div>
+                 class <span data-unresolved-link="" t="n">Any</span>
+                </div>
+                <span></span>
+               </div>
+              </dd>
+             </dl>
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+        <div class="documentableElement">
+         <div class="documentableElement-expander">
+          <button class="icon-button ar show-content"></button>
+          <div class="header monospace mono-medium">
+           <div class="signature">
+            <span class="modifiers"></span><span class="kind"><span t="k">object </span></span><a href="vulcan/Decoder$.html" t="n" class="documentableName ">Decoder</a>
+           </div>
+          </div>
+         </div>
+         <div class="docs">
+          <span class="modifiers"></span>
+          <div>
+           <div class="originInfo"></div>
+           <div class="memberDocumentation">
+            <div class="cover">
+             <div class="doc"></div>
+             <h2 class="h200">Attributes</h2>
+             <dl class="attributes attributes-small">
+              <dt class="body-small">Companion</dt>
+              <dd class="body-medium">
+               <a href="vulcan/Decoder.html">trait</a>
+              </dd>
+              <dt class="body-small">Source</dt>
+              <dd class="body-medium">
+               <a href="https://github.com/typelevel/vulcan/blob/853f9cf6a395eb89f1790365ffc299165222c815/modules/core/src/main/scala/org/typelevel/vulcan/Decoder.scala#L25" target="_blank">Decoder.scala</a>
+              </dd>
+              <dt class="body-small">Supertypes</dt>
+              <dd class="body-medium">
+               <div class="mono-small-block supertypes">
+                <div>
+                 class <span data-unresolved-link="" t="n">Object</span>
+                </div>
+                <div>
+                 trait <span data-unresolved-link="" t="n">Matchable</span>
+                </div>
+                <div>
+                 class <span data-unresolved-link="" t="n">Any</span>
+                </div>
+                <span></span>
+               </div>
+              </dd>
+              <dt class="body-small">Self type</dt>
+              <dd class="body-medium">
+               <div class="mono-small-block supertypes">
+                <span></span>
+                <div>
+                 <a href="vulcan/Decoder$.html" t="n">Decoder</a>.<span t="k">type</span>
+                </div>
+               </div>
+              </dd>
+             </dl>
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+        <div class="documentableElement">
+         <div class="documentableElement-expander">
+          <button class="icon-button ar show-content"></button>
+          <div class="header monospace mono-medium">
+           <div class="signature">
+            <span class="modifiers"></span><span class="kind"><span t="k">trait </span></span><a href="vulcan/Encoder.html" t="n" class="documentableName ">Encoder</a>[<span t="k"></span><span data-unresolved-link="" t="t">A</span>]
+           </div>
+          </div>
+         </div>
+         <div class="docs">
+          <span class="modifiers"></span>
+          <div>
+           <div class="originInfo"></div>
+           <div class="memberDocumentation">
+            <div class="documentableBrief doc">
+             <p><span><span>Encodes values of type <code>A</code> to Avro</span>.</span></p>
+            </div>
+            <div class="cover">
+             <div class="doc">
+              <div>
+               <p><span><span><span>Encodes values of type <code>A</code> to Avro</span>.</span></span></p>
+               <p><span>Note encoders are compiled once for the schema using the <a href="vulcan/Codec.html#encoder-0">Codec#encoder</a> function, and can be reused as many times as needed, supporting concurrent encodes. </span></p>
+              </div>
+             </div>
+             <h2 class="h200">Attributes</h2>
+             <dl class="attributes attributes-small">
+              <dt class="body-small">Companion</dt>
+              <dd class="body-medium">
+               <a href="vulcan/Encoder$.html">object</a>
+              </dd>
+              <dt class="body-small">Source</dt>
+              <dd class="body-medium">
+               <a href="https://github.com/typelevel/vulcan/blob/853f9cf6a395eb89f1790365ffc299165222c815/modules/core/src/main/scala/org/typelevel/vulcan/Encoder.scala#L18" target="_blank">Encoder.scala</a>
+              </dd>
+              <dt class="body-small">Supertypes</dt>
+              <dd class="body-medium">
+               <div class="mono-small-block supertypes">
+                <div>
+                 class <span data-unresolved-link="" t="n">Object</span>
+                </div>
+                <div>
+                 trait <span data-unresolved-link="" t="n">Matchable</span>
+                </div>
+                <div>
+                 class <span data-unresolved-link="" t="n">Any</span>
+                </div>
+                <span></span>
+               </div>
+              </dd>
+             </dl>
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+        <div class="documentableElement">
+         <div class="documentableElement-expander">
+          <button class="icon-button ar show-content"></button>
+          <div class="header monospace mono-medium">
+           <div class="signature">
+            <span class="modifiers"></span><span class="kind"><span t="k">object </span></span><a href="vulcan/Encoder$.html" t="n" class="documentableName ">Encoder</a>
+           </div>
+          </div>
+         </div>
+         <div class="docs">
+          <span class="modifiers"></span>
+          <div>
+           <div class="originInfo"></div>
+           <div class="memberDocumentation">
+            <div class="cover">
+             <div class="doc"></div>
+             <h2 class="h200">Attributes</h2>
+             <dl class="attributes attributes-small">
+              <dt class="body-small">Companion</dt>
+              <dd class="body-medium">
+               <a href="vulcan/Encoder.html">trait</a>
+              </dd>
+              <dt class="body-small">Source</dt>
+              <dd class="body-medium">
+               <a href="https://github.com/typelevel/vulcan/blob/853f9cf6a395eb89f1790365ffc299165222c815/modules/core/src/main/scala/org/typelevel/vulcan/Encoder.scala#L24" target="_blank">Encoder.scala</a>
+              </dd>
+              <dt class="body-small">Supertypes</dt>
+              <dd class="body-medium">
+               <div class="mono-small-block supertypes">
+                <div>
+                 class <span data-unresolved-link="" t="n">Object</span>
+                </div>
+                <div>
+                 trait <span data-unresolved-link="" t="n">Matchable</span>
+                </div>
+                <div>
+                 class <span data-unresolved-link="" t="n">Any</span>
+                </div>
+                <span></span>
+               </div>
+              </dd>
+              <dt class="body-small">Self type</dt>
+              <dd class="body-medium">
+               <div class="mono-small-block supertypes">
+                <span></span>
+                <div>
+                 <a href="vulcan/Encoder$.html" t="n">Encoder</a>.<span t="k">type</span>
+                </div>
+               </div>
+              </dd>
+             </dl>
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+        <div class="documentableElement">
+         <div class="documentableElement-expander">
+          <button class="icon-button ar show-content"></button>
+          <div class="header monospace mono-medium">
+           <div class="signature">
+            <span class="modifiers"></span><span class="kind"><span t="k">trait </span></span><a href="vulcan/JsonDecoder.html" t="n" class="documentableName ">JsonDecoder</a>[<span t="k"></span><span data-unresolved-link="" t="t">A</span>]
+           </div>
+          </div>
+         </div>
+         <div class="docs">
+          <span class="modifiers"></span>
+          <div>
+           <div class="originInfo"></div>
+           <div class="memberDocumentation">
+            <div class="documentableBrief doc">
+             <p><span><span>Decodes Avro <code>Json</code>, written using a writer schema, to type <code>A</code></span>.</span></p>
+            </div>
+            <div class="cover">
+             <div class="doc">
+              <div>
+               <p><span><span><span>Decodes Avro <code>Json</code>, written using a writer schema, to type <code>A</code></span>.</span></span></p>
+               <p><span>Note decoders are compiled once for the writer schema using the <a href="vulcan/Codec.html#jsonDecoder-fffffbeb">Codec#jsonDecoder</a> function, and can be reused as many times as required, while also supporting concurrent decodes. </span></p>
+              </div>
+             </div>
+             <h2 class="h200">Attributes</h2>
+             <dl class="attributes attributes-small">
+              <dt class="body-small">Companion</dt>
+              <dd class="body-medium">
+               <a href="vulcan/JsonDecoder$.html">object</a>
+              </dd>
+              <dt class="body-small">Source</dt>
+              <dd class="body-medium">
+               <a href="https://github.com/typelevel/vulcan/blob/853f9cf6a395eb89f1790365ffc299165222c815/modules/core/src/main/scala/org/typelevel/vulcan/JsonDecoder.scala#L28" target="_blank">JsonDecoder.scala</a>
+              </dd>
+              <dt class="body-small">Supertypes</dt>
+              <dd class="body-medium">
+               <div class="mono-small-block supertypes">
+                <div>
+                 class <span data-unresolved-link="" t="n">Object</span>
+                </div>
+                <div>
+                 trait <span data-unresolved-link="" t="n">Matchable</span>
+                </div>
+                <div>
+                 class <span data-unresolved-link="" t="n">Any</span>
+                </div>
+                <span></span>
+               </div>
+              </dd>
+             </dl>
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+        <div class="documentableElement">
+         <div class="documentableElement-expander">
+          <button class="icon-button ar show-content"></button>
+          <div class="header monospace mono-medium">
+           <div class="signature">
+            <span class="modifiers"></span><span class="kind"><span t="k">object </span></span><a href="vulcan/JsonDecoder$.html" t="n" class="documentableName ">JsonDecoder</a>
+           </div>
+          </div>
+         </div>
+         <div class="docs">
+          <span class="modifiers"></span>
+          <div>
+           <div class="originInfo"></div>
+           <div class="memberDocumentation">
+            <div class="cover">
+             <div class="doc"></div>
+             <h2 class="h200">Attributes</h2>
+             <dl class="attributes attributes-small">
+              <dt class="body-small">Companion</dt>
+              <dd class="body-medium">
+               <a href="vulcan/JsonDecoder.html">trait</a>
+              </dd>
+              <dt class="body-small">Source</dt>
+              <dd class="body-medium">
+               <a href="https://github.com/typelevel/vulcan/blob/853f9cf6a395eb89f1790365ffc299165222c815/modules/core/src/main/scala/org/typelevel/vulcan/JsonDecoder.scala#L34" target="_blank">JsonDecoder.scala</a>
+              </dd>
+              <dt class="body-small">Supertypes</dt>
+              <dd class="body-medium">
+               <div class="mono-small-block supertypes">
+                <div>
+                 class <span data-unresolved-link="" t="n">Object</span>
+                </div>
+                <div>
+                 trait <span data-unresolved-link="" t="n">Matchable</span>
+                </div>
+                <div>
+                 class <span data-unresolved-link="" t="n">Any</span>
+                </div>
+                <span></span>
+               </div>
+              </dd>
+              <dt class="body-small">Self type</dt>
+              <dd class="body-medium">
+               <div class="mono-small-block supertypes">
+                <span></span>
+                <div>
+                 <a href="vulcan/JsonDecoder$.html" t="n">JsonDecoder</a>.<span t="k">type</span>
+                </div>
+               </div>
+              </dd>
+             </dl>
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+        <div class="documentableElement">
+         <div class="documentableElement-expander">
+          <button class="icon-button ar show-content"></button>
+          <div class="header monospace mono-medium">
+           <div class="signature">
+            <span class="modifiers"></span><span class="kind"><span t="k">trait </span></span><a href="vulcan/JsonEncoder.html" t="n" class="documentableName ">JsonEncoder</a>[<span t="k"></span><span data-unresolved-link="" t="t">A</span>]
+           </div>
+          </div>
+         </div>
+         <div class="docs">
+          <span class="modifiers"></span>
+          <div>
+           <div class="originInfo"></div>
+           <div class="memberDocumentation">
+            <div class="documentableBrief doc">
+             <p><span><span>Encodes values of type <code>A</code> to Avro <code>Json</code></span>.</span></p>
+            </div>
+            <div class="cover">
+             <div class="doc">
+              <div>
+               <p><span><span><span>Encodes values of type <code>A</code> to Avro <code>Json</code></span>.</span></span></p>
+               <p><span>Note encoders are compiled once for the schema using the <a href="vulcan/Codec.html#jsonEncoder-0">Codec#jsonEncoder</a> function, and can be reused as many times as needed, supporting concurrent encodes. </span></p>
+              </div>
+             </div>
+             <h2 class="h200">Attributes</h2>
+             <dl class="attributes attributes-small">
+              <dt class="body-small">Companion</dt>
+              <dd class="body-medium">
+               <a href="vulcan/JsonEncoder$.html">object</a>
+              </dd>
+              <dt class="body-small">Source</dt>
+              <dd class="body-medium">
+               <a href="https://github.com/typelevel/vulcan/blob/853f9cf6a395eb89f1790365ffc299165222c815/modules/core/src/main/scala/org/typelevel/vulcan/JsonEncoder.scala#L32" target="_blank">JsonEncoder.scala</a>
+              </dd>
+              <dt class="body-small">Supertypes</dt>
+              <dd class="body-medium">
+               <div class="mono-small-block supertypes">
+                <div>
+                 class <span data-unresolved-link="" t="n">Object</span>
+                </div>
+                <div>
+                 trait <span data-unresolved-link="" t="n">Matchable</span>
+                </div>
+                <div>
+                 class <span data-unresolved-link="" t="n">Any</span>
+                </div>
+                <span></span>
+               </div>
+              </dd>
+             </dl>
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+        <div class="documentableElement">
+         <div class="documentableElement-expander">
+          <button class="icon-button ar show-content"></button>
+          <div class="header monospace mono-medium">
+           <div class="signature">
+            <span class="modifiers"></span><span class="kind"><span t="k">object </span></span><a href="vulcan/JsonEncoder$.html" t="n" class="documentableName ">JsonEncoder</a>
+           </div>
+          </div>
+         </div>
+         <div class="docs">
+          <span class="modifiers"></span>
+          <div>
+           <div class="originInfo"></div>
+           <div class="memberDocumentation">
+            <div class="cover">
+             <div class="doc"></div>
+             <h2 class="h200">Attributes</h2>
+             <dl class="attributes attributes-small">
+              <dt class="body-small">Companion</dt>
+              <dd class="body-medium">
+               <a href="vulcan/JsonEncoder.html">trait</a>
+              </dd>
+              <dt class="body-small">Source</dt>
+              <dd class="body-medium">
+               <a href="https://github.com/typelevel/vulcan/blob/853f9cf6a395eb89f1790365ffc299165222c815/modules/core/src/main/scala/org/typelevel/vulcan/JsonEncoder.scala#L38" target="_blank">JsonEncoder.scala</a>
+              </dd>
+              <dt class="body-small">Supertypes</dt>
+              <dd class="body-medium">
+               <div class="mono-small-block supertypes">
+                <div>
+                 class <span data-unresolved-link="" t="n">Object</span>
+                </div>
+                <div>
+                 trait <span data-unresolved-link="" t="n">Matchable</span>
+                </div>
+                <div>
+                 class <span data-unresolved-link="" t="n">Any</span>
+                </div>
+                <span></span>
+               </div>
+              </dd>
+              <dt class="body-small">Self type</dt>
+              <dd class="body-medium">
+               <div class="mono-small-block supertypes">
+                <span></span>
+                <div>
+                 <a href="vulcan/JsonEncoder$.html" t="n">JsonEncoder</a>.<span t="k">type</span>
+                </div>
+               </div>
+              </dd>
+             </dl>
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+        <div class="documentableElement" data-f-keywords="sealed,abstract">
+         <div class="documentableElement-expander">
+          <button class="icon-button ar show-content"></button>
+          <div class="header monospace mono-medium">
+           <div class="signature">
+            <span class="modifiers"><span t="k">sealed abstract </span></span><span class="kind"><span t="k">class </span></span><a href="vulcan/LogicalType.html" t="n" class="documentableName ">LogicalType</a>
+           </div>
+          </div>
+         </div>
+         <div class="docs">
+          <span class="modifiers"></span>
+          <div>
+           <div class="originInfo"></div>
+           <div class="memberDocumentation">
+            <div class="documentableBrief doc">
+             <p><span>Logical type annotating an underlying Avro type.</span></p>
+            </div>
+            <div class="cover">
+             <div class="doc">
+              <p><span><span>Logical type annotating an underlying Avro type.</span></span></p>
+             </div>
+             <h2 class="h200">Attributes</h2>
+             <dl class="attributes attributes-small">
+              <dt class="body-small">Companion</dt>
+              <dd class="body-medium">
+               <a href="vulcan/LogicalType$.html">object</a>
+              </dd>
+              <dt class="body-small">Source</dt>
+              <dd class="body-medium">
+               <a href="https://github.com/typelevel/vulcan/blob/853f9cf6a395eb89f1790365ffc299165222c815/modules/core/src/main/scala/org/typelevel/vulcan/LogicalType.scala#L16" target="_blank">LogicalType.scala</a>
+              </dd>
+              <dt class="body-small">Supertypes</dt>
+              <dd class="body-medium">
+               <div class="mono-small-block supertypes">
+                <div>
+                 class <span data-unresolved-link="" t="n">Object</span>
+                </div>
+                <div>
+                 trait <span data-unresolved-link="" t="n">Matchable</span>
+                </div>
+                <div>
+                 class <span data-unresolved-link="" t="n">Any</span>
+                </div>
+                <span></span>
+               </div>
+              </dd>
+             </dl>
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+        <div class="documentableElement">
+         <div class="documentableElement-expander">
+          <button class="icon-button ar show-content"></button>
+          <div class="header monospace mono-medium">
+           <div class="signature">
+            <span class="modifiers"></span><span class="kind"><span t="k">object </span></span><a href="vulcan/LogicalType$.html" t="n" class="documentableName ">LogicalType</a>
+           </div>
+          </div>
+         </div>
+         <div class="docs">
+          <span class="modifiers"></span>
+          <div>
+           <div class="originInfo"></div>
+           <div class="memberDocumentation">
+            <div class="cover">
+             <div class="doc"></div>
+             <h2 class="h200">Attributes</h2>
+             <dl class="attributes attributes-small">
+              <dt class="body-small">Companion</dt>
+              <dd class="body-medium">
+               <a href="vulcan/LogicalType.html">class</a>
+              </dd>
+              <dt class="body-small">Source</dt>
+              <dd class="body-medium">
+               <a href="https://github.com/typelevel/vulcan/blob/853f9cf6a395eb89f1790365ffc299165222c815/modules/core/src/main/scala/org/typelevel/vulcan/LogicalType.scala#L22" target="_blank">LogicalType.scala</a>
+              </dd>
+              <dt class="body-small">Supertypes</dt>
+              <dd class="body-medium">
+               <div class="mono-small-block supertypes">
+                <div>
+                 trait <span data-unresolved-link="" t="n">Sum</span>
+                </div>
+                <div>
+                 trait <span data-unresolved-link="" t="n">Mirror</span>
+                </div>
+                <div>
+                 class <span data-unresolved-link="" t="n">Object</span>
+                </div>
+                <div>
+                 trait <span data-unresolved-link="" t="n">Matchable</span>
+                </div>
+                <div>
+                 class <span data-unresolved-link="" t="n">Any</span>
+                </div>
+                <span></span>
+               </div>
+              </dd>
+              <dt class="body-small">Self type</dt>
+              <dd class="body-medium">
+               <div class="mono-small-block supertypes">
+                <span></span>
+                <div>
+                 <a href="vulcan/LogicalType$.html" t="n">LogicalType</a>.<span t="k">type</span>
+                </div>
+               </div>
+              </dd>
+             </dl>
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+        <div class="documentableElement" data-f-keywords="sealed,abstract">
+         <div class="documentableElement-expander">
+          <button class="icon-button ar show-content"></button>
+          <div class="header monospace mono-medium">
+           <div class="signature">
+            <span class="modifiers"><span t="k">sealed abstract </span></span><span class="kind"><span t="k">class </span></span><a href="vulcan/Prism.html" t="n" class="documentableName ">Prism</a>[<span t="k"></span><span data-unresolved-link="" t="t">S</span>, <span t="k"></span><span data-unresolved-link="" t="t">A</span>]
+           </div>
+          </div>
+         </div>
+         <div class="docs">
+          <span class="modifiers"></span>
+          <div>
+           <div class="originInfo"></div>
+           <div class="memberDocumentation">
+            <div class="documentableBrief doc">
+             <p><span>Optic used for selecting a part of a coproduct type.</span></p>
+            </div>
+            <div class="cover">
+             <div class="doc">
+              <p><span><span>Optic used for selecting a part of a coproduct type.</span> </span></p>
+             </div>
+             <h2 class="h200">Attributes</h2>
+             <dl class="attributes attributes-small">
+              <dt class="body-small">Companion</dt>
+              <dd class="body-medium">
+               <a href="vulcan/Prism$.html">object</a>
+              </dd>
+              <dt class="body-small">Source</dt>
+              <dd class="body-medium">
+               <a href="https://github.com/typelevel/vulcan/blob/853f9cf6a395eb89f1790365ffc299165222c815/modules/core/src/main/scala/org/typelevel/vulcan/Prism.scala#L18" target="_blank">Prism.scala</a>
+              </dd>
+              <dt class="body-small">Supertypes</dt>
+              <dd class="body-medium">
+               <div class="mono-small-block supertypes">
+                <div>
+                 class <span data-unresolved-link="" t="n">Object</span>
+                </div>
+                <div>
+                 trait <span data-unresolved-link="" t="n">Matchable</span>
+                </div>
+                <div>
+                 class <span data-unresolved-link="" t="n">Any</span>
+                </div>
+                <span></span>
+               </div>
+              </dd>
+             </dl>
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+        <div class="documentableElement">
+         <div class="documentableElement-expander">
+          <button class="icon-button ar show-content"></button>
+          <div class="header monospace mono-medium">
+           <div class="signature">
+            <span class="modifiers"></span><span class="kind"><span t="k">object </span></span><a href="vulcan/Prism$.html" t="n" class="documentableName ">Prism</a>
+           </div>
+          </div>
+         </div>
+         <div class="docs">
+          <span class="modifiers"></span>
+          <div>
+           <div class="originInfo"></div>
+           <div class="memberDocumentation">
+            <div class="cover">
+             <div class="doc"></div>
+             <h2 class="h200">Attributes</h2>
+             <dl class="attributes attributes-small">
+              <dt class="body-small">Companion</dt>
+              <dd class="body-medium">
+               <a href="vulcan/Prism.html">class</a>
+              </dd>
+              <dt class="body-small">Source</dt>
+              <dd class="body-medium">
+               <a href="https://github.com/typelevel/vulcan/blob/853f9cf6a395eb89f1790365ffc299165222c815/modules/core/src/main/scala/org/typelevel/vulcan/Prism.scala#L27" target="_blank">Prism.scala</a>
+              </dd>
+              <dt class="body-small">Supertypes</dt>
+              <dd class="body-medium">
+               <div class="mono-small-block supertypes">
+                <div>
+                 class <span data-unresolved-link="" t="n">Object</span>
+                </div>
+                <div>
+                 trait <span data-unresolved-link="" t="n">Matchable</span>
+                </div>
+                <div>
+                 class <span data-unresolved-link="" t="n">Any</span>
+                </div>
+                <span></span>
+               </div>
+              </dd>
+              <dt class="body-small">Self type</dt>
+              <dd class="body-medium">
+               <div class="mono-small-block supertypes">
+                <span></span>
+                <div>
+                 <a href="vulcan/Prism$.html" t="n">Prism</a>.<span t="k">type</span>
+                </div>
+               </div>
+              </dd>
+             </dl>
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+        <div class="documentableElement" data-f-keywords="sealed,abstract">
+         <div class="documentableElement-expander">
+          <button class="icon-button ar show-content"></button>
+          <div class="header monospace mono-medium">
+           <div class="signature">
+            <span class="modifiers"><span t="k">sealed abstract </span></span><span class="kind"><span t="k">class </span></span><a href="vulcan/Schema.html" t="n" class="documentableName ">Schema</a>
+           </div>
+          </div>
+         </div>
+         <div class="docs">
+          <span class="modifiers"></span>
+          <div>
+           <div class="originInfo"></div>
+           <div class="memberDocumentation">
+            <div class="documentableBrief doc">
+             <p><span>Immutable Avro schema.</span></p>
+            </div>
+            <div class="cover">
+             <div class="doc">
+              <p><span><span>Immutable Avro schema.</span> Not validated, so not necessarily a valid Avro schema.</span></p>
+             </div>
+             <h2 class="h200">Attributes</h2>
+             <dl class="attributes attributes-small">
+              <dt class="body-small">Companion</dt>
+              <dd class="body-medium">
+               <a href="vulcan/Schema$.html">object</a>
+              </dd>
+              <dt class="body-small">Source</dt>
+              <dd class="body-medium">
+               <a href="https://github.com/typelevel/vulcan/blob/853f9cf6a395eb89f1790365ffc299165222c815/modules/core/src/main/scala/org/typelevel/vulcan/Schema.scala#L21" target="_blank">Schema.scala</a>
+              </dd>
+              <dt class="body-small">Supertypes</dt>
+              <dd class="body-medium">
+               <div class="mono-small-block supertypes">
+                <div>
+                 class <span data-unresolved-link="" t="n">Object</span>
+                </div>
+                <div>
+                 trait <span data-unresolved-link="" t="n">Matchable</span>
+                </div>
+                <div>
+                 class <span data-unresolved-link="" t="n">Any</span>
+                </div>
+                <span></span>
+               </div>
+              </dd>
+              <dt class="body-small">Known subtypes</dt>
+              <dd class="body-medium">
+               <div class="mono-small-block subtypes">
+                <div>
+                 class <a href="vulcan/Schema$$Array.html" t="n">Array</a>
+                </div>
+                <div>
+                 class <a href="vulcan/Schema$$Boolean.html" t="n">Boolean</a>
+                </div>
+                <div>
+                 object <a href="vulcan/Schema$$Boolean$.html" t="n">Boolean</a>
+                </div>
+                <div>
+                 class <a href="vulcan/Schema$$Bytes.html" t="n">Bytes</a>
+                </div>
+                <div>
+                 object <a href="vulcan/Schema$$Bytes$.html" t="n">Bytes</a>
+                </div>
+                <div>
+                 class <a href="vulcan/Schema$$Double.html" t="n">Double</a>
+                </div>
+                <div>
+                 object <a href="vulcan/Schema$$Double$.html" t="n">Double</a>
+                </div>
+                <div>
+                 class <a href="vulcan/Schema$$Float.html" t="n">Float</a>
+                </div>
+                <div>
+                 object <a href="vulcan/Schema$$Float$.html" t="n">Float</a>
+                </div>
+                <div>
+                 class <a href="vulcan/Schema$$Int.html" t="n">Int</a>
+                </div>
+                <div>
+                 object <a href="vulcan/Schema$$Int$.html" t="n">Int</a>
+                </div>
+                <div>
+                 class <a href="vulcan/Schema$$Long.html" t="n">Long</a>
+                </div>
+                <div>
+                 object <a href="vulcan/Schema$$Long$.html" t="n">Long</a>
+                </div>
+                <div>
+                 class <a href="vulcan/Schema$$Map.html" t="n">Map</a>
+                </div>
+                <div>
+                 class <a href="vulcan/Schema$$Named.html" t="n">Named</a>
+                </div>
+                <div>
+                 class <a href="vulcan/Schema$$Enum.html" t="n">Enum</a>
+                </div>
+                <div>
+                 class <a href="vulcan/Schema$$Fixed.html" t="n">Fixed</a>
+                </div>
+                <div>
+                 class <a href="vulcan/Schema$$Record.html" t="n">Record</a>
+                </div>
+                <div>
+                 class <a href="vulcan/Schema$$Null.html" t="n">Null</a>
+                </div>
+                <div>
+                 object <a href="vulcan/Schema$$Null$.html" t="n">Null</a>
+                </div>
+                <div>
+                 class <a href="vulcan/Schema$$Ref.html" t="n">Ref</a>
+                </div>
+                <div>
+                 class <a href="vulcan/Schema$$String.html" t="n">String</a>
+                </div>
+                <div>
+                 object <a href="vulcan/Schema$$String$.html" t="n">String</a>
+                </div>
+                <div>
+                 class <a href="vulcan/Schema$$Union.html" t="n">Union</a>
+                </div>
+                <span class="show-all-code show-content text-button h100">Show all</span>
+               </div>
+              </dd>
+             </dl>
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+        <div class="documentableElement">
+         <div class="documentableElement-expander">
+          <button class="icon-button ar show-content"></button>
+          <div class="header monospace mono-medium">
+           <div class="signature">
+            <span class="modifiers"></span><span class="kind"><span t="k">object </span></span><a href="vulcan/Schema$.html" t="n" class="documentableName ">Schema</a>
+           </div>
+          </div>
+         </div>
+         <div class="docs">
+          <span class="modifiers"></span>
+          <div>
+           <div class="originInfo"></div>
+           <div class="memberDocumentation">
+            <div class="cover">
+             <div class="doc"></div>
+             <h2 class="h200">Attributes</h2>
+             <dl class="attributes attributes-small">
+              <dt class="body-small">Companion</dt>
+              <dd class="body-medium">
+               <a href="vulcan/Schema.html">class</a>
+              </dd>
+              <dt class="body-small">Source</dt>
+              <dd class="body-medium">
+               <a href="https://github.com/typelevel/vulcan/blob/853f9cf6a395eb89f1790365ffc299165222c815/modules/core/src/main/scala/org/typelevel/vulcan/Schema.scala#L39" target="_blank">Schema.scala</a>
+              </dd>
+              <dt class="body-small">Supertypes</dt>
+              <dd class="body-medium">
+               <div class="mono-small-block supertypes">
+                <div>
+                 trait <span data-unresolved-link="" t="n">Sum</span>
+                </div>
+                <div>
+                 trait <span data-unresolved-link="" t="n">Mirror</span>
+                </div>
+                <div>
+                 class <span data-unresolved-link="" t="n">Object</span>
+                </div>
+                <div>
+                 trait <span data-unresolved-link="" t="n">Matchable</span>
+                </div>
+                <div>
+                 class <span data-unresolved-link="" t="n">Any</span>
+                </div>
+                <span></span>
+               </div>
+              </dd>
+              <dt class="body-small">Self type</dt>
+              <dd class="body-medium">
+               <div class="mono-small-block supertypes">
+                <span></span>
+                <div>
+                 <a href="vulcan/Schema$.html" t="n">Schema</a>.<span t="k">type</span>
+                </div>
+               </div>
+              </dd>
+             </dl>
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+       </div>
+      </section>
+     </div>
+    </section>
+   </div>
+  </div>
+ </div>
+</section></div><div id="toc" class="body-small"><div id="toc-container"><span class="toc-title h200">In this article</span><nav class="toc-nav"><ul class="toc-list"><li><a href="#members-list">Members list</a><ul><li><a href="#Packages">Packages</a></li><li><a href="#Type-members">Type members</a><ul><li><a href="#Classlikes">Classlikes</a></li></ul></li></ul></li></ul></nav></div></div></div><div id="footer" class="body-small mobile-footer"><div class="left-container">Generated with</div><div class="right-container"><a href="https://github.com/typelevel/vulcan"><button class="icon-button gh"></button></a><a href="https://discord.gg/Q8KBnyC776"><button class="icon-button discord"></button></a><div class="text">Licensed under Apache License, Version 2.0.</div></div><div class="text-mobile">Licensed under Apache License, Version 2.0.</div></div></div></div></body></html>
