@@ -162,12 +162,12 @@
 //             codec = Validated(
 //               codec = ImapErrors(
 //                 codec = Codec(&quot;long&quot;),
-//                 f = vulcan.Codec$WithValidSchema$$Lambda/0x00007f5659e72378@35a8c678,
-//                 g = vulcan.Codec$WithValidSchema$$Lambda/0x00007f5659e72748@7914ab6e
+//                 f = vulcan.Codec$WithValidSchema$$Lambda/0x00007fe86de63a08@794d8aaa,
+//                 g = vulcan.Codec$WithValidSchema$$Lambda/0x00007fe86de63dd8@5ec67d0b
 //               ),
 //               validSchema = &quot;long&quot;
 //             ),
-//             logicalType = org.apache.avro.LogicalTypes$TimestampMillis@2257df61
+//             logicalType = org.apache.avro.LogicalTypes$TimestampMillis@18041c8
 //           ),
 //           validSchema = {&quot;type&quot;:&quot;long&quot;,&quot;logicalType&quot;:&quot;timestamp-millis&quot;}
 //         ),
@@ -205,19 +205,19 @@
 //         codec = Validated(
 //           codec = ImapErrors(
 //             codec = Codec(&quot;long&quot;),
-//             f = vulcan.Codec$WithValidSchema$$Lambda/0x00007f5659e72378@35a8c678,
-//             g = vulcan.Codec$WithValidSchema$$Lambda/0x00007f5659e72748@7914ab6e
+//             f = vulcan.Codec$WithValidSchema$$Lambda/0x00007fe86de63a08@794d8aaa,
+//             g = vulcan.Codec$WithValidSchema$$Lambda/0x00007fe86de63dd8@5ec67d0b
 //           ),
 //           validSchema = &quot;long&quot;
 //         ),
-//         logicalType = org.apache.avro.LogicalTypes$TimestampMillis@2257df61
+//         logicalType = org.apache.avro.LogicalTypes$TimestampMillis@18041c8
 //       ),
 //       validSchema = {&quot;type&quot;:&quot;long&quot;,&quot;logicalType&quot;:&quot;timestamp-millis&quot;}
 //     ),
 //     typeName = &quot;Instant&quot;
 //   ),
-//   f = vulcan.Codec$WithValidSchema$$Lambda/0x00007f5659e72378@382f8806,
-//   g = vulcan.Codec$WithValidSchema$$Lambda/0x00007f5659e72748@79013850
+//   f = vulcan.Codec$WithValidSchema$$Lambda/0x00007fe86de63a08@5a09035f,
+//   g = vulcan.Codec$WithValidSchema$$Lambda/0x00007fe86de63dd8@5c79f992
 // )</span></code></pre>
         <p>When we have a newtype where we ensure values are valid, we can use <code>imapError</code> instead.</p>
         <pre><code class="nohighlight"><span class="keyword">import</span><span> </span><span class="identifier">vulcan</span><span>.</span><span class="type-name">AvroError</span><span>
@@ -235,7 +235,7 @@
 </span><span class="comment">// res5: Codec.Aux[Codec.string.AvroType, SerialNumber] = ImapErrors(
 //   codec = Codec(&quot;string&quot;),
 //   f = &lt;function1&gt;,
-//   g = vulcan.Codec$$Lambda/0x00007f5659f1d498@6764d1eb
+//   g = vulcan.Codec$$Lambda/0x00007fe86df0edf0@66565ea4
 // )</span></code></pre>
         
         <h2 id="decimals" class="section"><a class="anchor-link left" href="#decimals"><i class="icofont-laika link">&#xef71;</i></a>Decimals</h2>
@@ -395,8 +395,8 @@
 //   codec = Validated(
 //     codec = UnionCodec(
 //       alts = Append(
-//         leftNE = Singleton(a = vulcan.Codec$Alt$$anon$6@5bae31d),
-//         rightNE = Singleton(a = vulcan.Codec$Alt$$anon$6@14f0af77)
+//         leftNE = Singleton(a = vulcan.Codec$Alt$$anon$6@22b51aa1),
+//         rightNE = Singleton(a = vulcan.Codec$Alt$$anon$6@449f3623)
 //       )
 //     ),
 //     validSchema = [&quot;int&quot;,&quot;string&quot;]
