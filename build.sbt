@@ -28,9 +28,6 @@ inThisBuild(
     tlBaseVersion := "1.14",
     tlFatalWarnings := false,
     tlSiteKeepFiles := false,
-    // Publish snapshots and the website from series/1.x until the 2.0.0 release
-    tlCiReleaseBranches := Seq("series/1.x"),
-    tlSitePublishBranch := Some("series/1.x"),
     mimaBinaryIssueFilters ++= {
       import com.typesafe.tools.mima.core.*
       Seq(
