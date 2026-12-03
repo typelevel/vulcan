@@ -259,6 +259,29 @@
 //   &quot;precision&quot; : 10,
 //   &quot;scale&quot; : 2
 // })</span></code></pre>
+        <p><code>Codec.decimalFixed</code> encodes decimals as fixed types instead, where the precision cannot exceed the number of digits which fit in the size.</p>
+        <pre><code class="nohighlight"><span class="type-name">Codec</span><span>.</span><span class="identifier">decimalFixed</span><span>(
+  </span><span class="identifier">name</span><span> = </span><span class="string-literal">&quot;Price&quot;</span><span>,
+  </span><span class="identifier">namespace</span><span> = </span><span class="string-literal">&quot;com.example&quot;</span><span>,
+  </span><span class="identifier">size</span><span> = </span><span class="number-literal">8</span><span>,
+  </span><span class="identifier">precision</span><span> = </span><span class="number-literal">18</span><span>,
+  </span><span class="identifier">scale</span><span> = </span><span class="number-literal">2</span><span>
+)
+</span><span class="comment">// res7: Codec[BigDecimal] = Codec({
+//   &quot;type&quot; : &quot;fixed&quot;,
+//   &quot;name&quot; : &quot;Price&quot;,
+//   &quot;namespace&quot; : &quot;com.example&quot;,
+//   &quot;size&quot; : 8,
+//   &quot;logicalType&quot; : &quot;decimal&quot;,
+//   &quot;precision&quot; : 18,
+//   &quot;scale&quot; : 2
+// })</span></code></pre>
+        <p>For <code>BigDecimal</code>s with any precision and scale, <code>Codec.bigDecimal</code> uses the <code>big-decimal</code> logical type, which includes the scale in every value.</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="type-name">Codec</span><span>.</span><span class="identifier">bigDecimal</span><span>
+</span><span class="comment">// res8: Codec[BigDecimal] = Codec({
+//   &quot;type&quot; : &quot;bytes&quot;,
+//   &quot;logicalType&quot; : &quot;big-decimal&quot;
+// })</span></code></pre>
         
         <h2 id="enumerations" class="section"><a class="anchor-link left" href="#enumerations"><i class="icofont-laika link">&#xef71;</i></a>Enumerations</h2>
         <p>Avro enumerations closely correspond to <code>sealed trait</code>s with <code>case object</code>s.</p>
@@ -286,7 +309,7 @@
   },
   </span><span class="identifier">default</span><span> = </span><span class="type-name">Some</span><span>(</span><span class="type-name">Banana</span><span>)
 )
-</span><span class="comment">// res7: Codec[Fruit] = Codec({
+</span><span class="comment">// res9: Codec[Fruit] = Codec({
 //   &quot;type&quot; : &quot;enum&quot;,
 //   &quot;name&quot; : &quot;Fruit&quot;,
 //   &quot;namespace&quot; : &quot;com.example&quot;,
@@ -321,12 +344,21 @@
   </span><span class="identifier">decode</span><span> = </span><span class="identifier">bytes</span><span> =&gt; </span><span class="type-name">Pence</span><span>(</span><span class="identifier">bytes</span><span>.</span><span class="identifier">head</span><span>),
   </span><span class="identifier">doc</span><span> = </span><span class="type-name">Some</span><span>(</span><span class="string-literal">&quot;Amount of pence as a single byte&quot;</span><span>)
 )
-</span><span class="comment">// res8: Codec[Pence] = Codec({
+</span><span class="comment">// res10: Codec[Pence] = Codec({
 //   &quot;type&quot; : &quot;fixed&quot;,
 //   &quot;name&quot; : &quot;Pence&quot;,
 //   &quot;namespace&quot; : &quot;com.example&quot;,
 //   &quot;doc&quot; : &quot;Amount of pence as a single byte&quot;,
 //   &quot;size&quot; : 1
+// })</span></code></pre>
+        <p><code>Codec.uuidFixed</code> and <code>Codec.duration</code> define fixed types for <code>UUID</code>s and <code>Codec.TimePeriod</code>s, with the <code>uuid</code> and <code>duration</code> logical types.</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="type-name">Codec</span><span>.</span><span class="identifier">uuidFixed</span><span>(</span><span class="identifier">name</span><span> = </span><span class="string-literal">&quot;Id&quot;</span><span>, </span><span class="identifier">namespace</span><span> = </span><span class="string-literal">&quot;com.example&quot;</span><span>)
+</span><span class="comment">// res11: Codec[UUID] = Codec({
+//   &quot;type&quot; : &quot;fixed&quot;,
+//   &quot;name&quot; : &quot;Id&quot;,
+//   &quot;namespace&quot; : &quot;com.example&quot;,
+//   &quot;size&quot; : 16,
+//   &quot;logicalType&quot; : &quot;uuid&quot;
 // })</span></code></pre>
         
         <h2 id="records" class="section"><a class="anchor-link left" href="#records"><i class="icofont-laika link">&#xef71;</i></a>Records</h2>
@@ -348,7 +380,7 @@
     </span><span class="identifier">field</span><span>(</span><span class="string-literal">&quot;age&quot;</span><span>, </span><span class="identifier">_</span><span>.</span><span class="identifier">age</span><span>, </span><span class="identifier">default</span><span> = </span><span class="type-name">Some</span><span>(</span><span class="type-name">None</span><span>))
   ).</span><span class="identifier">mapN</span><span>(</span><span class="type-name">Person</span><span>(</span><span class="identifier">_</span><span>, </span><span class="identifier">_</span><span>, </span><span class="identifier">_</span><span>))
 }
-</span><span class="comment">// res9: Codec[Person] = Codec({
+</span><span class="comment">// res12: Codec[Person] = Codec({
 //   &quot;type&quot; : &quot;record&quot;,
 //   &quot;name&quot; : &quot;Person&quot;,
 //   &quot;namespace&quot; : &quot;com.example&quot;,
@@ -397,7 +429,7 @@
 }
 
 </span><span class="type-name">Codec</span><span>[</span><span class="type-name">Category</span><span>]
-</span><span class="comment">// res10: Codec[Category] = Codec({
+</span><span class="comment">// res13: Codec[Category] = Codec({
 //   &quot;type&quot; : &quot;record&quot;,
 //   &quot;name&quot; : &quot;Category&quot;,
 //   &quot;namespace&quot; : &quot;com.example&quot;,
@@ -436,7 +468,7 @@
 }
 
 </span><span class="type-name">Codec</span><span>[</span><span class="type-name">Node</span><span>[</span><span class="type-name">Int</span><span>]]
-</span><span class="comment">// res11: Codec[Node[Int]] = Codec({
+</span><span class="comment">// res14: Codec[Node[Int]] = Codec({
 //   &quot;type&quot; : &quot;record&quot;,
 //   &quot;name&quot; : &quot;Node&quot;,
 //   &quot;namespace&quot; : &quot;com.example&quot;,
@@ -475,7 +507,7 @@
 </span><span class="type-name">Codec</span><span>.</span><span class="identifier">union</span><span>[</span><span class="type-name">FirstOrSecond</span><span>] { </span><span class="identifier">alt</span><span> =&gt;
   </span><span class="identifier">alt</span><span>[</span><span class="type-name">First</span><span>] |+| </span><span class="identifier">alt</span><span>[</span><span class="type-name">Second</span><span>]
 }
-</span><span class="comment">// res12: Codec[FirstOrSecond] = Codec([
+</span><span class="comment">// res15: Codec[FirstOrSecond] = Codec([
 //   &quot;int&quot;,
 //   &quot;string&quot;
 // ])</span></code></pre>
