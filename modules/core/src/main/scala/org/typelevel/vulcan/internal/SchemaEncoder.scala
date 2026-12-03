@@ -169,6 +169,65 @@ private[vulcan] object SchemaEncoder {
   private def encodeProps(props: JsonObject, reserved: Set[String]): List[(String, Json)] =
     props.toList.filterNot { case (key, _) => reserved.contains(key) }
 
+  def encodeCanonical(schema: Schema): Json =
+    encodeCanonical(schema, mutable.Set.empty)
+
+  private def encodeCanonical(schema: Schema, knownNames: mutable.Set[String]): Json =
+    schema match {
+      case named: Schema.Named =>
+        if (knownNames.add(named.fullName)) encodeCanonicalNamed(named, knownNames)
+        else Json.fromString(named.fullName)
+
+      case ref: Schema.Ref =>
+        Json.fromString(ref.fullName)
+
+      case union: Schema.Union =>
+        Json.fromValues(union.types.map(encodeCanonical(_, knownNames)))
+
+      case array: Schema.Array =>
+        Json.obj(
+          "type" -> Json.fromString("array"),
+          "items" -> encodeCanonical(array.items, knownNames)
+        )
+
+      case map: Schema.Map =>
+        Json.obj(
+          "type" -> Json.fromString("map"),
+          "values" -> encodeCanonical(map.values, knownNames)
+        )
+
+      // Primitives, without their props
+      case _ =>
+        Json.fromString(SchemaNames.typeName(schema))
+    }
+
+  private def encodeCanonicalNamed(named: Schema.Named, knownNames: mutable.Set[String]): Json = {
+    val attribute =
+      named match {
+        case record: Schema.Record =>
+          val fields = record.fields.map { field =>
+            Json.obj(
+              "name" -> Json.fromString(field.name),
+              "type" -> encodeCanonical(field.schema, knownNames)
+            )
+          }
+
+          "fields" -> Json.fromValues(fields)
+
+        case enumeration: Schema.Enum =>
+          "symbols" -> Json.fromValues(enumeration.symbols.map(Json.fromString))
+
+        case fixed: Schema.Fixed =>
+          "size" -> Json.fromInt(fixed.size)
+      }
+
+    Json.obj(
+      "name" -> Json.fromString(named.fullName),
+      "type" -> Json.fromString(SchemaNames.typeName(named)),
+      attribute
+    )
+  }
+
   private[vulcan] val SchemaReserved: Set[String] =
     Set(
       "aliases",
