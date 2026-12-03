@@ -66,6 +66,24 @@ Avro decimals closely correspond to `BigDecimal`s with a fixed precision and sca
 Codec.decimal(precision = 10, scale = 2)
 ```
 
+`Codec.decimalFixed` encodes decimals as fixed types instead, where the precision cannot exceed the number of digits which fit in the size.
+
+```scala mdoc
+Codec.decimalFixed(
+  name = "Price",
+  namespace = "com.example",
+  size = 8,
+  precision = 18,
+  scale = 2
+)
+```
+
+For `BigDecimal`s with any precision and scale, `Codec.bigDecimal` uses the `big-decimal` logical type, which includes the scale in every value.
+
+```scala mdoc
+Codec.bigDecimal
+```
+
 ## Enumerations
 
 Avro enumerations closely correspond to `sealed trait`s with `case object`s.
@@ -125,6 +143,12 @@ Codec.fixed[Pence](
   decode = bytes => Pence(bytes.head),
   doc = Some("Amount of pence as a single byte")
 )
+```
+
+`Codec.uuidFixed` and `Codec.duration` define fixed types for `UUID`s and `Codec.TimePeriod`s, with the `uuid` and `duration` logical types.
+
+```scala mdoc
+Codec.uuidFixed(name = "Id", namespace = "com.example")
 ```
 
 ## Records

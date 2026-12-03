@@ -166,6 +166,6 @@ object LogicalType {
     } yield (precision, scale)
 
   /** Maximum number of digits which fit in the fixed size. */
-  private def maxPrecision(size: Int): Long =
-    math.round(math.floor(math.log10(2) * (8 * size - 1)))
+  private[vulcan] def maxPrecision(size: Int): Long =
+    math.round(math.floor(math.log10(2) * (8L * size - 1)))
 }
