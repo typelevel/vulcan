@@ -241,7 +241,7 @@ lazy val docs = project
           .site
           .metadata(
             title = Some("Vulcan · Functional Avro for Scala"),
-            description = Some("Functional Avro encodings for Scala on the JVM, Scala.js, and Scala Native."),
+            description = Some("Functional Avro encoders and decoders for Scala, Scala.js and Scala Native."),
             authors = developers.value.map(_.name),
             language = Some("en"),
             version = Some(version.value)
