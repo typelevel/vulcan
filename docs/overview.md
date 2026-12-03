@@ -26,6 +26,8 @@ Published for Scala @SCALA_PUBLISH_VERSIONS@, [Scala.js](https://www.scala-js.or
 
 For changes between versions, please refer to the [release notes](https://github.com/typelevel/vulcan/releases).
 
+To upgrade from 1.x, refer to the [migration guide](migration.md).
+
 ### External Modules
 
 Following is an incomplete list of third-party integrations.
