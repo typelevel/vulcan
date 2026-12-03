@@ -169,6 +169,7 @@
     <li class="level1 nav-leaf"><a href="overview.html">Overview</a></li>
     <li class="level1 active nav-leaf"><a href="#">Codecs</a></li>
     <li class="level1 nav-leaf"><a href="derivation.html">Derivation</a></li>
+    <li class="level1 nav-leaf"><a href="migration.html">Migration Guide</a></li>
     <li class="level1 nav-header">integrations</li>
     <li class="level2 nav-leaf"><a href="integrations/enumeratum.html">enumeratum</a></li>
     <li class="level2 nav-leaf"><a href="integrations/refined.html">refined</a></li>
@@ -189,6 +190,8 @@
     <li class="level1 nav-leaf"><a href="#records">Records</a></li>
     <li class="level1 nav-leaf"><a href="#recursive-types">Recursive Types</a></li>
     <li class="level1 nav-leaf"><a href="#unions">Unions</a></li>
+    <li class="level1 nav-leaf"><a href="#schema-resolution">Schema Resolution</a></li>
+    <li class="level1 nav-leaf"><a href="#untrusted-input">Untrusted Input</a></li>
   </ul>
 
   <p class="footer"><a href="https://github.com/typelevel/vulcan/tree/main/docs/codecs.md"><i class="icofont-laika edit" title="Edit">&#xef10;</i>Source for this page</a></p>
@@ -202,8 +205,8 @@
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">import</span><span> </span><span class="identifier">java</span><span>.</span><span class="identifier">time</span><span>.</span><span class="type-name">Instant</span><span>
 </span><span class="keyword">import</span><span> </span><span class="identifier">org</span><span>.</span><span class="identifier">typelevel</span><span>.</span><span class="identifier">vulcan</span><span>.</span><span class="type-name">Codec</span><span>
 
-</span><span class="type-name">Codec</span><span>[</span><span class="type-name">Option</span><span>[</span><span class="type-name">Instant</span><span>]]
-</span><span class="comment">// res1: Codec[Option[Instant]] = Codec([
+</span><span class="keyword">val</span><span> </span><span class="identifier">codec</span><span> = </span><span class="type-name">Codec</span><span>[</span><span class="type-name">Option</span><span>[</span><span class="type-name">Instant</span><span>]]
+</span><span class="comment">// codec: Codec[Option[Instant]] = Codec([
 //   &quot;null&quot;,
 //   {
 //     &quot;type&quot; : &quot;long&quot;,
@@ -212,8 +215,31 @@
 // ])</span></code></pre>
         <p>In some cases, it&#39;s not possible to generate Avro schemas. This is why <a class="api" href="api/org/typelevel/vulcan/Codec.html">Codec</a> <code>schema</code>s are wrapped in <code>Either</code> with error type <a class="api" href="api/org/typelevel/vulcan/AvroException.html">AvroException</a>. For example, Avro doesn&#39;t support nested unions, so what would happen when we try to ask for a <a class="api" href="api/org/typelevel/vulcan/Codec.html">Codec</a> for <code>Option[Option[Instant]]</code>?</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="type-name">Codec</span><span>[</span><span class="type-name">Option</span><span>[</span><span class="type-name">Option</span><span>[</span><span class="type-name">Instant</span><span>]]]
-</span><span class="comment">// res2: Codec[Option[Option[Instant]]] = org.typelevel.vulcan.AvroException$DuplicateUnionType: Duplicate null in union [&quot;null&quot;,&quot;null&quot;,{&quot;type&quot;:&quot;long&quot;,&quot;logicalType&quot;:&quot;timestamp-millis&quot;}]</span></code></pre>
-        <p>A <a class="api" href="api/org/typelevel/vulcan/Codec.html">Codec</a> compiles encoders for its schema, and decoders for the schema values were written with, called the writer schema. They are compiled when requested, so request them once and reuse them for any number of values. Encoding and decoding might also be unsuccessful, so results are wrapped in <code>Either</code> with error type <a class="api" href="api/org/typelevel/vulcan/AvroException.html">AvroException</a>. For example, what happens if we try to decode <code>Int</code>s written using a <code>Boolean</code> schema?</p>
+</span><span class="comment">// res1: Codec[Option[Option[Instant]]] = org.typelevel.vulcan.AvroException$DuplicateUnionType: Duplicate null in union [&quot;null&quot;,&quot;null&quot;,{&quot;type&quot;:&quot;long&quot;,&quot;logicalType&quot;:&quot;timestamp-millis&quot;}]</span></code></pre>
+        <p>A <a class="api" href="api/org/typelevel/vulcan/Codec.html">Codec</a> compiles encoders for its schema, and decoders for the schema values were written with, called the writer schema. They are compiled when requested, so request them once and reuse them for any number of values. For example, we can use <code>binaryEncoder</code> to encode values as Avro binary, and <code>binaryDecoder</code> to decode them, here with the schema of the <a class="api" href="api/org/typelevel/vulcan/Codec.html">Codec</a> as the writer schema.</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">for</span><span> {
+  </span><span class="identifier">schema</span><span> &lt;- </span><span class="identifier">codec</span><span>.</span><span class="identifier">schema</span><span>
+  </span><span class="identifier">encoder</span><span> &lt;- </span><span class="identifier">codec</span><span>.</span><span class="identifier">binaryEncoder</span><span>
+  </span><span class="identifier">decoder</span><span> &lt;- </span><span class="identifier">codec</span><span>.</span><span class="identifier">binaryDecoder</span><span>(</span><span class="identifier">schema</span><span>)
+  </span><span class="identifier">bytes</span><span> &lt;- </span><span class="identifier">encoder</span><span>.</span><span class="identifier">encode</span><span>(</span><span class="type-name">Some</span><span>(</span><span class="type-name">Instant</span><span>.</span><span class="type-name">EPOCH</span><span>))
+  </span><span class="identifier">instant</span><span> &lt;- </span><span class="identifier">decoder</span><span>.</span><span class="identifier">decode</span><span>(</span><span class="identifier">bytes</span><span>)
+} </span><span class="keyword">yield</span><span> (</span><span class="identifier">bytes</span><span>.</span><span class="identifier">toHex</span><span>, </span><span class="identifier">instant</span><span>)
+</span><span class="comment">// res2: Either[AvroException, Tuple2[String, Option[Instant]]] = Right(
+//   (&quot;0200&quot;, Some(1970-01-01T00:00:00Z))
+// )</span></code></pre>
+        <p>Avro binary uses <code>ByteVector</code>s from scodec-bits, where <code>toArray</code> gives an <code>Array[Byte]</code>, and <code>ByteVector.view</code> wraps an <code>Array[Byte]</code> without copying.</p>
+        <p>Similarly, we can use <code>jsonEncoder</code> and <code>jsonDecoder</code> for the <a href="https://avro.apache.org/docs/1.12.0/specification/#json-encoding">Avro JSON encoding</a>, using circe&#39;s <code>Json</code>.</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">for</span><span> {
+  </span><span class="identifier">schema</span><span> &lt;- </span><span class="identifier">codec</span><span>.</span><span class="identifier">schema</span><span>
+  </span><span class="identifier">encoder</span><span> &lt;- </span><span class="identifier">codec</span><span>.</span><span class="identifier">jsonEncoder</span><span>
+  </span><span class="identifier">decoder</span><span> &lt;- </span><span class="identifier">codec</span><span>.</span><span class="identifier">jsonDecoder</span><span>(</span><span class="identifier">schema</span><span>)
+  </span><span class="identifier">json</span><span> &lt;- </span><span class="identifier">encoder</span><span>.</span><span class="identifier">encode</span><span>(</span><span class="type-name">Some</span><span>(</span><span class="type-name">Instant</span><span>.</span><span class="type-name">EPOCH</span><span>))
+  </span><span class="identifier">instant</span><span> &lt;- </span><span class="identifier">decoder</span><span>.</span><span class="identifier">decode</span><span>(</span><span class="identifier">json</span><span>)
+} </span><span class="keyword">yield</span><span> (</span><span class="identifier">json</span><span>.</span><span class="identifier">noSpaces</span><span>, </span><span class="identifier">instant</span><span>)
+</span><span class="comment">// res3: Either[AvroException, Tuple2[String, Option[Instant]]] = Right(
+//   (&quot;{\&quot;long\&quot;:0}&quot;, Some(1970-01-01T00:00:00Z))
+// )</span></code></pre>
+        <p>Values can also be encoded as, and decoded from, <a class="api" href="api/org/typelevel/vulcan/AvroValue.html">AvroValue</a>s using <code>encoder</code> and <code>decoder</code>. Encoding and decoding might also be unsuccessful, so results are wrapped in <code>Either</code> with error type <a class="api" href="api/org/typelevel/vulcan/AvroException.html">AvroException</a>. For example, what happens if we try to decode <code>Int</code>s written using a <code>Boolean</code> schema?</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">import</span><span> </span><span class="identifier">org</span><span>.</span><span class="identifier">typelevel</span><span>.</span><span class="identifier">vulcan</span><span>.</span><span class="type-name">AvroValue</span><span>
 </span><span class="keyword">import</span><span> </span><span class="identifier">org</span><span>.</span><span class="identifier">typelevel</span><span>.</span><span class="identifier">vulcan</span><span>.</span><span class="type-name">Schema</span><span>
 
@@ -221,15 +247,15 @@
   </span><span class="identifier">decoder</span><span> &lt;- </span><span class="type-name">Codec</span><span>[</span><span class="type-name">Int</span><span>].</span><span class="identifier">decoder</span><span>(</span><span class="type-name">Schema</span><span>.</span><span class="type-name">Boolean</span><span>)
   </span><span class="identifier">result</span><span> &lt;- </span><span class="identifier">decoder</span><span>.</span><span class="identifier">decode</span><span>(</span><span class="type-name">AvroValue</span><span>.</span><span class="type-name">Boolean</span><span>(</span><span class="boolean-literal">true</span><span>))
 } </span><span class="keyword">yield</span><span> </span><span class="identifier">result</span><span>
-</span><span class="comment">// res3: Either[AvroException, Int] = Left(
+</span><span class="comment">// res4: Either[AvroException, Int] = Left(
 //   org.typelevel.vulcan.AvroException$ErrorDecodingType: Error decoding Int: Got unexpected schema type boolean, expected schema type int
 // )</span></code></pre>
-        <p><a class="api" href="api/org/typelevel/vulcan/Codec.html">Codec</a>s encode Scala types as <code>AvroValue</code>s, and decode <code>AvroValue</code>s using the schema they were written with. Encoded values are not checked against the schema until they are written as Avro binary or JSON, so tests should be used to ensure <a class="api" href="api/org/typelevel/vulcan/Codec.html">Codec</a>s work as intended. This becomes important when we define <a class="api" href="api/org/typelevel/vulcan/Codec.html">Codec</a>s from scratch.</p>
+        <p>Encoded <code>AvroValue</code>s are not checked against the schema until they are written as Avro binary or JSON, so tests should be used to ensure <a class="api" href="api/org/typelevel/vulcan/Codec.html">Codec</a>s work as intended. This becomes important when we define <a class="api" href="api/org/typelevel/vulcan/Codec.html">Codec</a>s from scratch.</p>
         <p><a class="api" href="api/org/typelevel/vulcan/Codec.html">Codec</a>s form <a href="https://typelevel.org/cats/typeclasses/invariant.html">invariant functors</a>, which means you can easily use an existing <a class="api" href="api/org/typelevel/vulcan/Codec.html">Codec</a> to encode and decode a different type, by mapping back-and-forth between the <a class="api" href="api/org/typelevel/vulcan/Codec.html">Codec</a>&#39;s existing type argument and the new type. This becomes useful when dealing with newtypes, like <code>InstallationTime</code> in the following example.</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="keyword">final</span><span> </span><span class="keyword">case</span><span> </span><span class="keyword">class</span><span> </span><span class="type-name">InstallationTime</span><span>(</span><span class="identifier">value</span><span>: </span><span class="type-name">Instant</span><span>)
 
 </span><span class="type-name">Codec</span><span>[</span><span class="type-name">Instant</span><span>].</span><span class="identifier">imap</span><span>(</span><span class="type-name">InstallationTime</span><span>(</span><span class="identifier">_</span><span>))(</span><span class="identifier">_</span><span>.</span><span class="identifier">value</span><span>)
-</span><span class="comment">// res4: Codec[InstallationTime] = Codec({
+</span><span class="comment">// res5: Codec[InstallationTime] = Codec({
 //   &quot;type&quot; : &quot;long&quot;,
 //   &quot;logicalType&quot; : &quot;timestamp-millis&quot;
 // })</span></code></pre>
@@ -246,14 +272,14 @@
 }
 
 </span><span class="type-name">Codec</span><span>[</span><span class="type-name">String</span><span>].</span><span class="identifier">narrow</span><span>(</span><span class="type-name">SerialNumber</span><span>(</span><span class="identifier">_</span><span>))(</span><span class="identifier">_</span><span>.</span><span class="identifier">value</span><span>)
-</span><span class="comment">// res5: Codec[SerialNumber] = Codec(&quot;string&quot;)</span></code></pre>
+</span><span class="comment">// res6: Codec[SerialNumber] = Codec(&quot;string&quot;)</span></code></pre>
         <p>When encoding might be unsuccessful instead, we can use <code>widen</code>, and when both directions might be unsuccessful, we can use <code>exmap</code>.</p>
         
         <h2 id="decimals" class="section"><a class="anchor-link left" href="#decimals"><i class="icofont-laika link">&#xef71;</i></a>Decimals</h2>
         <p>Avro decimals closely correspond to <code>BigDecimal</code>s with a fixed precision and scale.</p>
         <p><code>Codec.decimal</code> can be used to create a <a class="api" href="api/org/typelevel/vulcan/Codec.html">Codec</a> for <code>BigDecimal</code> given the precision and scale. When encoding, the <a class="api" href="api/org/typelevel/vulcan/Codec.html">Codec</a> checks the precision and scale of the <code>BigDecimal</code> to make sure it matches the precision and scale defined in the schema. When decoding, we check the precision is not exceeded.</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="type-name">Codec</span><span>.</span><span class="identifier">decimal</span><span>(</span><span class="identifier">precision</span><span> = </span><span class="number-literal">10</span><span>, </span><span class="identifier">scale</span><span> = </span><span class="number-literal">2</span><span>)
-</span><span class="comment">// res6: Codec[BigDecimal] = Codec({
+</span><span class="comment">// res7: Codec[BigDecimal] = Codec({
 //   &quot;type&quot; : &quot;bytes&quot;,
 //   &quot;logicalType&quot; : &quot;decimal&quot;,
 //   &quot;precision&quot; : 10,
@@ -267,7 +293,7 @@
   </span><span class="identifier">precision</span><span> = </span><span class="number-literal">18</span><span>,
   </span><span class="identifier">scale</span><span> = </span><span class="number-literal">2</span><span>
 )
-</span><span class="comment">// res7: Codec[BigDecimal] = Codec({
+</span><span class="comment">// res8: Codec[BigDecimal] = Codec({
 //   &quot;type&quot; : &quot;fixed&quot;,
 //   &quot;name&quot; : &quot;Price&quot;,
 //   &quot;namespace&quot; : &quot;com.example&quot;,
@@ -278,7 +304,7 @@
 // })</span></code></pre>
         <p>For <code>BigDecimal</code>s with any precision and scale, <code>Codec.bigDecimal</code> uses the <code>big-decimal</code> logical type, which includes the scale in every value.</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="type-name">Codec</span><span>.</span><span class="identifier">bigDecimal</span><span>
-</span><span class="comment">// res8: Codec[BigDecimal] = Codec({
+</span><span class="comment">// res9: Codec[BigDecimal] = Codec({
 //   &quot;type&quot; : &quot;bytes&quot;,
 //   &quot;logicalType&quot; : &quot;big-decimal&quot;
 // })</span></code></pre>
@@ -309,7 +335,7 @@
   },
   </span><span class="identifier">default</span><span> = </span><span class="type-name">Some</span><span>(</span><span class="type-name">Banana</span><span>)
 )
-</span><span class="comment">// res9: Codec[Fruit] = Codec({
+</span><span class="comment">// res10: Codec[Fruit] = Codec({
 //   &quot;type&quot; : &quot;enum&quot;,
 //   &quot;name&quot; : &quot;Fruit&quot;,
 //   &quot;namespace&quot; : &quot;com.example&quot;,
@@ -344,7 +370,7 @@
   </span><span class="identifier">decode</span><span> = </span><span class="identifier">bytes</span><span> =&gt; </span><span class="type-name">Pence</span><span>(</span><span class="identifier">bytes</span><span>.</span><span class="identifier">head</span><span>),
   </span><span class="identifier">doc</span><span> = </span><span class="type-name">Some</span><span>(</span><span class="string-literal">&quot;Amount of pence as a single byte&quot;</span><span>)
 )
-</span><span class="comment">// res10: Codec[Pence] = Codec({
+</span><span class="comment">// res11: Codec[Pence] = Codec({
 //   &quot;type&quot; : &quot;fixed&quot;,
 //   &quot;name&quot; : &quot;Pence&quot;,
 //   &quot;namespace&quot; : &quot;com.example&quot;,
@@ -353,7 +379,7 @@
 // })</span></code></pre>
         <p><code>Codec.uuidFixed</code> and <code>Codec.duration</code> define fixed types for <code>UUID</code>s and <code>Codec.TimePeriod</code>s, with the <code>uuid</code> and <code>duration</code> logical types.</p>
         <pre class="keep-together pdf epub"><code class="nohighlight"><span class="type-name">Codec</span><span>.</span><span class="identifier">uuidFixed</span><span>(</span><span class="identifier">name</span><span> = </span><span class="string-literal">&quot;Id&quot;</span><span>, </span><span class="identifier">namespace</span><span> = </span><span class="string-literal">&quot;com.example&quot;</span><span>)
-</span><span class="comment">// res11: Codec[UUID] = Codec({
+</span><span class="comment">// res12: Codec[UUID] = Codec({
 //   &quot;type&quot; : &quot;fixed&quot;,
 //   &quot;name&quot; : &quot;Id&quot;,
 //   &quot;namespace&quot; : &quot;com.example&quot;,
@@ -380,7 +406,7 @@
     </span><span class="identifier">field</span><span>(</span><span class="string-literal">&quot;age&quot;</span><span>, </span><span class="identifier">_</span><span>.</span><span class="identifier">age</span><span>, </span><span class="identifier">default</span><span> = </span><span class="type-name">Some</span><span>(</span><span class="type-name">None</span><span>))
   ).</span><span class="identifier">mapN</span><span>(</span><span class="type-name">Person</span><span>(</span><span class="identifier">_</span><span>, </span><span class="identifier">_</span><span>, </span><span class="identifier">_</span><span>))
 }
-</span><span class="comment">// res12: Codec[Person] = Codec({
+</span><span class="comment">// res13: Codec[Person] = Codec({
 //   &quot;type&quot; : &quot;record&quot;,
 //   &quot;name&quot; : &quot;Person&quot;,
 //   &quot;namespace&quot; : &quot;com.example&quot;,
@@ -429,7 +455,7 @@
 }
 
 </span><span class="type-name">Codec</span><span>[</span><span class="type-name">Category</span><span>]
-</span><span class="comment">// res13: Codec[Category] = Codec({
+</span><span class="comment">// res14: Codec[Category] = Codec({
 //   &quot;type&quot; : &quot;record&quot;,
 //   &quot;name&quot; : &quot;Category&quot;,
 //   &quot;namespace&quot; : &quot;com.example&quot;,
@@ -468,7 +494,7 @@
 }
 
 </span><span class="type-name">Codec</span><span>[</span><span class="type-name">Node</span><span>[</span><span class="type-name">Int</span><span>]]
-</span><span class="comment">// res14: Codec[Node[Int]] = Codec({
+</span><span class="comment">// res15: Codec[Node[Int]] = Codec({
 //   &quot;type&quot; : &quot;record&quot;,
 //   &quot;name&quot; : &quot;Node&quot;,
 //   &quot;namespace&quot; : &quot;com.example&quot;,
@@ -507,11 +533,68 @@
 </span><span class="type-name">Codec</span><span>.</span><span class="identifier">union</span><span>[</span><span class="type-name">FirstOrSecond</span><span>] { </span><span class="identifier">alt</span><span> =&gt;
   </span><span class="identifier">alt</span><span>[</span><span class="type-name">First</span><span>] |+| </span><span class="identifier">alt</span><span>[</span><span class="type-name">Second</span><span>]
 }
-</span><span class="comment">// res15: Codec[FirstOrSecond] = Codec([
+</span><span class="comment">// res16: Codec[FirstOrSecond] = Codec([
 //   &quot;int&quot;,
 //   &quot;string&quot;
 // ])</span></code></pre>
         <p>For generic derivation support, refer to the <a href="derivation.html#unions">generic module</a>.</p>
+        
+        <h2 id="schema-resolution" class="section"><a class="anchor-link left" href="#schema-resolution"><i class="icofont-laika link">&#xef71;</i></a>Schema Resolution</h2>
+        <p>Values are decoded using the schema they were written with, called the writer schema, which might be different from the schema of the <a class="api" href="api/org/typelevel/vulcan/Codec.html">Codec</a>. For example, when using a schema registry, the writer schema is looked up in the registry with an identifier written together with the value. <a class="api" href="api/org/typelevel/vulcan/Schema.html">Schema</a>s can be parsed from JSON using <code>Schema.parse</code> or <code>Schema.fromJson</code>. Decoders are compiled for a writer schema, so keep one decoder per writer schema, rather than requesting a new decoder for every value.</p>
+        <p>Decoders follow Avro&#39;s <a href="https://avro.apache.org/docs/1.12.0/specification/#schema-resolution">schema resolution</a> to decode values written with a different schema. For example, record fields are matched by name or alias, fields missing in the writer schema are decoded using their default values, and numbers can be promoted, like <code>int</code>s to <code>double</code>s. Logical types have to match, so for example, a <code>long</code> without the <code>timestamp-millis</code> logical type can&#39;t be decoded as an <code>Instant</code>. In the following example, we decode a <code>Point</code> written with <code>int</code> coordinates, before the <code>z</code> field was added.</p>
+        <pre><code class="nohighlight"><span class="keyword">final</span><span> </span><span class="keyword">case</span><span> </span><span class="keyword">class</span><span> </span><span class="type-name">Point</span><span>(</span><span class="identifier">x</span><span>: </span><span class="type-name">Double</span><span>, </span><span class="identifier">y</span><span>: </span><span class="type-name">Double</span><span>, </span><span class="identifier">z</span><span>: </span><span class="type-name">Double</span><span>)
+
+</span><span class="keyword">val</span><span> </span><span class="identifier">pointCodec</span><span>: </span><span class="type-name">Codec</span><span>[</span><span class="type-name">Point</span><span>] =
+  </span><span class="type-name">Codec</span><span>.</span><span class="identifier">record</span><span>[</span><span class="type-name">Point</span><span>](</span><span class="identifier">name</span><span> = </span><span class="string-literal">&quot;Point&quot;</span><span>, </span><span class="identifier">namespace</span><span> = </span><span class="string-literal">&quot;com.example&quot;</span><span>) { </span><span class="identifier">field</span><span> =&gt;
+    (
+      </span><span class="identifier">field</span><span>(</span><span class="string-literal">&quot;x&quot;</span><span>, </span><span class="identifier">_</span><span>.</span><span class="identifier">x</span><span>),
+      </span><span class="identifier">field</span><span>(</span><span class="string-literal">&quot;y&quot;</span><span>, </span><span class="identifier">_</span><span>.</span><span class="identifier">y</span><span>),
+      </span><span class="identifier">field</span><span>(</span><span class="string-literal">&quot;z&quot;</span><span>, </span><span class="identifier">_</span><span>.</span><span class="identifier">z</span><span>, </span><span class="identifier">default</span><span> = </span><span class="type-name">Some</span><span>(</span><span class="number-literal">0.0</span><span>))
+    ).</span><span class="identifier">mapN</span><span>(</span><span class="type-name">Point</span><span>(</span><span class="identifier">_</span><span>, </span><span class="identifier">_</span><span>, </span><span class="identifier">_</span><span>))
+  }
+</span><span class="comment">// pointCodec: Codec[Point] = Codec({
+//   &quot;type&quot; : &quot;record&quot;,
+//   &quot;name&quot; : &quot;Point&quot;,
+//   &quot;namespace&quot; : &quot;com.example&quot;,
+//   &quot;fields&quot; : [
+//     {
+//       &quot;name&quot; : &quot;x&quot;,
+//       &quot;type&quot; : &quot;double&quot;
+//     },
+//     {
+//       &quot;name&quot; : &quot;y&quot;,
+//       &quot;type&quot; : &quot;double&quot;
+//     },
+//     {
+//       &quot;name&quot; : &quot;z&quot;,
+//       &quot;type&quot; : &quot;double&quot;,
+//       &quot;default&quot; : 0.0
+//     }
+//   ]
+// })
+</span><span>
+</span><span class="keyword">for</span><span> {
+  </span><span class="identifier">writerSchema</span><span> &lt;- </span><span class="type-name">Schema</span><span>.</span><span class="identifier">parse</span><span>(</span><span class="string-literal">&quot;&quot;&quot;{
+    &quot;type&quot;: &quot;record&quot;,
+    &quot;name&quot;: &quot;Point&quot;,
+    &quot;namespace&quot;: &quot;com.example&quot;,
+    &quot;fields&quot;: [
+      { &quot;name&quot;: &quot;x&quot;, &quot;type&quot;: &quot;int&quot; },
+      { &quot;name&quot;: &quot;y&quot;, &quot;type&quot;: &quot;int&quot; }
+    ]
+  }&quot;&quot;&quot;</span><span>)
+  </span><span class="identifier">decoder</span><span> &lt;- </span><span class="identifier">pointCodec</span><span>.</span><span class="identifier">binaryDecoder</span><span>(</span><span class="identifier">writerSchema</span><span>)
+  </span><span class="identifier">point</span><span> &lt;- </span><span class="identifier">decoder</span><span>.</span><span class="identifier">decode</span><span>(</span><span class="type-name">ByteVector</span><span>.</span><span class="identifier">fromValidHex</span><span>(</span><span class="string-literal">&quot;0204&quot;</span><span>))
+} </span><span class="keyword">yield</span><span> </span><span class="identifier">point</span><span>
+</span><span class="comment">// res17: Either[AvroException, Point] = Right(
+//   Point(x = 1.0, y = 2.0, z = 0.0)
+// )</span></code></pre>
+        <p>Binary decoders decode <code>ByteVector</code>s, so values written after a header can be decoded without copying. For example, values in the Confluent wire format, which starts with a five byte header, can be decoded using <code>decoder.decode(ByteVector.view(bytes).drop(5))</code>.</p>
+        <p>Values can also be encoded using a writer schema with <code>binaryEncoder(writerSchema)</code>, for example the latest schema in a registry. Values are then resolved into the writer schema, so fields missing in the <a class="api" href="api/org/typelevel/vulcan/Codec.html">Codec</a> use the defaults of the writer schema, and fields missing in the writer schema are left out.</p>
+        <p>To identify schemas, <code>canonicalForm</code> and <code>fingerprint64</code> return the <a href="https://avro.apache.org/docs/1.12.0/specification/#parsing-canonical-form-for-schemas">Parsing Canonical Form</a> of a <a class="api" href="api/org/typelevel/vulcan/Schema.html">Schema</a> and its 64-bit fingerprint.</p>
+        
+        <h2 id="untrusted-input" class="section"><a class="anchor-link left" href="#untrusted-input"><i class="icofont-laika link">&#xef71;</i></a>Untrusted Input</h2>
+        <p>To protect against invalid input, decoding fails for values with records, arrays and maps nested more than 512 levels deep, for more than 1,000,000 array or map items encoded using zero bytes, and for maps and sets with more than 64 keys sharing a hash code. Similarly, parsing fails for schemas with JSON nested more than 256 levels deep. Make sure to also limit the size of values and schemas accepted, and to parse untrusted JSON with circe-jawn&#39;s <code>JawnParser(maxValueSize)</code>.</p>
 
         
 

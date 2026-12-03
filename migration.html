@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+  
+  <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="generator" content="Typelevel Laika + Helium Theme" />
+  <title>Migration Guide · Vulcan</title>
+  
+  <meta name="author" content="Viktor Rudebeck"/>
+  
+  
+  <meta name="description" content="Functional Avro encodings for Scala on the JVM, Scala.js, and Scala Native."/>
+  <meta property="og:description" content="Functional Avro encodings for Scala on the JVM, Scala.js, and Scala Native."/>
+  
+  <meta name="theme-color" content="#2a1b12"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:site_name" content="Vulcan"/>
+  <meta property="og:title" content="Migration Guide"/>
+  <meta property="og:image" content="https://typelevel.org/vulcan/img/social-preview.png"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta property="og:image:alt" content="Vulcan · Functional Avro for Scala"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="theme-color" content="#d9822b"/>
+  
+  
+  <link rel="icon" sizes="180x180" type="image/png" href="https://typelevel.org/vulcan/img/logo.png"/>
+  
+  <link rel="icon"  type="image/svg+xml" href="img/logo.svg"/>
+  
+  <link rel="apple-touch-icon" href="https://typelevel.org/vulcan/img/logo.png"/>
+  
+  <link rel="stylesheet" type="text/css" href="helium/site/icofont.min.css" />
+    <link rel="stylesheet" type="text/css" href="helium/site/laika-helium.css" />
+    <link rel="stylesheet" type="text/css" href="css/site.css" />
+  <script src="helium/site/laika-helium.js"></script>
+  
+  
+  <script> /* for avoiding page load transitions */ </script>
+</head>
+
+  <body>
+
+    <header id="top-bar" class="light-inverted dark-inverted">
+
+  <div class="row">
+    <button id="nav-icon" type="button" aria-label="Navigation" aria-controls="sidebar" aria-expanded="false">
+      <i class="icofont-laika navigationMenu" title="Navigation">&#xefa2;</i>
+    </button>
+
+    
+  </div>
+
+  <a class="icon-link svg-link home-link" href="index.html"><span><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="433" height="500" viewBox="0 0 433.013 500" role="img" aria-labelledby="vulcan-logo-title">
+  <title id="vulcan-logo-title">Vulcan</title>
+  <polygon points="216.506,0 433.013,125 433.013,375 216.506,500 0,375 0,125" fill="#F6BD5C"/>
+  <g transform="translate(0 -26)">
+    <path d="M216.51,103.5C218.76,103.5 227.61,129.75 228.01,152.25C228.29,168.5 252.89,196.77 270.26,214.75C285.89,230.94 313.66,245.79 329.01,262.25C340.94,275.05 357.47,288.69 360.26,308.5C361.3,315.93 362.87,331.43 355.51,330C328.51,324.75 296.4,321.9 269.01,319.5L164.01,319.5C136.61,321.9 104.5,324.75 77.51,330C70.14,331.43 71.71,315.93 72.76,308.5C75.54,288.69 92.07,275.05 104.01,262.25C119.35,245.79 147.13,230.94 162.76,214.75C180.12,196.77 204.72,168.5 205.01,152.25C205.4,129.75 214.26,103.5 216.51,103.5Z" fill="#D9822B" transform="translate(-9 -1.8)"/>
+    <path d="M235.26,323C235.26,324.67 235.71,324.25 235.26,328C234.8,331.75 233.12,339.67 232.53,345.5C231.93,351.33 231.68,357.17 231.69,363C231.7,368.83 232.04,374.67 232.59,380.5C233.15,386.33 234,392.17 235.02,398C236.03,403.83 237.32,409.67 238.66,415.5C240.01,421.33 241.67,427.17 243.08,433C244.49,438.83 245.78,444.67 247.14,450.5C247.72,444.67 248.15,438.83 248.87,433C249.6,427.17 250.66,421.33 251.48,415.5C252.3,409.67 253.15,403.83 253.79,398C254.43,392.17 254.99,386.33 255.29,380.5C255.6,374.67 255.76,368.83 255.64,363C255.51,357.17 255.19,351.33 254.54,345.5C253.89,339.67 252.22,331.75 251.76,328C251.29,324.25 251.76,324.67 251.76,323C246.26,323 240.76,323 235.26,323Z" fill="#AD2E37"/>
+    <path d="M239.79,323C239.79,324.67 240,325.42 239.79,328C239.59,330.58 238.83,335 238.56,338.5C238.29,342 238.17,345.5 238.16,349C238.15,352.5 238.29,356 238.52,359.5C238.74,363 239.1,366.5 239.52,370C239.95,373.5 240.49,377 241.05,380.5C241.6,384 242.3,387.5 242.87,391C243.44,394.5 243.95,398 244.49,401.5C244.82,398 245.09,394.5 245.48,391C245.86,387.5 246.4,384 246.81,380.5C247.23,377 247.65,373.5 247.97,370C248.29,366.5 248.57,363 248.73,359.5C248.89,356 248.98,352.5 248.94,349C248.89,345.5 248.75,342 248.47,338.5C248.18,335 247.43,330.58 247.22,328C247.01,325.42 247.22,324.67 247.22,323C244.74,323 242.27,323 239.79,323Z" fill="#D9822B"/>
+    <path d="M181.26,323C181.26,324.67 181.72,324.25 181.26,328C180.79,331.75 179.12,339.67 178.47,345.5C177.82,351.33 177.5,357.17 177.38,363C177.25,368.83 177.41,374.67 177.72,380.5C178.03,386.33 178.59,392.17 179.22,398C179.86,403.83 180.71,409.67 181.53,415.5C182.35,421.33 183.42,427.17 184.14,433C184.86,438.83 185.3,444.67 185.88,450.5C187.23,444.67 188.52,438.83 189.93,433C191.35,427.17 193,421.33 194.35,415.5C195.69,409.67 196.99,403.83 198,398C199.01,392.17 199.87,386.33 200.42,380.5C200.97,374.67 201.31,368.83 201.32,363C201.33,357.17 201.08,351.33 200.49,345.5C199.89,339.67 198.21,331.75 197.76,328C197.3,324.25 197.76,324.67 197.76,323C192.26,323 186.76,323 181.26,323Z" fill="#AD2E37"/>
+    <path d="M185.79,323C185.79,324.67 186,325.42 185.79,328C185.59,330.58 184.83,335 184.55,338.5C184.26,342 184.12,345.5 184.08,349C184.03,352.5 184.12,356 184.28,359.5C184.44,363 184.72,366.5 185.04,370C185.36,373.5 185.78,377 186.2,380.5C186.62,384 187.15,387.5 187.54,391C187.92,394.5 188.2,398 188.53,401.5C189.07,398 189.57,394.5 190.14,391C190.72,387.5 191.41,384 191.97,380.5C192.52,377 193.07,373.5 193.49,370C193.91,366.5 194.27,363 194.5,359.5C194.72,356 194.86,352.5 194.85,349C194.84,345.5 194.72,342 194.45,338.5C194.18,335 193.42,330.58 193.22,328C193.01,325.42 193.22,324.67 193.22,323C190.74,323 188.27,323 185.79,323Z" fill="#D9822B"/>
+    <path d="M216.51,103.5C218.76,103.5 227.61,129.75 228.01,152.25C228.29,168.5 252.89,196.77 270.26,214.75C285.89,230.94 313.66,245.79 329.01,262.25C340.94,275.05 357.47,288.69 360.26,308.5C361.3,315.93 362.87,331.43 355.51,330C328.51,324.75 296.4,321.9 269.01,319.5C261.54,318.85 259.95,318.59 256.51,323.5C255.07,325.55 255.51,328 252.51,328C246.26,328 240.76,328 234.51,328C231.01,328 227.37,329.52 227.01,332.5C226.34,337.96 225.68,339.04 225.01,344.5C224.46,348.97 221.51,353.5 216.51,353.5C211.51,353.5 208.55,348.97 208.01,344.5C207.34,339.04 206.68,337.96 206.01,332.5C205.64,329.52 202.01,328 198.51,328C192.26,328 186.76,328 180.51,328C177.51,328 177.94,325.55 176.51,323.5C173.07,318.59 171.48,318.85 164.01,319.5C136.61,321.9 104.5,324.75 77.51,330C70.14,331.43 71.71,315.93 72.76,308.5C75.54,288.69 92.07,275.05 104.01,262.25C119.35,245.79 147.13,230.94 162.76,214.75C180.12,196.77 204.72,168.5 205.01,152.25C205.4,129.75 214.26,103.5 216.51,103.5Z" fill="#2A1B12"/>
+    <path d="M216.51,128.5C217.41,128.5 218.47,128.89 219.21,129.35C219.96,129.81 220.51,130.45 220.97,131.26C221.44,132.08 221.83,133.1 222,134.24C222.18,135.37 222.19,136.72 222.01,138.06C221.82,139.41 221.41,140.93 220.91,142.31C220.4,143.69 219.71,145.11 218.98,146.35C218.25,147.59 217.33,148.62 216.51,149.75C215.68,148.62 214.77,147.59 214.03,146.35C213.3,145.11 212.61,143.69 212.11,142.31C211.6,140.93 211.19,139.41 211.01,138.06C210.82,136.72 210.84,135.37 211.01,134.24C211.18,133.1 211.58,132.08 212.04,131.26C212.5,130.45 213.05,129.81 213.8,129.35C214.54,128.89 215.6,128.5 216.51,128.5Z" fill="#F6BD5C"/>
+  </g>
+</svg>
+</span>Vulcan</a>
+
+  <div class="row links">
+    
+    <a class="icon-link svg-link" href="api/org/typelevel/vulcan.html"><span class="scaladoc" title="Scaladoc"><svg class="svg-icon" width="100%" height="100%" viewBox="-2.234 0 16 16" version="1.1" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <!--
+    Scaladoc logo from Scala 3 (https://github.com/scala/scala3)
+    Copyright 2012-2026 EPFL
+    Copyright 2012-2026 Lightbend, Inc. dba Akka
+    Licensed under Apache 2.0 (https://www.apache.org/licenses/LICENSE-2.0)
+    Changes: kept only the logo part, cut out the Scala logo, removed hidden shading
+  -->
+  <g class="svg-shape">
+    <path fill-rule="evenodd" d="M11.5308 4.90971V15.0071C11.5308 15.2704 11.4262 15.523 11.24 15.7092C11.0538 15.8954 10.8013 16 10.538 16H0.981693C0.796702 16.0013 0.615271 15.9491 0.4592 15.8498C0.318358 15.761 0.202352 15.6379 0.122042 15.492C0.0417313 15.3462 -0.000258878 15.1823 1.20084e-06 15.0158V0.992875C1.20084e-06 0.729552 0.104606 0.477014 0.290804 0.290816C0.477001 0.104618 0.729539 1.33479e-05 0.992863 1.33479e-05H6.63728C6.68899 -0.000456014 6.74005 0.0114593 6.78621 0.0347633L6.80358 0.0422095L6.82592 0.0546201C6.84079 0.0622531 6.85457 0.0718547 6.86688 0.0831653L11.4589 4.67515C11.4787 4.69916 11.495 4.72591 11.5073 4.75458C11.5261 4.80403 11.5341 4.85691 11.5308 4.90971ZM1.86908 7.37446V10.3059C1.86908 10.0577 9.68786 9.5724 9.68786 8.35118V5.41479C9.68786 6.63601 1.86908 7.12376 1.86908 7.36825M9.68414 3.93054V4.43814C9.68414 5.65936 1.86536 6.14834 1.86536 6.39035V3.46141C1.86536 3.28642 5.8579 2.98732 8.13528 2.38416L9.68414 3.93054ZM1.86908 11.2765V14.2067C1.86908 13.9584 9.68786 13.4744 9.68786 12.2532V9.32178C9.68786 10.543 1.86908 11.032 1.86908 11.2765Z"/>
+    <path d="M11.5309 4.9097V5.68538C11.5289 5.49046 11.4506 5.30408 11.3128 5.16624C11.175 5.02841 10.9886 4.95012 10.7937 4.94818H6.94631C6.89383 4.94496 6.84256 4.93108 6.79562 4.9074C6.74868 4.88371 6.70705 4.85071 6.67328 4.81042C6.63578 4.76439 6.6102 4.70983 6.59881 4.65156C6.59258 4.62513 6.58967 4.59804 6.59013 4.57089V0.744651C6.59013 0.54823 6.51253 0.35976 6.37422 0.220289C6.23591 0.080818 6.0481 0.00164237 5.85168 5.52132e-06H6.62736C6.67984 -0.000294065 6.73167 0.0116018 6.77877 0.0347555L6.79614 0.0422017L6.81848 0.0546123C6.83335 0.0622453 6.84713 0.0718469 6.85944 0.0831574L11.4514 4.67514C11.4713 4.69915 11.4876 4.7259 11.4998 4.75457C11.5212 4.80346 11.5317 4.85637 11.5309 4.9097Z"/>
+  </g>
+</svg></span></a>
+    
+    <a class="icon-link svg-link" href="https://github.com/typelevel/vulcan"><span class="github" title="GitHub"><svg class="svg-icon" width="100%" height="100%" viewBox="0 0 16 16" version="1.1" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <!--
+    Bootstrap Icons (https://icons.getbootstrap.com/)
+    Copyright 2019-2024 The Bootstrap Authors
+    Licensed under MIT (https://github.com/twbs/icons/blob/main/LICENSE)
+  -->
+  <g class="svg-shape">
+    <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/>
+  </g>
+</svg></span></a>
+    
+    <a class="icon-link svg-link" href="https://discord.gg/Q8KBnyC776"><span class="discord" title="Discord"><svg class="svg-icon" width="100%" height="100%" viewBox="0 0 16 16" version="1.1" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <!--
+    Bootstrap Icons (https://icons.getbootstrap.com/)
+    Copyright 2019-2024 The Bootstrap Authors
+    Licensed under MIT (https://github.com/twbs/icons/blob/main/LICENSE)
+  -->
+  <g class="svg-shape">
+    <path d="M13.545 2.907a13.2 13.2 0 0 0-3.257-1.011.05.05 0 0 0-.052.025c-.141.25-.297.577-.406.833a12.2 12.2 0 0 0-3.658 0 8 8 0 0 0-.412-.833.05.05 0 0 0-.052-.025c-1.125.194-2.22.534-3.257 1.011a.04.04 0 0 0-.021.018C.356 6.024-.213 9.047.066 12.032q.003.022.021.037a13.3 13.3 0 0 0 3.995 2.02.05.05 0 0 0 .056-.019q.463-.63.818-1.329a.05.05 0 0 0-.01-.059l-.018-.011a9 9 0 0 1-1.248-.595.05.05 0 0 1-.02-.066l.015-.019q.127-.095.248-.195a.05.05 0 0 1 .051-.007c2.619 1.196 5.454 1.196 8.041 0a.05.05 0 0 1 .053.007q.121.1.248.195a.05.05 0 0 1-.004.085 8 8 0 0 1-1.249.594.05.05 0 0 0-.03.03.05.05 0 0 0 .003.041c.24.465.515.909.817 1.329a.05.05 0 0 0 .056.019 13.2 13.2 0 0 0 4.001-2.02.05.05 0 0 0 .021-.037c.334-3.451-.559-6.449-2.366-9.106a.03.03 0 0 0-.02-.019m-8.198 7.307c-.789 0-1.438-.724-1.438-1.612s.637-1.613 1.438-1.613c.807 0 1.45.73 1.438 1.613 0 .888-.637 1.612-1.438 1.612m5.316 0c-.788 0-1.438-.724-1.438-1.612s.637-1.613 1.438-1.613c.807 0 1.451.73 1.438 1.613 0 .888-.631 1.612-1.438 1.612"/>
+  </g>
+</svg></span></a>
+    
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const navIcon = document.getElementById("nav-icon");
+      const sidebar = document.getElementById("sidebar");
+      if (navIcon && sidebar) {
+        new MutationObserver(() => {
+          navIcon.setAttribute("aria-expanded", sidebar.classList.contains("nav-open"));
+        }).observe(sidebar, { attributeFilter: ["class"] });
+      }
+    });
+  </script>
+
+</header>
+
+    
+    <nav id="sidebar">
+
+  <div class="row">
+    
+    <a class="icon-link svg-link" href="api/org/typelevel/vulcan.html"><span class="scaladoc" title="Scaladoc"><svg class="svg-icon" width="100%" height="100%" viewBox="-2.234 0 16 16" version="1.1" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <!--
+    Scaladoc logo from Scala 3 (https://github.com/scala/scala3)
+    Copyright 2012-2026 EPFL
+    Copyright 2012-2026 Lightbend, Inc. dba Akka
+    Licensed under Apache 2.0 (https://www.apache.org/licenses/LICENSE-2.0)
+    Changes: kept only the logo part, cut out the Scala logo, removed hidden shading
+  -->
+  <g class="svg-shape">
+    <path fill-rule="evenodd" d="M11.5308 4.90971V15.0071C11.5308 15.2704 11.4262 15.523 11.24 15.7092C11.0538 15.8954 10.8013 16 10.538 16H0.981693C0.796702 16.0013 0.615271 15.9491 0.4592 15.8498C0.318358 15.761 0.202352 15.6379 0.122042 15.492C0.0417313 15.3462 -0.000258878 15.1823 1.20084e-06 15.0158V0.992875C1.20084e-06 0.729552 0.104606 0.477014 0.290804 0.290816C0.477001 0.104618 0.729539 1.33479e-05 0.992863 1.33479e-05H6.63728C6.68899 -0.000456014 6.74005 0.0114593 6.78621 0.0347633L6.80358 0.0422095L6.82592 0.0546201C6.84079 0.0622531 6.85457 0.0718547 6.86688 0.0831653L11.4589 4.67515C11.4787 4.69916 11.495 4.72591 11.5073 4.75458C11.5261 4.80403 11.5341 4.85691 11.5308 4.90971ZM1.86908 7.37446V10.3059C1.86908 10.0577 9.68786 9.5724 9.68786 8.35118V5.41479C9.68786 6.63601 1.86908 7.12376 1.86908 7.36825M9.68414 3.93054V4.43814C9.68414 5.65936 1.86536 6.14834 1.86536 6.39035V3.46141C1.86536 3.28642 5.8579 2.98732 8.13528 2.38416L9.68414 3.93054ZM1.86908 11.2765V14.2067C1.86908 13.9584 9.68786 13.4744 9.68786 12.2532V9.32178C9.68786 10.543 1.86908 11.032 1.86908 11.2765Z"/>
+    <path d="M11.5309 4.9097V5.68538C11.5289 5.49046 11.4506 5.30408 11.3128 5.16624C11.175 5.02841 10.9886 4.95012 10.7937 4.94818H6.94631C6.89383 4.94496 6.84256 4.93108 6.79562 4.9074C6.74868 4.88371 6.70705 4.85071 6.67328 4.81042C6.63578 4.76439 6.6102 4.70983 6.59881 4.65156C6.59258 4.62513 6.58967 4.59804 6.59013 4.57089V0.744651C6.59013 0.54823 6.51253 0.35976 6.37422 0.220289C6.23591 0.080818 6.0481 0.00164237 5.85168 5.52132e-06H6.62736C6.67984 -0.000294065 6.73167 0.0116018 6.77877 0.0347555L6.79614 0.0422017L6.81848 0.0546123C6.83335 0.0622453 6.84713 0.0718469 6.85944 0.0831574L11.4514 4.67514C11.4713 4.69915 11.4876 4.7259 11.4998 4.75457C11.5212 4.80346 11.5317 4.85637 11.5309 4.9097Z"/>
+  </g>
+</svg></span></a>
+    
+    <a class="icon-link svg-link" href="https://github.com/typelevel/vulcan"><span class="github" title="GitHub"><svg class="svg-icon" width="100%" height="100%" viewBox="0 0 16 16" version="1.1" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <!--
+    Bootstrap Icons (https://icons.getbootstrap.com/)
+    Copyright 2019-2024 The Bootstrap Authors
+    Licensed under MIT (https://github.com/twbs/icons/blob/main/LICENSE)
+  -->
+  <g class="svg-shape">
+    <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/>
+  </g>
+</svg></span></a>
+    
+    <a class="icon-link svg-link" href="https://discord.gg/Q8KBnyC776"><span class="discord" title="Discord"><svg class="svg-icon" width="100%" height="100%" viewBox="0 0 16 16" version="1.1" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <!--
+    Bootstrap Icons (https://icons.getbootstrap.com/)
+    Copyright 2019-2024 The Bootstrap Authors
+    Licensed under MIT (https://github.com/twbs/icons/blob/main/LICENSE)
+  -->
+  <g class="svg-shape">
+    <path d="M13.545 2.907a13.2 13.2 0 0 0-3.257-1.011.05.05 0 0 0-.052.025c-.141.25-.297.577-.406.833a12.2 12.2 0 0 0-3.658 0 8 8 0 0 0-.412-.833.05.05 0 0 0-.052-.025c-1.125.194-2.22.534-3.257 1.011a.04.04 0 0 0-.021.018C.356 6.024-.213 9.047.066 12.032q.003.022.021.037a13.3 13.3 0 0 0 3.995 2.02.05.05 0 0 0 .056-.019q.463-.63.818-1.329a.05.05 0 0 0-.01-.059l-.018-.011a9 9 0 0 1-1.248-.595.05.05 0 0 1-.02-.066l.015-.019q.127-.095.248-.195a.05.05 0 0 1 .051-.007c2.619 1.196 5.454 1.196 8.041 0a.05.05 0 0 1 .053.007q.121.1.248.195a.05.05 0 0 1-.004.085 8 8 0 0 1-1.249.594.05.05 0 0 0-.03.03.05.05 0 0 0 .003.041c.24.465.515.909.817 1.329a.05.05 0 0 0 .056.019 13.2 13.2 0 0 0 4.001-2.02.05.05 0 0 0 .021-.037c.334-3.451-.559-6.449-2.366-9.106a.03.03 0 0 0-.02-.019m-8.198 7.307c-.789 0-1.438-.724-1.438-1.612s.637-1.613 1.438-1.613c.807 0 1.45.73 1.438 1.613 0 .888-.637 1.612-1.438 1.612m5.316 0c-.788 0-1.438-.724-1.438-1.612s.637-1.613 1.438-1.613c.807 0 1.451.73 1.438 1.613 0 .888-.631 1.612-1.438 1.612"/>
+  </g>
+</svg></span></a>
+    
+  </div>
+
+  <ul class="nav-list">
+    <li class="level1 nav-leaf"><a href="overview.html">Overview</a></li>
+    <li class="level1 nav-leaf"><a href="codecs.html">Codecs</a></li>
+    <li class="level1 nav-leaf"><a href="derivation.html">Derivation</a></li>
+    <li class="level1 active nav-leaf"><a href="#">Migration Guide</a></li>
+    <li class="level1 nav-header">integrations</li>
+    <li class="level2 nav-leaf"><a href="integrations/enumeratum.html">enumeratum</a></li>
+    <li class="level2 nav-leaf"><a href="integrations/refined.html">refined</a></li>
+  </ul>
+
+</nav>
+
+    <div id="container">
+
+      
+<nav id="page-nav">
+  <p class="header"><a href="#">Migration Guide</a></p>
+
+  <ul class="nav-list">
+    <li class="level1 nav-leaf"><a href="#dependencies">Dependencies</a></li>
+    <li class="level1 nav-leaf"><a href="#api-changes">API Changes</a></li>
+    <li class="level1 nav-leaf"><a href="#behaviour-changes">Behaviour Changes</a></li>
+    <li class="level1 nav-leaf"><a href="#new-features">New Features</a></li>
+  </ul>
+
+  <p class="footer"><a href="https://github.com/typelevel/vulcan/tree/main/docs/migration.md"><i class="icofont-laika edit" title="Edit">&#xef10;</i>Source for this page</a></p>
+</nav>
+
+
+      <main class="content">
+
+        <h1 id="migration-guide" class="title">Migration Guide</h1>
+        <p>Vulcan 2.x is a rewrite of the library in pure Scala, without the official Apache Avro Java library, published for Scala 2.13 and 3.3 on the JVM, <a href="https://www.scala-js.org">Scala.js</a> and <a href="https://scala-native.org">Scala Native</a>. This page describes what has changed from 1.x, and what to use instead in 2.x. <a class="api" href="api/org/typelevel/vulcan/Codec.html">Codec</a> schemas remain the same as in 1.x, except in some <a href="#behaviour-changes">minor cases</a>.</p>
+        
+        <h2 id="dependencies" class="section"><a class="anchor-link left" href="#dependencies"><i class="icofont-laika link">&#xef71;</i></a>Dependencies</h2>
+        <p>Vulcan 2.x is published under <code>org.typelevel</code> instead of <code>com.github.fd4s</code>, and uses the <code>org.typelevel.vulcan</code> package instead of <code>vulcan</code>. This means 1.x and 2.x can be used side by side.</p>
+        <pre class="keep-together pdf epub"><code class="nohighlight"><span class="identifier">libraryDependencies</span><span> += </span><span class="string-literal">&quot;org.typelevel&quot;</span><span> %% </span><span class="string-literal">&quot;vulcan&quot;</span><span> % </span><span class="string-literal">&quot;2.0.0-M1&quot;</span></code></pre>
+        <p>The <code>vulcan-generic</code>, <code>vulcan-enumeratum</code> and <code>vulcan-refined</code> modules keep their names.</p>
+        <p>Scala 2.12 is no longer supported.</p>
+        
+        <h2 id="api-changes" class="section"><a class="anchor-link left" href="#api-changes"><i class="icofont-laika link">&#xef71;</i></a>API Changes</h2>
+        <p>The following table shows what has changed from 1.x, and what to use instead in 2.x.</p>
+        <table>
+          <thead>
+            <tr>
+              <th>1.x</th>
+              <th>2.x</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>import vulcan._</code>, <code>vulcan.generic._</code>, <code>vulcan.refined._</code></td>
+              <td><code>import org.typelevel.vulcan._</code>, <code>org.typelevel.vulcan.generic._</code>, <code>org.typelevel.vulcan.refined._</code></td>
+            </tr>
+            <tr>
+              <td><code>enumeratum.VulcanEnum</code>, <code>enumeratum.values.IntVulcanEnum</code> and the other value enums</td>
+              <td>The same names in <code>org.typelevel.vulcan.enumeratum</code> and <code>org.typelevel.vulcan.enumeratum.values</code></td>
+            </tr>
+            <tr>
+              <td><code>Codec.Aux[Avro.Record, A]</code>, <code>Avro.*</code></td>
+              <td><code>Codec[A]</code></td>
+            </tr>
+            <tr>
+              <td><code>codec.AvroType</code>, <code>codec.Repr</code></td>
+              <td><code>AvroValue</code></td>
+            </tr>
+            <tr>
+              <td><code>codec.encode(a)</code>, <code>Codec.encode(a)</code></td>
+              <td><code>codec.encoder</code>, then <code>encoder.encode(a)</code></td>
+            </tr>
+            <tr>
+              <td><code>codec.decode(value, schema)</code></td>
+              <td><code>codec.decoder(schema)</code>, then <code>decoder.decode(value)</code></td>
+            </tr>
+            <tr>
+              <td><code>Codec.decode[A](value)</code></td>
+              <td><code>codec.schema.flatMap(codec.decoder)</code>, then <code>decoder.decode(value)</code></td>
+            </tr>
+            <tr>
+              <td><code>Codec.toBinary(a)</code></td>
+              <td><code>codec.binaryEncoder</code>, then <code>encoder.encode(a)</code>; <code>.toArray</code> gives an <code>Array[Byte]</code></td>
+            </tr>
+            <tr>
+              <td><code>Codec.fromBinary[A](bytes, schema)</code></td>
+              <td><code>codec.binaryDecoder(schema)</code>, then <code>decoder.decode(ByteVector.view(bytes))</code></td>
+            </tr>
+            <tr>
+              <td><code>Codec.toJson(a)</code></td>
+              <td><code>codec.jsonEncoder</code>, then <code>encoder.encode(a)</code>; returns circe <code>Json</code>, and <code>.noSpaces</code> gives a <code>String</code></td>
+            </tr>
+            <tr>
+              <td><code>Codec.fromJson[A](string, schema)</code></td>
+              <td><code>codec.jsonDecoder(schema)</code>, then <code>decoder.decode(json)</code>; parse <code>string</code> with <code>io.circe.jawn.parse</code></td>
+            </tr>
+            <tr>
+              <td><code>imapError(f)(g)</code></td>
+              <td><code>narrow(f)(g)</code></td>
+            </tr>
+            <tr>
+              <td><code>imapErrors(f)(g)</code></td>
+              <td><code>exmap(f)(g)</code></td>
+            </tr>
+            <tr>
+              <td><code>imapTry(f)(g)</code></td>
+              <td><code>narrow(a =&gt; f(a).toEither.left.map(e =&gt; AvroException(e.toString, e)))(g)</code></td>
+            </tr>
+            <tr>
+              <td><code>Codec.instance(schema, encode, decode)</code></td>
+              <td><code>Codec.custom(schema, encoder, writerSchema =&gt; decoder)</code></td>
+            </tr>
+            <tr>
+              <td><code>Codec.enum</code></td>
+              <td><code>Codec.enumeration</code></td>
+            </tr>
+            <tr>
+              <td><code>Codec.deriveEnum</code>, <code>Codec.deriveFixed</code>, <code>vulcan.AvroDoc</code>, <code>vulcan.AvroNamespace</code></td>
+              <td>The same names in <code>org.typelevel.vulcan.generic</code></td>
+            </tr>
+            <tr>
+              <td><code>Codec.BooleanCodec</code>, <code>Codec.FloatCodec</code>, <code>Codec.LongCodec</code></td>
+              <td><code>Codec.boolean</code>, <code>Codec.float</code>, <code>Codec.long</code></td>
+            </tr>
+            <tr>
+              <td>Shapeless coproduct codecs</td>
+              <td><code>Codec.union</code>, or a derived <code>sealed trait</code></td>
+            </tr>
+            <tr>
+              <td><code>Alt#imap</code>, <code>Prism#imap</code></td>
+              <td>Removed</td>
+            </tr>
+            <tr>
+              <td><code>InstantMicros#toEpochMicro</code>, returning <code>Long</code></td>
+              <td><code>toEpochMicro</code>, returning <code>Either[Throwable, Long]</code>, with an error if the microseconds exceed a <code>Long</code></td>
+            </tr>
+            <tr>
+              <td><code>Codec[Array[Byte]]</code></td>
+              <td><code>Codec[ByteVector]</code>; for <code>Array[Byte]</code> fields, use <code>Codec[ByteVector].imap(_.toArray)(ByteVector.view(_))</code></td>
+            </tr>
+            <tr>
+              <td><code>Codec.fixed</code>, <code>deriveFixed</code> with <code>Array[Byte]</code> functions</td>
+              <td>The same, with <code>ByteVector</code> functions</td>
+            </tr>
+            <tr>
+              <td><code>org.apache.avro.Schema</code></td>
+              <td><code>org.typelevel.vulcan.Schema</code>; for Java tooling, use <code>new org.apache.avro.Schema.Parser().parse(schema.toString)</code></td>
+            </tr>
+            <tr>
+              <td><code>new Schema.Parser().parse(string)</code></td>
+              <td><code>Schema.parse(string)</code>, or <code>Schema.fromJson(json)</code> for circe <code>Json</code></td>
+            </tr>
+            <tr>
+              <td><code>SchemaBuilder.builder().intType()</code></td>
+              <td><code>Schema.Int</code>; records are <code>Schema.Record(name, fields)</code>, with <code>withX</code> modifiers</td>
+            </tr>
+            <tr>
+              <td><code>schema.getFields</code>, <code>schema.getLogicalType</code></td>
+              <td><code>case record: Schema.Record =&gt; record.fields</code>, <code>schema.logicalType</code></td>
+            </tr>
+            <tr>
+              <td><code>schema.toString(true)</code></td>
+              <td><code>schema.toJson.spaces2</code></td>
+            </tr>
+            <tr>
+              <td><code>order = Some(Schema.Field.Order.DESCENDING)</code></td>
+              <td><code>order = Schema.Field.Order.Descending</code></td>
+            </tr>
+            <tr>
+              <td><code>GenericRecord</code>, <code>Utf8</code>, <code>ByteBuffer</code>, decoded from <code>Any</code></td>
+              <td><code>AvroValue.Record</code>, <code>AvroValue.String</code>, <code>AvroValue.Bytes</code></td>
+            </tr>
+            <tr>
+              <td>Untagged union values</td>
+              <td><code>AvroValue.Union(index, value)</code></td>
+            </tr>
+            <tr>
+              <td><code>Props.one(&quot;a&quot;, 1).add(&quot;b&quot;, &quot;c&quot;)</code></td>
+              <td><code>JsonObject(&quot;a&quot; -&gt; 1.asJson, &quot;b&quot; -&gt; &quot;c&quot;.asJson)</code>, with <code>io.circe.syntax._</code></td>
+            </tr>
+            <tr>
+              <td><code>@AvroProps(props)</code>, <code>.prop</code></td>
+              <td><code>@AvroProps(jsonObject)</code>, <code>.props</code></td>
+            </tr>
+            <tr>
+              <td><code>AvroError(message)</code></td>
+              <td><code>AvroException(message)</code> or <code>AvroException(message, cause)</code></td>
+            </tr>
+            <tr>
+              <td><code>AvroDecodingError</code></td>
+              <td><code>AvroException</code></td>
+            </tr>
+            <tr>
+              <td><code>error.throwable</code></td>
+              <td><code>error</code>, which is now the exception</td>
+            </tr>
+            <tr>
+              <td><code>Eq[AvroError]</code></td>
+              <td>No <code>Eq</code> instance; compare <code>error.message</code>, or define an <code>Eq</code> locally</td>
+            </tr>
+          </tbody>
+        </table>
+        
+        <h2 id="behaviour-changes" class="section"><a class="anchor-link left" href="#behaviour-changes"><i class="icofont-laika link">&#xef71;</i></a>Behaviour Changes</h2>
+        <ul>
+          <li>Logical types are checked at every level, so decoding a field with a logical type, like an <code>Instant</code>, fails if the writer field doesn&#39;t have the same logical type. To decode values written without the logical type, use a codec without one, like <code>Codec[Long].imap(Instant.ofEpochMilli)(_.toEpochMilli)</code>.</li>
+          <li>Unions also match writer types to reader types by promotion, so an <code>int</code> can be read as a union&#39;s <code>long</code>.</li>
+          <li>Error messages have changed. Errors have a subclass per case, like <code>AvroException.MissingField</code>.</li>
+          <li>To protect against invalid input, decoding and schema parsing have limits, see <a href="codecs.html#untrusted-input">untrusted input</a>.</li>
+          <li>On Scala 3, <code>deriveEnum</code>, <code>deriveFixed</code> and enumeratum codecs for types nested in objects no longer have namespaces ending with <code>$</code>, like <code>com.example.Outer$</code>, which are invalid in Avro. The namespaces now match Scala 2 and derived records.</li>
+          <li>Properties are <code>Json</code>, rather than values encoded with a <a class="api" href="api/org/typelevel/vulcan/Codec.html">Codec</a>. To keep schemas the same, convert values to the same <code>Json</code> as before. For example, circe encodes <code>Instant</code>s and <code>LocalDate</code>s as strings, while 1.x encoded them as numbers since the epoch.</li>
+        </ul>
+        
+        <h2 id="new-features" class="section"><a class="anchor-link left" href="#new-features"><i class="icofont-laika link">&#xef71;</i></a>New Features</h2>
+        <ul>
+          <li><a href="codecs.html#recursive-types">Recursive types</a>, where record codecs refer to themselves, and <code>Codec.recursive</code> for <code>def</code> codecs.</li>
+          <li>Codecs for additional logical types: <code>Codec.decimalFixed</code>, <code>Codec.bigDecimal</code>, <code>Codec.uuidFixed</code> and <code>Codec.duration</code>, and <code>Codec.InstantNanos</code>, <code>Codec.LocalDateTimeMicros</code> and <code>Codec.LocalDateTimeNanos</code> for timestamps.</li>
+          <li><code>Codec#widen</code> for mappings where only encoding can fail, <code>withLogicalType</code> and <code>withTypeName</code> for custom codecs, and <code>Codec.fail</code>.</li>
+          <li><code>binaryEncoder(writerSchema)</code>, to encode values using a different writer schema, see <a href="codecs.html#schema-resolution">schema resolution</a>.</li>
+          <li><code>canonicalForm</code> and <code>fingerprint64</code> on <a class="api" href="api/org/typelevel/vulcan/Schema.html">Schema</a>s.</li>
+        </ul>
+
+        
+
+      </main>
+
+    </div>
+
+  </body>
+
+</html>
