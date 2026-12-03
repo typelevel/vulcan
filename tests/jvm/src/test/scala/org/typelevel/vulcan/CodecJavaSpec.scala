@@ -19,12 +19,17 @@ import java.time.ZoneOffset
 import java.util.UUID
 import org.apache.avro.Conversions
 import org.apache.avro.data.TimeConversions
+import org.apache.avro.generic.GenericData
 import org.apache.avro.generic.GenericFixed
 import org.apache.avro.generic.GenericRecord
 import org.scalacheck.Arbitrary
 import org.scalacheck.Arbitrary.arbitrary
 import org.scalacheck.Gen
 import org.typelevel.vulcan.Codec.InstantMicros
+import org.typelevel.vulcan.Codec.InstantNanos
+import org.typelevel.vulcan.Codec.LocalDateTimeMicros
+import org.typelevel.vulcan.Codec.LocalDateTimeNanos
+import org.typelevel.vulcan.Codec.TimePeriod
 import org.typelevel.vulcan.examples.CaseClassRecursive
 import org.typelevel.vulcan.examples.SealedTraitRecursive
 import scala.jdk.CollectionConverters.*
@@ -41,13 +46,28 @@ object CodecJavaSpec extends BaseSuite {
   implicit val instantMicrosShow: Show[InstantMicros] =
     Show.fromToString
 
+  implicit val instantNanosShow: Show[InstantNanos] =
+    Show.fromToString
+
+  implicit val javaBigDecimalShow: Show[java.math.BigDecimal] =
+    Show.fromToString
+
   implicit val localDateShow: Show[LocalDate] =
     Show.fromToString
 
   implicit val localDateTimeShow: Show[LocalDateTime] =
     Show.fromToString
 
+  implicit val localDateTimeMicrosShow: Show[LocalDateTimeMicros] =
+    Show.fromToString
+
+  implicit val localDateTimeNanosShow: Show[LocalDateTimeNanos] =
+    Show.fromToString
+
   implicit val localTimeShow: Show[LocalTime] =
+    Show.fromToString
+
+  implicit val timePeriodShow: Show[TimePeriod] =
     Show.fromToString
 
   private val primitiveReaders: List[Reader[_]] =
@@ -311,14 +331,6 @@ object CodecJavaSpec extends BaseSuite {
 
   test("logical types should encode and decode local-timestamp-millis the same as the Java Avro library") {
     val conversion = new TimeConversions.LocalTimestampMillisConversion
-    val genLocalDateTime =
-      for {
-        seconds <- Gen.chooseNum(
-          LocalDateTime.MIN.toEpochSecond(ZoneOffset.UTC),
-          LocalDateTime.MAX.toEpochSecond(ZoneOffset.UTC)
-        )
-        nanos <- Gen.chooseNum(0, 999999999)
-      } yield LocalDateTime.ofEpochSecond(seconds, nanos, ZoneOffset.UTC)
 
     for {
       encode <- forall(genLocalDateTime) { dateTime =>
@@ -393,9 +405,6 @@ object CodecJavaSpec extends BaseSuite {
 
   test("logical types should encode and decode uuid the same as the Java Avro library") {
     val conversion = new Conversions.UUIDConversion
-    val genUuid = Gen.zip(arbitrary[Long], arbitrary[Long]).map { case (most, least) =>
-      new UUID(most, least)
-    }
 
     for {
       encode <- forall(genUuid) { uuid =>
@@ -411,6 +420,190 @@ object CodecJavaSpec extends BaseSuite {
       }
     } yield encode && decode
   }
+
+  test("logical types should encode and decode decimal on fixed the same as the Java Avro library") {
+    val codec = Codec.decimalFixed("Price", "com.example", size = 8, precision = 18, scale = 5)
+    val conversion = new Conversions.DecimalConversion
+    val genUnscaled = Gen.chooseNum(-999999999999999999L, 999999999999999999L)
+
+    for {
+      schema <- IO.fromEither(codec.schema.map(JavaAvro.schema))
+
+      encode <- forall(Gen.oneOf(genUnscaled, arbitrary[Long]).map(BigDecimal(_, 5))) { decimal =>
+        expectEncodeSameAsJava(codec, decimal) { decimal =>
+          val fixed = conversion.toFixed(decimal.underlying, schema, schema.getLogicalType)
+          AvroValue.Fixed(ByteVector(fixed.bytes()))
+        }
+      }
+
+      // Java Avro decodes decimals exceeding the precision, so only values within it are decoded
+      decode <- forall(genUnscaled) { unscaled =>
+        val fixed = conversion.toFixed(BigDecimal(unscaled, 5).underlying, schema, schema.getLogicalType)
+        expectDecodeSameAsJava(codec, AvroValue.Fixed(ByteVector(fixed.bytes()))) { _ =>
+          BigDecimal(conversion.fromFixed(fixed, schema, schema.getLogicalType))
+        }
+      }
+    } yield encode && decode
+  }
+
+  test("logical types should encode and decode big-decimal the same as the Java Avro library") {
+    // Decodes Java BigDecimals, since they include the scale in their equality
+    val codec = Codec.bigDecimal.imap(_.underlying)(BigDecimal(_))
+    val conversion = new Conversions.BigDecimalConversion
+    val genDecimal =
+      Gen.zip(arbitrary[BigInt], arbitrary[Int]).map { case (unscaled, scale) =>
+        new java.math.BigDecimal(unscaled.bigInteger, scale)
+      }
+
+    def bytes(decimal: java.math.BigDecimal): ByteVector =
+      ByteVector(conversion.toBytes(decimal, null, null))
+
+    val genBytes =
+      Gen.oneOf(
+        genDecimal.map(bytes),
+        Gen.zip(genDecimal, genBytesOf(1)).map { case (decimal, trailing) => bytes(decimal) ++ trailing },
+        arbitrary[Array[Byte]].map(ByteVector(_))
+      )
+
+    for {
+      encode <- forall(genDecimal) { decimal =>
+        expectEncodeSameAsJava(codec, decimal)(decimal => AvroValue.Bytes(bytes(decimal)))
+      }
+
+      decode <- forall(genBytes) { bytes =>
+        expectDecodeSameAsJava(codec, AvroValue.Bytes(bytes)) { _ =>
+          conversion.fromBytes(ByteBuffer.wrap(bytes.toArray), null, null)
+        }
+      }
+    } yield encode && decode
+  }
+
+  test("logical types should encode and decode timestamp-nanos the same as the Java Avro library") {
+    val conversion = new TimeConversions.TimestampNanosConversion
+    val genInstantNanos = Gen.oneOf(genInstant, arbitrary[Long].map(Instant.ofEpochSecond(0L, _)))
+
+    for {
+      encode <- forall(genInstantNanos.map(InstantNanos(_))) { instantNanos =>
+        expectEncodeSameAsJava(Codec.instantNanos, instantNanos) { instantNanos =>
+          AvroValue.Long(conversion.toLong(instantNanos.value, null, null))
+        }
+      }
+
+      decode <- forall(arbitrary[Long]) { nanos =>
+        expectDecodeSameAsJava(Codec.instantNanos, AvroValue.Long(nanos)) { _ =>
+          InstantNanos(conversion.fromLong(nanos, null, null))
+        }
+      }
+    } yield encode && decode
+  }
+
+  test("logical types should encode and decode local-timestamp-micros the same as the Java Avro library") {
+    val conversion = new TimeConversions.LocalTimestampMicrosConversion
+    val genDateTime =
+      Gen.oneOf(genLocalDateTime, arbitrary[Long].map(LocalDateTimeMicros.fromEpochMicro(_).value))
+
+    for {
+      encode <- forall(genDateTime.map(LocalDateTimeMicros(_))) { dateTime =>
+        expectEncodeSameAsJava(Codec.localDateTimeMicros, dateTime) { dateTime =>
+          AvroValue.Long(conversion.toLong(dateTime.value, null, null))
+        }
+      }
+
+      decode <- forall(arbitrary[Long]) { micros =>
+        expectDecodeSameAsJava(Codec.localDateTimeMicros, AvroValue.Long(micros)) { _ =>
+          LocalDateTimeMicros(conversion.fromLong(micros, null, null))
+        }
+      }
+    } yield encode && decode
+  }
+
+  test("logical types should encode and decode local-timestamp-nanos the same as the Java Avro library") {
+    val conversion = new TimeConversions.LocalTimestampNanosConversion
+    val genDateTime =
+      Gen.oneOf(genLocalDateTime, arbitrary[Long].map(LocalDateTimeNanos.fromEpochNano(_).value))
+
+    for {
+      encode <- forall(genDateTime.map(LocalDateTimeNanos(_))) { dateTime =>
+        expectEncodeSameAsJava(Codec.localDateTimeNanos, dateTime) { dateTime =>
+          AvroValue.Long(conversion.toLong(dateTime.value, null, null))
+        }
+      }
+
+      decode <- forall(arbitrary[Long]) { nanos =>
+        expectDecodeSameAsJava(Codec.localDateTimeNanos, AvroValue.Long(nanos)) { _ =>
+          LocalDateTimeNanos(conversion.fromLong(nanos, null, null))
+        }
+      }
+    } yield encode && decode
+  }
+
+  test("logical types should encode and decode uuid on fixed the same as the Java Avro library") {
+    val codec = Codec.uuidFixed("Id", "com.example")
+    val conversion = new Conversions.UUIDConversion
+
+    for {
+      schema <- IO.fromEither(codec.schema.map(JavaAvro.schema))
+
+      encode <- forall(genUuid) { uuid =>
+        expectEncodeSameAsJava(codec, uuid) { uuid =>
+          AvroValue.Fixed(ByteVector(conversion.toFixed(uuid, schema, schema.getLogicalType).bytes()))
+        }
+      }
+
+      decode <- forall(genBytesOf(16)) { bytes =>
+        expectDecodeSameAsJava(codec, AvroValue.Fixed(bytes)) { _ =>
+          val fixed = new GenericData.Fixed(schema, bytes.toArray)
+          conversion.fromFixed(fixed, schema, schema.getLogicalType)
+        }
+      }
+    } yield encode && decode
+  }
+
+  test("logical types should encode and decode duration the same as the Java Avro library") {
+    val codec = Codec.duration("Duration", "com.example")
+    val conversion = new Conversions.DurationConversion
+    val genAmount = Gen.frequency(9 -> Gen.chooseNum(0L, 4294967295L), 1 -> arbitrary[Long])
+    val genTimePeriod =
+      Gen.zip(genAmount, genAmount, genAmount).map { case (months, days, millis) =>
+        TimePeriod(months, days, millis)
+      }
+
+    for {
+      schema <- IO.fromEither(codec.schema.map(JavaAvro.schema))
+
+      encode <- forall(genTimePeriod) { period =>
+        expectEncodeSameAsJava(codec, period) { period =>
+          val javaPeriod = org.apache.avro.util.TimePeriod.of(period.months, period.days, period.millis)
+          AvroValue.Fixed(ByteVector(conversion.toFixed(javaPeriod, schema, schema.getLogicalType).bytes()))
+        }
+      }
+
+      decode <- forall(genBytesOf(12)) { bytes =>
+        expectDecodeSameAsJava(codec, AvroValue.Fixed(bytes)) { _ =>
+          val fixed = new GenericData.Fixed(schema, bytes.toArray)
+          val javaPeriod = conversion.fromFixed(fixed, schema, schema.getLogicalType)
+          TimePeriod(javaPeriod.getMonths, javaPeriod.getDays, javaPeriod.getMillis)
+        }
+      }
+    } yield encode && decode
+  }
+
+  private def genBytesOf(size: Int): Gen[ByteVector] =
+    Gen.containerOfN[Array, Byte](size, arbitrary[Byte]).map(ByteVector(_))
+
+  private val genLocalDateTime: Gen[LocalDateTime] =
+    for {
+      seconds <- Gen.chooseNum(
+        LocalDateTime.MIN.toEpochSecond(ZoneOffset.UTC),
+        LocalDateTime.MAX.toEpochSecond(ZoneOffset.UTC)
+      )
+      nanos <- Gen.chooseNum(0, 999999999)
+    } yield LocalDateTime.ofEpochSecond(seconds, nanos, ZoneOffset.UTC)
+
+  private val genUuid: Gen[UUID] =
+    Gen.zip(arbitrary[Long], arbitrary[Long]).map { case (most, least) =>
+      new UUID(most, least)
+    }
 
   /** Instants across the whole range, including ones exceeding the range of epoch milliseconds. */
   private val genInstant: Gen[Instant] =

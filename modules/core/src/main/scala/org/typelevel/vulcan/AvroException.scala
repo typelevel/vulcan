@@ -113,6 +113,15 @@ object AvroException {
     extends AvroException(s"Duplicate $key in union $union")
 
   /**
+    * Exception raised when encoding a duration with an amount of months,
+    * days or milliseconds outside the range of unsigned 32-bit integers.
+    */
+  final class DurationOutOfRange private[vulcan] (unit: String, amount: Long)
+    extends AvroException(
+      s"Unable to encode duration with $amount $unit, expected $unit in range 0 to 4294967295"
+    )
+
+  /**
     * Exception raised when decoding a non-empty collection from an empty array.
     */
   final class EmptyCollection private[vulcan] () extends AvroException("Got unexpected empty collection")
@@ -210,10 +219,18 @@ object AvroException {
     extends AvroException(s"Got unexpected String with length $length, expected length 1")
 
   /**
-    * Exception raised when the precision of a decimal codec is not positive.
+    * Exception raised when the precision of a decimal codec is not positive,
+    * or exceeds the number of digits which fit in the size of its fixed schema.
     */
-  final class InvalidDecimalPrecision private[vulcan] (precision: Int)
-    extends AvroException(s"Invalid decimal precision $precision: must be positive")
+  final class InvalidDecimalPrecision private[vulcan] (precision: Int, fixedSize: Option[Int])
+    extends AvroException(
+      fixedSize match {
+        case Some(size) if precision > 0 =>
+          s"Invalid decimal precision $precision: cannot exceed ${LogicalType.maxPrecision(size)} for fixed size $size"
+        case _ =>
+          s"Invalid decimal precision $precision: must be positive"
+      }
+    )
 
   /**
     * Exception raised when the scale of a decimal codec

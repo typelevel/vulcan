@@ -36,6 +36,7 @@ import scala.collection.immutable.ArraySeq
 import scala.collection.immutable.SortedMap
 import scala.collection.immutable.SortedSet
 import scala.collection.mutable
+import scodec.bits.ByteOrdering
 import scodec.bits.ByteVector
 
 /**
@@ -304,6 +305,18 @@ object Codec {
     codec
 
   /**
+    * [[Codec]] for `BigDecimal`s with any precision and scale, encoded
+    * with logical type `big-decimal`, where values include the scale.
+    *
+    * @group General
+    */
+  final lazy val bigDecimal: Codec[BigDecimal] =
+    Codec.bytes
+      .narrow(decodeBigDecimal)(encodeBigDecimal)
+      .withLogicalType(LogicalType.bigDecimal)
+      .withTypeName("BigDecimal")
+
+  /**
     * @group General
     */
   implicit lazy val boolean: Codec[Boolean] =
@@ -370,13 +383,69 @@ object Codec {
     * @group Create
     */
   final def decimal(precision: Int, scale: Int): Codec[BigDecimal] =
-    new DecimalCodec(precision, scale).withTypeName("BigDecimal")
+    new DecimalCodec(precision, scale, None).withTypeName("BigDecimal")
+
+  /**
+    * Returns a new decimal [[Codec]] for `BigDecimal`, with a fixed schema of the specified size.
+    *
+    * The precision cannot exceed the number of digits which fit in the size. Values are decoded
+    * using the precision and scale of the writer schema, which must have the same size.
+    *
+    * @group Create
+    */
+  final def decimalFixed(
+    name: String,
+    namespace: String,
+    size: Int,
+    precision: Int,
+    scale: Int,
+    doc: Option[String] = None,
+    aliases: Seq[String] = Seq.empty,
+    props: JsonObject = JsonObject.empty
+  ): Codec[BigDecimal] = {
+    val fixed =
+      Schema
+        .Fixed(Schema.Name(name, Some(namespace)), size)
+        .withDoc(doc)
+        .withAliases(aliases.toVector)
+        .withProps(props)
+
+    new DecimalCodec(precision, scale, Some(fixed)).withTypeName("BigDecimal")
+  }
 
   /**
     * @group General
     */
   implicit lazy val double: Codec[Double] =
     DoubleCodec
+
+  /**
+    * Amounts of months, days and milliseconds, encoded by [[Codec.duration]],
+    * where each amount is an unsigned 32-bit integer, from 0 to 4294967295.
+    *
+    * @group Create
+    */
+  final case class TimePeriod(months: Long, days: Long, millis: Long)
+
+  /**
+    * Returns a new [[Codec]] for [[TimePeriod]]s, with a fixed schema of 12 bytes and logical
+    * type `duration`. Encoding fails for amounts outside the range of unsigned 32-bit integers.
+    *
+    * @group Create
+    */
+  final def duration(
+    name: String,
+    namespace: String,
+    doc: Option[String] = None,
+    aliases: Seq[String] = Seq.empty,
+    props: JsonObject = JsonObject.empty
+  ): Codec[TimePeriod] = {
+    val fixedName = Schema.Name(name, Some(namespace))
+    new FixedCodec[ByteVector](fixedName, 12, identity, Right(_), doc, aliases.toVector, props)
+      .widen(decodeTimePeriod)(encodeTimePeriod)
+      .withLogicalType(LogicalType.duration)
+      .withTypeName("TimePeriod")
+  }
 
   /**
     * @group General
@@ -458,7 +527,7 @@ object Codec {
   implicit lazy val instant: Codec[Instant] =
     Codec.long
       .widen(Instant.ofEpochMilli(_)) { instant =>
-        epochTime(instant, "milliseconds")(instant.toEpochMilli)
+        epochTime(instant, "milliseconds")(exact(instant.toEpochMilli))
       }
       .withLogicalType(LogicalType.timestampMillis)
       .withTypeName("Instant")
@@ -470,16 +539,9 @@ object Codec {
     */
   final case class InstantMicros(value: Instant) {
 
-    /** The microseconds since the epoch, throwing `ArithmeticException` if exceeding a long. */
-    def toEpochMicro: Long = {
-      val seconds = value.getEpochSecond
-      val micros = value.getNano / 1000L
-
-      // Avoids overflowing for the earliest instants, by not multiplying the floor of the seconds
-      if (seconds < 0 && micros > 0)
-        Math.addExact(Math.multiplyExact(seconds + 1, 1000000L), micros - 1000000L)
-      else Math.addExact(Math.multiplyExact(seconds, 1000000L), micros)
-    }
+    /** The microseconds since the epoch, or an error if they exceed a long. */
+    def toEpochMicro: Either[Throwable, Long] =
+      epochUnits(value.getEpochSecond, value.getNano, 1000000L)
   }
 
   object InstantMicros {
@@ -505,6 +567,42 @@ object Codec {
       }
       .withLogicalType(LogicalType.timestampMicros)
       .withTypeName("InstantMicros")
+
+  /**
+    * `Instant` with nanosecond precision, encoded with logical type `timestamp-nanos`.
+    *
+    * @group JavaTime
+    */
+  final case class InstantNanos(value: Instant) {
+
+    /** The nanoseconds since the epoch, or an error if they exceed a long. */
+    def toEpochNano: Either[Throwable, Long] =
+      epochUnits(value.getEpochSecond, value.getNano, 1000000000L)
+  }
+
+  object InstantNanos {
+    def fromEpochNano(epochNanos: Long): InstantNanos =
+      InstantNanos(
+        Instant.ofEpochSecond(
+          Math.floorDiv(epochNanos, 1000000000L),
+          Math.floorMod(epochNanos, 1000000000L)
+        )
+      )
+
+    override def toString: String =
+      "InstantNanos"
+  }
+
+  /**
+    * @group JavaTime
+    */
+  implicit lazy val instantNanos: Codec[InstantNanos] =
+    Codec.long
+      .widen(InstantNanos.fromEpochNano(_)) { instantNanos =>
+        epochTime(instantNanos.value, "nanoseconds")(instantNanos.toEpochNano)
+      }
+      .withLogicalType(LogicalType.timestampNanos)
+      .withTypeName("InstantNanos")
 
   /**
     * @group General
@@ -546,10 +644,76 @@ object Codec {
       .widen { millis =>
         LocalDateTime.ofInstant(Instant.ofEpochMilli(millis), ZoneOffset.UTC)
       } { dateTime =>
-        epochTime(dateTime, "milliseconds")(dateTime.toInstant(ZoneOffset.UTC).toEpochMilli)
+        epochTime(dateTime, "milliseconds")(exact(dateTime.toInstant(ZoneOffset.UTC).toEpochMilli))
       }
       .withLogicalType(LogicalType.localTimestampMillis)
       .withTypeName("LocalDateTime")
+
+  /**
+    * `LocalDateTime` with microsecond precision, encoded with logical type `local-timestamp-micros`.
+    *
+    * @group JavaTime
+    */
+  final case class LocalDateTimeMicros(value: LocalDateTime) {
+
+    /** The microseconds since the epoch in UTC, or an error if they exceed a long. */
+    def toEpochMicro: Either[Throwable, Long] =
+      epochUnits(value.toEpochSecond(ZoneOffset.UTC), value.getNano, 1000000L)
+  }
+
+  object LocalDateTimeMicros {
+    def fromEpochMicro(epochMicros: Long): LocalDateTimeMicros =
+      LocalDateTimeMicros(
+        LocalDateTime.ofInstant(InstantMicros.fromEpochMicro(epochMicros).value, ZoneOffset.UTC)
+      )
+
+    override def toString: String =
+      "LocalDateTimeMicros"
+  }
+
+  /**
+    * @group JavaTime
+    */
+  implicit lazy val localDateTimeMicros: Codec[LocalDateTimeMicros] =
+    Codec.long
+      .widen(LocalDateTimeMicros.fromEpochMicro(_)) { dateTime =>
+        epochTime(dateTime.value, "microseconds")(dateTime.toEpochMicro)
+      }
+      .withLogicalType(LogicalType.localTimestampMicros)
+      .withTypeName("LocalDateTimeMicros")
+
+  /**
+    * `LocalDateTime` with nanosecond precision, encoded with logical type `local-timestamp-nanos`.
+    *
+    * @group JavaTime
+    */
+  final case class LocalDateTimeNanos(value: LocalDateTime) {
+
+    /** The nanoseconds since the epoch in UTC, or an error if they exceed a long. */
+    def toEpochNano: Either[Throwable, Long] =
+      epochUnits(value.toEpochSecond(ZoneOffset.UTC), value.getNano, 1000000000L)
+  }
+
+  object LocalDateTimeNanos {
+    def fromEpochNano(epochNanos: Long): LocalDateTimeNanos =
+      LocalDateTimeNanos(
+        LocalDateTime.ofInstant(InstantNanos.fromEpochNano(epochNanos).value, ZoneOffset.UTC)
+      )
+
+    override def toString: String =
+      "LocalDateTimeNanos"
+  }
+
+  /**
+    * @group JavaTime
+    */
+  implicit lazy val localDateTimeNanos: Codec[LocalDateTimeNanos] =
+    Codec.long
+      .widen(LocalDateTimeNanos.fromEpochNano(_)) { dateTime =>
+        epochTime(dateTime.value, "nanoseconds")(dateTime.toEpochNano)
+      }
+      .withLogicalType(LogicalType.localTimestampNanos)
+      .withTypeName("LocalDateTimeNanos")
 
   /**
     * @group JavaTime
@@ -778,6 +942,31 @@ object Codec {
       }(_.toString)
       .withLogicalType(LogicalType.uuid)
       .withTypeName("UUID")
+
+  /**
+    * Returns a new [[Codec]] for `UUID`s, with a fixed schema of 16 bytes and logical
+    * type `uuid`, where the most significant bits come first, like in Java Avro.
+    *
+    * @group Create
+    */
+  final def uuidFixed(
+    name: String,
+    namespace: String,
+    doc: Option[String] = None,
+    aliases: Seq[String] = Seq.empty,
+    props: JsonObject = JsonObject.empty
+  ): Codec[UUID] = {
+    val fixedName = Schema.Name(name, Some(namespace))
+    new FixedCodec[UUID](
+      fixedName,
+      16,
+      uuidBytes,
+      bytes => Right(new UUID(bytes.take(8).toLong(), bytes.drop(8).toLong())),
+      doc,
+      aliases.toVector,
+      props
+    ).withLogicalType(LogicalType.uuid).withTypeName("UUID")
+  }
 
   /**
     * @group Collection
@@ -1388,15 +1577,30 @@ object Codec {
       }
   }
 
-  /** Codec for decimals, which decodes using the precision and scale of the writer schema. */
-  private[vulcan] final class DecimalCodec(val precision: Int, val scale: Int) extends Codec[BigDecimal] {
-    private val decimalSchema: Either[AvroException, Schema] =
-      if (precision <= 0)
-        Left(new InvalidDecimalPrecision(precision))
+  /**
+    * Codec for decimals on bytes, or on the fixed schema if there is one,
+    * which decodes using the precision and scale of the writer schema.
+    */
+  private[vulcan] final class DecimalCodec(
+    val precision: Int,
+    val scale: Int,
+    val fixed: Option[Schema.Fixed]
+  ) extends Codec[BigDecimal] {
+    private val decimalSchema: Either[AvroException, Schema] = {
+      // Negative fixed sizes are reported when validating the schema
+      val exceedsFixedSize =
+        fixed.exists(fixed => fixed.size >= 0 && precision > LogicalType.maxPrecision(fixed.size))
+
+      if (precision <= 0 || exceedsFixedSize)
+        Left(new InvalidDecimalPrecision(precision, fixed.map(_.size)))
       else if (scale < 0 || scale > precision)
         Left(new InvalidDecimalScale(scale, precision))
       else
-        Right(Schema.Bytes.withLogicalType(LogicalType.decimal(precision, scale)))
+        fixed match {
+          case Some(fixed) => Right(fixed.withLogicalType(LogicalType.decimal(precision, scale)))
+          case None => Right(Schema.Bytes.withLogicalType(LogicalType.decimal(precision, scale)))
+        }
+    }
 
     override def schemaIn(context: SchemaContext): Either[AvroException, Schema] =
       decimalSchema
@@ -1410,7 +1614,11 @@ object Codec {
           Left(new EncodeDecimalPrecisionExceeded(decimal.precision, precision))
 
         case Right(_) =>
-          Right(AvroValue.Bytes(ByteVector.view(decimal.underlying.unscaledValue.toByteArray)))
+          val unscaled = decimal.underlying.unscaledValue.toByteArray
+          fixed match {
+            case Some(fixed) => Right(AvroValue.Fixed(signExtended(unscaled, fixed.size)))
+            case None => Right(AvroValue.Bytes(ByteVector.view(unscaled)))
+          }
 
         case Left(error) =>
           Left(error)
@@ -1420,11 +1628,11 @@ object Codec {
       writerSchema: Schema,
       definitions: Definitions
     ): Decoder[BigDecimal] =
-      (schema, writerSchema) match {
-        case (Left(error), _) =>
+      (schema, writerSchema, fixed) match {
+        case (Left(error), _, _) =>
           failing(error)
 
-        case (Right(_), _: Schema.Bytes) =>
+        case (Right(_), _: Schema.Bytes, None) =>
           writerSchema.logicalType match {
             case Some(LogicalType.Decimal(writerPrecision, writerScale)) => {
               case AvroValue.Bytes(bytes) => decodeDecimal(bytes, writerPrecision, writerScale)
@@ -1435,8 +1643,28 @@ object Codec {
               failing(new UnexpectedLogicalType(writerSchema))
           }
 
-        case (Right(_), _) =>
-          failing(new UnexpectedSchemaType(writerSchema, "bytes"))
+        case (Right(_), writerFixed: Schema.Fixed, Some(fixed)) if writerFixed.size == fixed.size =>
+          writerSchema.logicalType match {
+            case Some(LogicalType.Decimal(writerPrecision, writerScale)) => {
+              case AvroValue.Fixed(bytes) if bytes.size == fixed.size =>
+                decodeDecimal(bytes, writerPrecision, writerScale)
+
+              case AvroValue.Fixed(bytes) =>
+                Left(new DecodeFixedSizeMismatch(bytes.size.toInt, fixed.size))
+
+              case value =>
+                Left(invalidValue(value, writerSchema))
+            }
+
+            case _ =>
+              failing(new UnexpectedLogicalType(writerSchema))
+          }
+
+        case (Right(_), writerFixed: Schema.Fixed, Some(fixed)) =>
+          failing(new UnexpectedFixedSize(writerFixed.size, fixed.size))
+
+        case (Right(_), _, _) =>
+          failing(new UnexpectedSchemaType(writerSchema, if (fixed.isEmpty) "bytes" else "fixed"))
       }
   }
 
@@ -2080,12 +2308,85 @@ object Codec {
       }
     }
 
+  /** The two's complement bytes, extended to the size with copies of the sign bit. */
+  private def signExtended(bytes: Array[Byte], size: Int): ByteVector = {
+    val extended = new Array[Byte](size)
+    val padding = size - bytes.length
+    if (bytes(0) < 0) Arrays.fill(extended, 0, padding, (-1).toByte)
+    System.arraycopy(bytes, 0, extended, padding, bytes.length)
+    ByteVector.view(extended)
+  }
+
+  /** The unscaled value as Avro bytes, followed by the scale as an Avro int. */
+  private def encodeBigDecimal(decimal: BigDecimal): ByteVector = {
+    val unscaled = ByteVector.view(decimal.underlying.unscaledValue.toByteArray)
+    val writer = new BinaryWriter(unscaled.size.toInt + 15)
+    writer.writeBytes(unscaled)
+    writer.writeInt(decimal.scale)
+    writer.toByteVector
+  }
+
+  /** Decodes the unscaled value and the scale, ignoring remaining bytes. */
+  private def decodeBigDecimal(bytes: ByteVector): Either[AvroException, BigDecimal] =
+    try {
+      val reader = BinaryReader(bytes)
+      val unscaled = reader.readBytes()
+      val scale = reader.readInt()
+
+      if (unscaled.isEmpty) Left(new EmptyDecimal())
+      else Right(BigDecimal(new java.math.BigDecimal(new java.math.BigInteger(unscaled.toArray), scale)))
+    } catch {
+      case e: AvroException => Left(e)
+    }
+
+  /** The months, days and milliseconds as unsigned 32-bit integers in little-endian order. */
+  private def encodeTimePeriod(period: TimePeriod): Either[AvroException, ByteVector] =
+    for {
+      months <- unsignedInt(period.months, "months")
+      days <- unsignedInt(period.days, "days")
+      millis <- unsignedInt(period.millis, "milliseconds")
+    } yield months ++ days ++ millis
+
+  private def unsignedInt(amount: Long, unit: String): Either[AvroException, ByteVector] =
+    if (amount < 0L || amount > 0xffffffffL) Left(new DurationOutOfRange(unit, amount))
+    else Right(ByteVector.fromInt(amount.toInt, ordering = ByteOrdering.LittleEndian))
+
+  private def decodeTimePeriod(bytes: ByteVector): TimePeriod = {
+    def amount(offset: Long): Long =
+      bytes.slice(offset, offset + 4).toLong(signed = false, ByteOrdering.LittleEndian)
+
+    TimePeriod(amount(0L), amount(4L), amount(8L))
+  }
+
+  /** The bits of the UUID, with the most significant bits first. */
+  private def uuidBytes(uuid: UUID): ByteVector =
+    ByteVector.fromLong(uuid.getMostSignificantBits) ++
+      ByteVector.fromLong(uuid.getLeastSignificantBits)
+
   /** The time since the epoch in the unit, or an error if it exceeds a long. */
-  private def epochTime(value: Any, unit: String)(time: => Long): Either[AvroException, Long] =
-    try Right(time)
+  private def epochTime(value: Any, unit: String)(
+    time: Either[Throwable, Long]
+  ): Either[AvroException, Long] =
+    time.leftMap(_ => new EpochSizeExceeded(value, unit))
+
+  /**
+    * The time since the epoch in units with the number per second, or an error if it exceeds a
+    * long. Avoids overflowing for the earliest times, by not multiplying the floor of the seconds.
+    */
+  private def epochUnits(seconds: Long, nanos: Int, unitsPerSecond: Long): Either[Throwable, Long] = {
+    val units = nanos / (1000000000L / unitsPerSecond)
+    exact {
+      if (seconds < 0 && units > 0)
+        Math.addExact(Math.multiplyExact(seconds + 1, unitsPerSecond), units - unitsPerSecond)
+      else Math.addExact(Math.multiplyExact(seconds, unitsPerSecond), units)
+    }
+  }
+
+  /** The result of exact arithmetic, or the error if it overflows. */
+  private def exact(result: => Long): Either[Throwable, Long] =
+    try Right(result)
     catch {
-      case _: ArithmeticException =>
-        Left(new EpochSizeExceeded(value, unit))
+      case e: ArithmeticException => Left(e)
     }
 
   private final val MillisPerDay: Int = 86400000

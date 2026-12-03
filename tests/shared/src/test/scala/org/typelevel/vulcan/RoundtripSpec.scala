@@ -19,6 +19,10 @@ import org.scalacheck.Arbitrary
 import org.scalacheck.Arbitrary.arbitrary
 import org.scalacheck.Gen
 import org.typelevel.vulcan.Codec.InstantMicros
+import org.typelevel.vulcan.Codec.InstantNanos
+import org.typelevel.vulcan.Codec.LocalDateTimeMicros
+import org.typelevel.vulcan.Codec.LocalDateTimeNanos
+import org.typelevel.vulcan.Codec.TimePeriod
 import org.typelevel.vulcan.examples.*
 import scodec.bits.ByteVector
 
@@ -29,6 +33,32 @@ object RoundtripSpec extends BaseSuite {
 
     implicit val bigDecimalArbitrary: Arbitrary[BigDecimal] =
       Arbitrary(Gen.chooseNum(-9999999999L, 9999999999L).map(BigDecimal(_, 5)))
+
+    forallRoundtrip[BigDecimal]
+  }
+
+  test("BigDecimal roundtrip big-decimal") {
+    implicit val bigDecimalCodec: Codec[BigDecimal] =
+      Codec.bigDecimal
+
+    implicit val bigDecimalArbitrary: Arbitrary[BigDecimal] =
+      Arbitrary(Gen.zip(arbitrary[BigInt], Gen.oneOf(Gen.chooseNum(-100, 100), arbitrary[Int])).map {
+        case (unscaled, scale) => BigDecimal(unscaled, scale)
+      })
+
+    // Compares the unscaled values and scales, unlike the equality of BigDecimal
+    implicit val bigDecimalEq: Eq[BigDecimal] =
+      Eq.instance((x, y) => x.underlying.equals(y.underlying))
+
+    forallRoundtrip[BigDecimal]
+  }
+
+  test("BigDecimal roundtrip fixed") {
+    implicit val bigDecimalCodec: Codec[BigDecimal] =
+      Codec.decimalFixed("Price", "com.example", size = 8, precision = 18, scale = 4)
+
+    implicit val bigDecimalArbitrary: Arbitrary[BigDecimal] =
+      Arbitrary(Gen.chooseNum(-999999999999999999L, 999999999999999999L).map(BigDecimal(_, 4)))
 
     forallRoundtrip[BigDecimal]
   }
@@ -86,6 +116,13 @@ object RoundtripSpec extends BaseSuite {
     forallRoundtrip[InstantMicros]
   }
 
+  test("InstantNanos roundtrip") {
+    implicit val instantNanosArbitrary: Arbitrary[InstantNanos] =
+      Arbitrary(arbitrary[Long].map(InstantNanos.fromEpochNano))
+
+    forallRoundtrip[InstantNanos]
+  }
+
   test("Int roundtrip") { forallRoundtrip[Int] }
 
   test("List roundtrip") { forallRoundtrip[List[Int]] }
@@ -104,6 +141,20 @@ object RoundtripSpec extends BaseSuite {
       })
 
     forallRoundtrip[LocalDateTime]
+  }
+
+  test("LocalDateTimeMicros roundtrip") {
+    implicit val localDateTimeMicrosArbitrary: Arbitrary[LocalDateTimeMicros] =
+      Arbitrary(arbitrary[Long].map(LocalDateTimeMicros.fromEpochMicro))
+
+    forallRoundtrip[LocalDateTimeMicros]
+  }
+
+  test("LocalDateTimeNanos roundtrip") {
+    implicit val localDateTimeNanosArbitrary: Arbitrary[LocalDateTimeNanos] =
+      Arbitrary(arbitrary[Long].map(LocalDateTimeNanos.fromEpochNano))
+
+    forallRoundtrip[LocalDateTimeNanos]
   }
 
   test("LocalTime roundtrip micros") {
@@ -158,17 +209,38 @@ object RoundtripSpec extends BaseSuite {
 
   test("String roundtrip") { forallRoundtrip[String] }
 
+  test("TimePeriod roundtrip") {
+    implicit val timePeriodCodec: Codec[TimePeriod] =
+      Codec.duration("Duration", "com.example")
+
+    implicit val timePeriodArbitrary: Arbitrary[TimePeriod] = {
+      val amount = Gen.chooseNum(0L, 4294967295L)
+      Arbitrary(Gen.zip(amount, amount, amount).map { case (months, days, millis) =>
+        TimePeriod(months, days, millis)
+      })
+    }
+
+    forallRoundtrip[TimePeriod]
+  }
+
   test("Union roundtrip") { forallRoundtrip[SealedTraitCaseClass] }
 
   test("Unit roundtrip") { forallRoundtrip[Unit] }
 
-  test("UUID roundtrip") {
+  locally {
     implicit val uuidArbitrary: Arbitrary[UUID] =
       Arbitrary(Gen.zip(arbitrary[Long], arbitrary[Long]).map { case (most, least) =>
         new UUID(most, least)
       })
 
-    forallRoundtrip[UUID]
+    test("UUID roundtrip") { forallRoundtrip[UUID] }
+
+    test("UUID roundtrip fixed") {
+      implicit val uuidCodec: Codec[UUID] =
+        Codec.uuidFixed("Id", "com.example")
+
+      forallRoundtrip[UUID]
+    }
   }
 
   test("Vector roundtrip") { forallRoundtrip[Vector[Int]] }

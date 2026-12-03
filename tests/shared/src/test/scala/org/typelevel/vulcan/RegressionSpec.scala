@@ -528,7 +528,7 @@ object RegressionSpec extends BaseSuite {
   pureTest("#789: microsecond timestamps should roundtrip negative and large timestamps") {
     forEach(List(Long.MinValue, -1L, Long.MaxValue)) { micros =>
       val value = InstantMicros.fromEpochMicro(micros)
-      expect.eql(micros, value.toEpochMicro) &&
+      expect.same(Right(micros), value.toEpochMicro) &&
       expect.same(Right(value), writeRead[InstantMicros, InstantMicros](value))
     }
   }

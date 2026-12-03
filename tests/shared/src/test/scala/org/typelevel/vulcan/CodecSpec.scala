@@ -16,6 +16,10 @@ import java.time.temporal.ChronoUnit
 import java.util.UUID
 import org.scalacheck.Gen
 import org.typelevel.vulcan.Codec.InstantMicros
+import org.typelevel.vulcan.Codec.InstantNanos
+import org.typelevel.vulcan.Codec.LocalDateTimeMicros
+import org.typelevel.vulcan.Codec.LocalDateTimeNanos
+import org.typelevel.vulcan.Codec.TimePeriod
 import org.typelevel.vulcan.examples.*
 import scodec.bits.*
 
@@ -78,6 +82,64 @@ object CodecSpec extends BaseSuite {
     val encoder = Codec[Int].binaryEncoder
     expect.same(Right(hex"02"), encoder.flatMap(_.encode(1))) &&
     expect.same(Right(hex"04"), encoder.flatMap(_.encode(2)))
+  }
+
+  locally {
+    implicit val codec: Codec[BigDecimal] =
+      Codec.bigDecimal
+
+    pureTest("Codec bigDecimal schema should be encoded as bytes with logical type big-decimal") {
+      expectSchema[BigDecimal] {
+        """{"type":"bytes","logicalType":"big-decimal"}"""
+      }
+    }
+
+    pureTest("Codec bigDecimal encode should encode the unscaled value as bytes followed by the scale") {
+      // The length 2 and the unscaled value 12345, then the scale 2, with lengths and scales as zig-zag varints
+      expectEncode[BigDecimal](BigDecimal("123.45"), AvroValue.Bytes(hex"04303904")) &&
+      expectEncode[BigDecimal](BigDecimal("1E+3"), AvroValue.Bytes(hex"020105"))
+    }
+
+    pureTest("Codec bigDecimal decode should decode the unscaled value and the scale") {
+      val values = List("123.45", "-0.000001", "1E+3", "12345678901234567890123456789012345678901.2")
+
+      forEach(values.map(BigDecimal(_))) { value =>
+        val decoded =
+          for {
+            encoded <- codec.encode(value)
+            decoder <- codec.schema.flatMap(codec.decoder)
+            decimal <- decoder.decode(encoded)
+          } yield decimal
+
+        expect.same(Right(value.underlying), decoded.map(_.underlying))
+      }
+    }
+
+    pureTest("Codec bigDecimal decode should ignore remaining bytes") {
+      expectDecode[BigDecimal](Right(AvroValue.Bytes(hex"04303904ff")), BigDecimal("123.45"))
+    }
+
+    pureTest("Codec bigDecimal decode should error if the scale is missing") {
+      expectDecodeError[BigDecimal](
+        Right(AvroValue.Bytes(hex"043039")),
+        "Error decoding BigDecimal: Unexpected end of input at position 3"
+      )
+    }
+
+    pureTest("Codec bigDecimal decode should error if the unscaled value is empty") {
+      expectDecodeError[BigDecimal](
+        Right(AvroValue.Bytes(hex"0000")),
+        "Error decoding BigDecimal: Unable to decode decimal from empty bytes"
+      )
+    }
+
+    pureTest("Codec bigDecimal decode should error if logical type is not big-decimal") {
+      expectDecodeError[BigDecimal](
+        codec.encode(BigDecimal("123.45")),
+        Right(Schema.Bytes.withLogicalType(LogicalType.decimal(5, 2))),
+        "Error decoding BigDecimal: Got unexpected logical type decimal"
+      )
+    }
   }
 
   pureTest("Codec boolean schema should be encoded as boolean") {
@@ -613,6 +675,120 @@ object CodecSpec extends BaseSuite {
     }
   }
 
+  pureTest("Codec decimalFixed schema should be encoded as fixed with logical type decimal") {
+    implicit val codec: Codec[BigDecimal] =
+      Codec.decimalFixed(
+        name = "Price",
+        namespace = "com.example",
+        size = 4,
+        precision = 9,
+        scale = 2,
+        doc = Some("A price"),
+        aliases = List("Cost")
+      )
+
+    expectSchema[BigDecimal] {
+      """{"type":"fixed","name":"Price","namespace":"com.example","doc":"A price","size":4,"logicalType":"decimal","precision":9,"scale":2,"aliases":["Cost"]}"""
+    }
+  }
+
+  pureTest("Codec decimalFixed schema should error if precision exceeds the digits which fit in the size") {
+    implicit val codec: Codec[BigDecimal] =
+      Codec.decimalFixed("Price", "com.example", size = 4, precision = 10, scale = 2)
+
+    expectSchemaError[BigDecimal]("Invalid decimal precision 10: cannot exceed 9 for fixed size 4")
+  }
+
+  pureTest("Codec decimalFixed schema should error if precision is not positive") {
+    implicit val codec: Codec[BigDecimal] =
+      Codec.decimalFixed("Price", "com.example", size = 4, precision = 0, scale = 0)
+
+    expectSchemaError[BigDecimal]("Invalid decimal precision 0: must be positive")
+  }
+
+  pureTest("Codec decimalFixed schema should error if size is negative") {
+    implicit val codec: Codec[BigDecimal] =
+      Codec.decimalFixed("Price", "com.example", size = -1, precision = 1, scale = 0)
+
+    expectSchemaError[BigDecimal]("Invalid size -1 for fixed com.example.Price")
+  }
+
+  locally {
+    implicit val codec: Codec[BigDecimal] =
+      Codec.decimalFixed("Price", "com.example", size = 4, precision = 9, scale = 2)
+
+    def writerSchema(size: Int, logicalType: Option[LogicalType]): Either[AvroException, Schema] = {
+      val fixed = Schema.Fixed(Schema.Name("Price", Some("com.example")), size)
+      Right(logicalType.fold(fixed)(fixed.withLogicalType))
+    }
+
+    pureTest("Codec decimalFixed encode should encode as fixed extending the sign to the size") {
+      expectEncode[BigDecimal](BigDecimal("1.23"), AvroValue.Fixed(hex"0000007b")) &&
+      expectEncode[BigDecimal](BigDecimal("-1.23"), AvroValue.Fixed(hex"ffffff85")) &&
+      expectEncode[BigDecimal](BigDecimal("9999999.99"), AvroValue.Fixed(hex"3b9ac9ff")) &&
+      expectEncode[BigDecimal](BigDecimal("-9999999.99"), AvroValue.Fixed(hex"c4653601"))
+    }
+
+    pureTest("Codec decimalFixed encode should error if scale is different in schema") {
+      expectEncodeError[BigDecimal](
+        BigDecimal("1.5"),
+        "Error encoding BigDecimal: Unable to encode decimal with scale 1 as scale 2"
+      )
+    }
+
+    pureTest("Codec decimalFixed encode should error if precision exceeds schema precision") {
+      expectEncodeError[BigDecimal](
+        BigDecimal("10000000.00"),
+        "Error encoding BigDecimal: Unable to encode decimal with precision 10 exceeding schema precision 9"
+      )
+    }
+
+    pureTest("Codec decimalFixed decode should decode fixed") {
+      expectDecode[BigDecimal](Right(AvroValue.Fixed(hex"0000007b")), BigDecimal("1.23")) &&
+      expectDecode[BigDecimal](Right(AvroValue.Fixed(hex"ffffff85")), BigDecimal("-1.23"))
+    }
+
+    pureTest("Codec decimalFixed decode should decode using the scale of the writer schema") {
+      expectDecode[BigDecimal](
+        Right(AvroValue.Fixed(hex"0000007b")),
+        writerSchema(4, Some(LogicalType.decimal(9, 3))),
+        BigDecimal("0.123")
+      )
+    }
+
+    pureTest("Codec decimalFixed decode should error if precision exceeds writer schema precision") {
+      expectDecodeError[BigDecimal](
+        Right(AvroValue.Fixed(hex"0000007b")),
+        writerSchema(4, Some(LogicalType.decimal(2, 0))),
+        "Error decoding BigDecimal: Unable to decode decimal exceeding schema precision 2"
+      )
+    }
+
+    pureTest("Codec decimalFixed decode should error if schema is not fixed") {
+      expectDecodeError[BigDecimal](
+        Right(AvroValue.Bytes(hex"7b")),
+        Right(Schema.Bytes.withLogicalType(LogicalType.decimal(9, 2))),
+        "Error decoding BigDecimal: Got unexpected schema type bytes, expected schema type fixed"
+      )
+    }
+
+    pureTest("Codec decimalFixed decode should error if size is different in writer schema") {
+      expectDecodeError[BigDecimal](
+        Right(AvroValue.Fixed(hex"000000000000007b")),
+        writerSchema(8, Some(LogicalType.decimal(9, 2))),
+        "Error decoding BigDecimal: Got unexpected fixed size 8, expected fixed size 4"
+      )
+    }
+
+    pureTest("Codec decimalFixed decode should error if logical type is missing") {
+      expectDecodeError[BigDecimal](
+        Right(AvroValue.Fixed(hex"0000007b")),
+        writerSchema(4, None),
+        "Error decoding BigDecimal: Got unexpected missing logical type"
+      )
+    }
+  }
+
   test("Codec decoder should decode using codec for type") {
     val decoder = Codec[Int].decoder(Schema.Int)
     forall { (n: Int) =>
@@ -729,6 +905,60 @@ object CodecSpec extends BaseSuite {
       Codec[Double].encode(value),
       value
     )
+  }
+
+  locally {
+    implicit val codec: Codec[TimePeriod] =
+      Codec.duration("Duration", "com.example")
+
+    def writerSchema(size: Int, logicalType: Option[LogicalType]): Either[AvroException, Schema] = {
+      val fixed = Schema.Fixed(Schema.Name("Duration", Some("com.example")), size)
+      Right(logicalType.fold(fixed)(fixed.withLogicalType))
+    }
+
+    pureTest("Codec duration schema should be encoded as fixed with logical type duration") {
+      expectSchema[TimePeriod] {
+        """{"type":"fixed","name":"Duration","namespace":"com.example","size":12,"logicalType":"duration"}"""
+      }
+    }
+
+    pureTest("Codec duration encode should encode amounts as unsigned little-endian ints") {
+      val max = 4294967295L
+      expectEncode[TimePeriod](TimePeriod(1L, 2L, 3L), AvroValue.Fixed(hex"010000000200000003000000")) &&
+      expectEncode[TimePeriod](TimePeriod(max, max, max), AvroValue.Fixed(hex"ffffffffffffffffffffffff"))
+    }
+
+    pureTest("Codec duration encode should error if amounts are outside the range of unsigned ints") {
+      def error(amount: Long, unit: String): String =
+        s"Error encoding TimePeriod: Unable to encode duration with $amount $unit, expected $unit in range 0 to 4294967295"
+
+      expectEncodeError[TimePeriod](TimePeriod(-1L, 0L, 0L), error(-1L, "months")) &&
+      expectEncodeError[TimePeriod](TimePeriod(0L, 4294967296L, 0L), error(4294967296L, "days")) &&
+      expectEncodeError[TimePeriod](TimePeriod(0L, 0L, -1L), error(-1L, "milliseconds"))
+    }
+
+    pureTest("Codec duration decode should decode amounts as unsigned little-endian ints") {
+      expectDecode[TimePeriod](
+        Right(AvroValue.Fixed(hex"01000000ffffffff00000080")),
+        TimePeriod(1L, 4294967295L, 2147483648L)
+      )
+    }
+
+    pureTest("Codec duration decode should error if size is different in writer schema") {
+      expectDecodeError[TimePeriod](
+        Right(AvroValue.Fixed(ByteVector.low(16L))),
+        writerSchema(16, None),
+        "Error decoding TimePeriod: Got unexpected fixed size 16, expected fixed size 12"
+      )
+    }
+
+    pureTest("Codec duration decode should error if logical type is missing") {
+      expectDecodeError[TimePeriod](
+        codec.encode(TimePeriod(1L, 2L, 3L)),
+        writerSchema(12, None),
+        "Error decoding TimePeriod: Got unexpected missing logical type"
+      )
+    }
   }
 
   pureTest("Codec either schema should be encoded as union") {
@@ -1181,10 +1411,9 @@ object CodecSpec extends BaseSuite {
   }
 
   pureTest("Codec instant micros encode should encode as long") {
-    val instantMicros = InstantMicros(Instant.now())
     expectEncode[InstantMicros](
-      instantMicros,
-      AvroValue.Long(instantMicros.toEpochMicro)
+      InstantMicros(Instant.ofEpochSecond(1L, 2000L)),
+      AvroValue.Long(1000002L)
     )
   }
 
@@ -1202,6 +1431,12 @@ object CodecSpec extends BaseSuite {
       InstantMicros(Instant.MAX),
       s"Error encoding InstantMicros: Unable to encode ${Instant.MAX} as epoch microseconds exceeding the maximum long size"
     )
+  }
+
+  pureTest("Codec instant micros toEpochMicro should return an error if exceeding a long") {
+    forEach(List(Instant.MIN, Instant.MAX)) { instant =>
+      matches(InstantMicros(instant).toEpochMicro) { case Left(_: ArithmeticException) => success }
+    }
   }
 
   pureTest("Codec instant micros decode should error if logical type is missing") {
@@ -1244,6 +1479,59 @@ object CodecSpec extends BaseSuite {
           .flatMap(Codec[InstantMicros].decoder)
           .flatMap(_.decode(AvroValue.Long(micros)))
       expect.same(Right(AvroValue.Long(micros)), decoded.flatMap(Codec[InstantMicros].encode))
+    }
+  }
+
+  pureTest("Codec instant nanos schema should be encoded as long with logical type timestamp-nanos") {
+    expectSchema[InstantNanos] {
+      """{"type":"long","logicalType":"timestamp-nanos"}"""
+    }
+  }
+
+  pureTest("Codec instant nanos encode should encode as long") {
+    expectEncode[InstantNanos](
+      InstantNanos(Instant.ofEpochSecond(1L, 2L)),
+      AvroValue.Long(1000000002L)
+    )
+  }
+
+  pureTest("Codec instant nanos encode should error if epoch nanoseconds exceed the maximum long size") {
+    // 2286-11-20T17:46:40Z is after the maximum long in nanoseconds, in 2262
+    val instant = Instant.ofEpochSecond(10000000000L)
+    expectEncodeError[InstantNanos](
+      InstantNanos(instant),
+      s"Error encoding InstantNanos: Unable to encode $instant as epoch nanoseconds exceeding the maximum long size"
+    )
+  }
+
+  pureTest("Codec instant nanos toEpochNano should return an error if exceeding a long") {
+    forEach(List(Instant.MIN, Instant.MAX)) { instant =>
+      matches(InstantNanos(instant).toEpochNano) { case Left(_: ArithmeticException) => success }
+    }
+  }
+
+  pureTest("Codec instant nanos decode should error if logical type is not timestamp-nanos") {
+    expectDecodeError[InstantNanos](
+      Codec[InstantNanos].encode(InstantNanos(Instant.EPOCH)),
+      Right(Schema.Long.withLogicalType(LogicalType.timestampMicros)),
+      "Error decoding InstantNanos: Got unexpected logical type timestamp-micros"
+    )
+  }
+
+  pureTest("Codec instant nanos decode should roundtrip negative Instant with nanosecond offsets") {
+    // 1969-12-31T23:59:59.999999999Z is one nanosecond before the epoch
+    val instantNanos = InstantNanos(Instant.ofEpochSecond(-1L, 999999999L))
+    expectEncode[InstantNanos](instantNanos, AvroValue.Long(-1L)) &&
+    expectDecode[InstantNanos](Codec[InstantNanos].encode(instantNanos), instantNanos)
+  }
+
+  pureTest("Codec instant nanos decode should roundtrip the minimum and maximum epoch nanoseconds") {
+    forEach(List(Long.MinValue, Long.MaxValue)) { nanos =>
+      val decoded =
+        Codec[InstantNanos].schema
+          .flatMap(Codec[InstantNanos].decoder)
+          .flatMap(_.decode(AvroValue.Long(nanos)))
+      expect.same(Right(AvroValue.Long(nanos)), decoded.flatMap(Codec[InstantNanos].encode))
     }
   }
 
@@ -1473,6 +1761,109 @@ object CodecSpec extends BaseSuite {
       Codec[LocalDateTime].encode(value),
       value
     )
+  }
+
+  pureTest("Codec localDateTimeMicros schema should be long with logical type local-timestamp-micros") {
+    expectSchema[LocalDateTimeMicros] {
+      """{"type":"long","logicalType":"local-timestamp-micros"}"""
+    }
+  }
+
+  pureTest("Codec localDateTimeMicros encode should encode as long") {
+    expectEncode[LocalDateTimeMicros](
+      LocalDateTimeMicros(LocalDateTime.of(1970, 1, 1, 0, 0, 1, 2000)),
+      AvroValue.Long(1000002L)
+    )
+  }
+
+  pureTest("Codec localDateTimeMicros encode should error if epoch microseconds exceed the maximum long") {
+    expectEncodeError[LocalDateTimeMicros](
+      LocalDateTimeMicros(LocalDateTime.MAX),
+      s"Error encoding LocalDateTimeMicros: Unable to encode ${LocalDateTime.MAX} as epoch microseconds exceeding the maximum long size"
+    )
+  }
+
+  pureTest("Codec localDateTimeMicros toEpochMicro should return an error if exceeding a long") {
+    forEach(List(LocalDateTime.MIN, LocalDateTime.MAX)) { dateTime =>
+      matches(LocalDateTimeMicros(dateTime).toEpochMicro) { case Left(_: ArithmeticException) => success }
+    }
+  }
+
+  pureTest("Codec localDateTimeMicros decode should error if logical type is not local-timestamp-micros") {
+    expectDecodeError[LocalDateTimeMicros](
+      Codec[LocalDateTimeMicros].encode(LocalDateTimeMicros(LocalDateTime.of(1970, 1, 1, 0, 0))),
+      Right(Schema.Long.withLogicalType(LogicalType.timestampMicros)),
+      "Error decoding LocalDateTimeMicros: Got unexpected logical type timestamp-micros"
+    )
+  }
+
+  pureTest("Codec localDateTimeMicros decode should truncate LocalDateTime to micros") {
+    val dateTime = LocalDateTime.of(2026, 12, 3, 8, 30, 15, 123456789)
+    expectDecode[LocalDateTimeMicros](
+      Codec[LocalDateTimeMicros].encode(LocalDateTimeMicros(dateTime)),
+      LocalDateTimeMicros(dateTime.truncatedTo(ChronoUnit.MICROS))
+    )
+  }
+
+  pureTest("Codec localDateTimeMicros decode should roundtrip the minimum and maximum epoch microseconds") {
+    forEach(List(Long.MinValue, Long.MaxValue)) { micros =>
+      val decoded =
+        Codec[LocalDateTimeMicros].schema
+          .flatMap(Codec[LocalDateTimeMicros].decoder)
+          .flatMap(_.decode(AvroValue.Long(micros)))
+      expect.same(Right(AvroValue.Long(micros)), decoded.flatMap(Codec[LocalDateTimeMicros].encode))
+    }
+  }
+
+  pureTest("Codec localDateTimeNanos schema should be long with logical type local-timestamp-nanos") {
+    expectSchema[LocalDateTimeNanos] {
+      """{"type":"long","logicalType":"local-timestamp-nanos"}"""
+    }
+  }
+
+  pureTest("Codec localDateTimeNanos encode should encode as long") {
+    expectEncode[LocalDateTimeNanos](
+      LocalDateTimeNanos(LocalDateTime.of(1970, 1, 1, 0, 0, 1, 2)),
+      AvroValue.Long(1000000002L)
+    )
+  }
+
+  pureTest("Codec localDateTimeNanos encode should error if epoch nanoseconds exceed the maximum long") {
+    expectEncodeError[LocalDateTimeNanos](
+      LocalDateTimeNanos(LocalDateTime.MAX),
+      s"Error encoding LocalDateTimeNanos: Unable to encode ${LocalDateTime.MAX} as epoch nanoseconds exceeding the maximum long size"
+    )
+  }
+
+  pureTest("Codec localDateTimeNanos toEpochNano should return an error if exceeding a long") {
+    forEach(List(LocalDateTime.MIN, LocalDateTime.MAX)) { dateTime =>
+      matches(LocalDateTimeNanos(dateTime).toEpochNano) { case Left(_: ArithmeticException) => success }
+    }
+  }
+
+  pureTest("Codec localDateTimeNanos decode should error if logical type is not local-timestamp-nanos") {
+    expectDecodeError[LocalDateTimeNanos](
+      Codec[LocalDateTimeNanos].encode(LocalDateTimeNanos(LocalDateTime.of(1970, 1, 1, 0, 0))),
+      Right(Schema.Long.withLogicalType(LogicalType.localTimestampMicros)),
+      "Error decoding LocalDateTimeNanos: Got unexpected logical type local-timestamp-micros"
+    )
+  }
+
+  pureTest("Codec localDateTimeNanos decode should roundtrip LocalDateTime before the epoch") {
+    // 1969-12-31T23:59:59.999999999 is one nanosecond before the epoch
+    val dateTime = LocalDateTimeNanos(LocalDateTime.of(1969, 12, 31, 23, 59, 59, 999999999))
+    expectEncode[LocalDateTimeNanos](dateTime, AvroValue.Long(-1L)) &&
+    expectDecode[LocalDateTimeNanos](Codec[LocalDateTimeNanos].encode(dateTime), dateTime)
+  }
+
+  pureTest("Codec localDateTimeNanos decode should roundtrip the minimum and maximum epoch nanoseconds") {
+    forEach(List(Long.MinValue, Long.MaxValue)) { nanos =>
+      val decoded =
+        Codec[LocalDateTimeNanos].schema
+          .flatMap(Codec[LocalDateTimeNanos].decoder)
+          .flatMap(_.decode(AvroValue.Long(nanos)))
+      expect.same(Right(AvroValue.Long(nanos)), decoded.flatMap(Codec[LocalDateTimeNanos].encode))
+    }
   }
 
   locally {
@@ -3333,6 +3724,44 @@ object CodecSpec extends BaseSuite {
       expectDecode[UUID](
         Codec[UUID].encode(value),
         value
+      )
+    }
+  }
+
+  locally {
+    implicit val codec: Codec[UUID] =
+      Codec.uuidFixed("Id", "com.example")
+
+    val uuid = UUID.fromString("123e4567-e89b-12d3-a456-426614174000")
+    val bytes = hex"123e4567e89b12d3a456426614174000"
+
+    pureTest("Codec uuidFixed schema should be encoded as fixed with logical type uuid") {
+      expectSchema[UUID] {
+        """{"type":"fixed","name":"Id","namespace":"com.example","size":16,"logicalType":"uuid"}"""
+      }
+    }
+
+    pureTest("Codec uuidFixed encode should encode the most significant bits first") {
+      expectEncode[UUID](uuid, AvroValue.Fixed(bytes))
+    }
+
+    pureTest("Codec uuidFixed decode should decode the most significant bits first") {
+      expectDecode[UUID](Right(AvroValue.Fixed(bytes)), uuid)
+    }
+
+    pureTest("Codec uuidFixed decode should error if schema is not fixed") {
+      expectDecodeError[UUID](
+        Right(AvroValue.String(uuid.toString)),
+        Codec.uuid.schema,
+        "Error decoding UUID: Got unexpected schema type string, expected schema type fixed"
+      )
+    }
+
+    pureTest("Codec uuidFixed decode should error if logical type is missing") {
+      expectDecodeError[UUID](
+        Right(AvroValue.Fixed(bytes)),
+        Right(Schema.Fixed(Schema.Name("Id", Some("com.example")), 16)),
+        "Error decoding UUID: Got unexpected missing logical type"
       )
     }
   }
