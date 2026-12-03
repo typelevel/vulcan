@@ -10,12 +10,12 @@ pull_request_rules:
   conditions:
   - author=typelevel-steward[bot]
   - body~=labels:.*early-semver-patch
-  - status-success=Test (ubuntu-22.04, 2.13, temurin@21, rootJS)
-  - status-success=Test (ubuntu-22.04, 2.13, temurin@21, rootJVM)
-  - status-success=Test (ubuntu-22.04, 2.13, temurin@21, rootNative)
-  - status-success=Test (ubuntu-22.04, 3, temurin@21, rootJS)
-  - status-success=Test (ubuntu-22.04, 3, temurin@21, rootJVM)
-  - status-success=Test (ubuntu-22.04, 3, temurin@21, rootNative)
-  - status-success=Generate Site (ubuntu-22.04, temurin@21)
+  - check-success=Test (ubuntu-22.04, 2.13, temurin@21, rootJS)
+  - check-success=Test (ubuntu-22.04, 2.13, temurin@21, rootJVM)
+  - check-success=Test (ubuntu-22.04, 2.13, temurin@21, rootNative)
+  - check-success=Test (ubuntu-22.04, 3, temurin@21, rootJS)
+  - check-success=Test (ubuntu-22.04, 3, temurin@21, rootJVM)
+  - check-success=Test (ubuntu-22.04, 3, temurin@21, rootNative)
+  - check-success=Generate Site (ubuntu-22.04, temurin@21)
   actions:
     merge: {}
