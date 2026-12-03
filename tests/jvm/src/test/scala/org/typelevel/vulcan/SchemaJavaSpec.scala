@@ -8,11 +8,15 @@ package org.typelevel.vulcan
 
 import io.circe.Json
 import org.apache.avro.Schema as JavaSchema
+import org.apache.avro.SchemaNormalization
+import org.scalacheck.Arbitrary
 import org.scalacheck.Gen
+import org.typelevel.vulcan.internal.Fingerprints
 import scala.util.Failure
 import scala.util.Random
 import scala.util.Success
 import scala.util.Try
+import scodec.bits.ByteVector
 import weaver.scalacheck.CheckConfig
 
 /** Checks schemas against the Java Avro library. */
@@ -261,6 +265,24 @@ object SchemaJavaSpec extends BaseSuite {
       val json = shuffleKeys(schema.toJson, new Random(seed)).spaces2
       val expected = new JavaSchema.Parser().parse(json).toString
       expect.same(Right(expected), Schema.parse(json).map(_.toString))
+    }
+  }
+
+  test("Schema canonicalForm should be the same as the Java Avro library") {
+    forall(SchemaGenerators.genSchema) { schema =>
+      expect.eql(SchemaNormalization.toParsingForm(JavaAvro.schema(schema)), schema.canonicalForm)
+    }
+  }
+
+  test("Schema fingerprint64 should be the same as the Java Avro library") {
+    forall(SchemaGenerators.genSchema) { schema =>
+      expect.eql(SchemaNormalization.parsingFingerprint64(JavaAvro.schema(schema)), schema.fingerprint64)
+    }
+  }
+
+  test("Fingerprints fingerprint64 should be the same as the Java Avro library for any bytes") {
+    forall(Arbitrary.arbitrary[Array[Byte]].map(ByteVector(_))) { bytes =>
+      expect.eql(SchemaNormalization.fingerprint64(bytes.toArray), Fingerprints.fingerprint64(bytes.toArray))
     }
   }
 

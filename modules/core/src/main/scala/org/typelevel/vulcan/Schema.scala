@@ -10,7 +10,9 @@ import cats.Hash
 import cats.Show
 import io.circe.Json
 import io.circe.JsonObject
+import java.nio.charset.StandardCharsets
 import org.typelevel.vulcan.AvroException.InvalidSchema
+import org.typelevel.vulcan.internal.Fingerprints
 import org.typelevel.vulcan.internal.JsonPrinter
 import org.typelevel.vulcan.internal.SchemaDecoder
 import org.typelevel.vulcan.internal.SchemaEncoder
@@ -34,6 +36,14 @@ sealed abstract class Schema {
   /** The schema as JSON without whitespace. */
   final override def toString: String =
     JsonPrinter.print(toJson)
+
+  /** The schema in Parsing Canonical Form, as defined in the Avro specification. */
+  final def canonicalForm: String =
+    JsonPrinter.print(SchemaEncoder.encodeCanonical(this))
+
+  /** The 64-bit Rabin fingerprint (CRC-64-AVRO) of the schema in Parsing Canonical Form. */
+  final def fingerprint64: Long =
+    Fingerprints.fingerprint64(canonicalForm.getBytes(StandardCharsets.UTF_8))
 }
 
 object Schema {
