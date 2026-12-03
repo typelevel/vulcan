@@ -6,7 +6,7 @@
 import java.time.Instant
 import org.typelevel.vulcan.Codec
 
-Codec[Option[Instant]]
+val codec = Codec[Option[Instant]]
 ```
 
 In some cases, it's not possible to generate Avro schemas. This is why @:api(org.typelevel.vulcan.Codec) `schema`s are wrapped in `Either` with error type @:api(org.typelevel.vulcan.AvroException). For example, Avro doesn't support nested unions, so what would happen when we try to ask for a @:api(org.typelevel.vulcan.Codec) for `Option[Option[Instant]]`?
@@ -15,7 +15,33 @@ In some cases, it's not possible to generate Avro schemas. This is why @:api(org
 Codec[Option[Option[Instant]]]
 ```
 
-A @:api(org.typelevel.vulcan.Codec) compiles encoders for its schema, and decoders for the schema values were written with, called the writer schema. They are compiled when requested, so request them once and reuse them for any number of values. Encoding and decoding might also be unsuccessful, so results are wrapped in `Either` with error type @:api(org.typelevel.vulcan.AvroException). For example, what happens if we try to decode `Int`s written using a `Boolean` schema?
+A @:api(org.typelevel.vulcan.Codec) compiles encoders for its schema, and decoders for the schema values were written with, called the writer schema. They are compiled when requested, so request them once and reuse them for any number of values. For example, we can use `binaryEncoder` to encode values as Avro binary, and `binaryDecoder` to decode them, here with the schema of the @:api(org.typelevel.vulcan.Codec) as the writer schema.
+
+```scala mdoc
+for {
+  schema <- codec.schema
+  encoder <- codec.binaryEncoder
+  decoder <- codec.binaryDecoder(schema)
+  bytes <- encoder.encode(Some(Instant.EPOCH))
+  instant <- decoder.decode(bytes)
+} yield (bytes.toHex, instant)
+```
+
+Avro binary uses `ByteVector`s from scodec-bits, where `toArray` gives an `Array[Byte]`, and `ByteVector.view` wraps an `Array[Byte]` without copying.
+
+Similarly, we can use `jsonEncoder` and `jsonDecoder` for the [Avro JSON encoding](https://avro.apache.org/docs/1.12.0/specification/#json-encoding), using circe's `Json`.
+
+```scala mdoc
+for {
+  schema <- codec.schema
+  encoder <- codec.jsonEncoder
+  decoder <- codec.jsonDecoder(schema)
+  json <- encoder.encode(Some(Instant.EPOCH))
+  instant <- decoder.decode(json)
+} yield (json.noSpaces, instant)
+```
+
+Values can also be encoded as, and decoded from, @:api(org.typelevel.vulcan.AvroValue)s using `encoder` and `decoder`. Encoding and decoding might also be unsuccessful, so results are wrapped in `Either` with error type @:api(org.typelevel.vulcan.AvroException). For example, what happens if we try to decode `Int`s written using a `Boolean` schema?
 
 ```scala mdoc
 import org.typelevel.vulcan.AvroValue
@@ -27,7 +53,7 @@ for {
 } yield result
 ```
 
-@:api(org.typelevel.vulcan.Codec)s encode Scala types as `AvroValue`s, and decode `AvroValue`s using the schema they were written with. Encoded values are not checked against the schema until they are written as Avro binary or JSON, so tests should be used to ensure @:api(org.typelevel.vulcan.Codec)s work as intended. This becomes important when we define @:api(org.typelevel.vulcan.Codec)s from scratch.
+Encoded `AvroValue`s are not checked against the schema until they are written as Avro binary or JSON, so tests should be used to ensure @:api(org.typelevel.vulcan.Codec)s work as intended. This becomes important when we define @:api(org.typelevel.vulcan.Codec)s from scratch.
 
 @:api(org.typelevel.vulcan.Codec)s form [invariant functors][invariant], which means you can easily use an existing @:api(org.typelevel.vulcan.Codec) to encode and decode a different type, by mapping back-and-forth between the @:api(org.typelevel.vulcan.Codec)'s existing type argument and the new type. This becomes useful when dealing with newtypes, like `InstallationTime` in the following example.
 
@@ -251,5 +277,48 @@ Codec.union[FirstOrSecond] { alt =>
 ```
 
 For generic derivation support, refer to the [generic module](derivation.md#unions).
+
+## Schema Resolution
+
+Values are decoded using the schema they were written with, called the writer schema, which might be different from the schema of the @:api(org.typelevel.vulcan.Codec). For example, when using a schema registry, the writer schema is looked up in the registry with an identifier written together with the value. @:api(org.typelevel.vulcan.Schema)s can be parsed from JSON using `Schema.parse` or `Schema.fromJson`. Decoders are compiled for a writer schema, so keep one decoder per writer schema, rather than requesting a new decoder for every value.
+
+Decoders follow Avro's [schema resolution](https://avro.apache.org/docs/1.12.0/specification/#schema-resolution) to decode values written with a different schema. For example, record fields are matched by name or alias, fields missing in the writer schema are decoded using their default values, and numbers can be promoted, like `int`s to `double`s. Logical types have to match, so for example, a `long` without the `timestamp-millis` logical type can't be decoded as an `Instant`. In the following example, we decode a `Point` written with `int` coordinates, before the `z` field was added.
+
+```scala mdoc
+final case class Point(x: Double, y: Double, z: Double)
+
+val pointCodec: Codec[Point] =
+  Codec.record[Point](name = "Point", namespace = "com.example") { field =>
+    (
+      field("x", _.x),
+      field("y", _.y),
+      field("z", _.z, default = Some(0.0))
+    ).mapN(Point(_, _, _))
+  }
+
+for {
+  writerSchema <- Schema.parse("""{
+    "type": "record",
+    "name": "Point",
+    "namespace": "com.example",
+    "fields": [
+      { "name": "x", "type": "int" },
+      { "name": "y", "type": "int" }
+    ]
+  }""")
+  decoder <- pointCodec.binaryDecoder(writerSchema)
+  point <- decoder.decode(ByteVector.fromValidHex("0204"))
+} yield point
+```
+
+Binary decoders decode `ByteVector`s, so values written after a header can be decoded without copying. For example, values in the Confluent wire format, which starts with a five byte header, can be decoded using `decoder.decode(ByteVector.view(bytes).drop(5))`.
+
+Values can also be encoded using a writer schema with `binaryEncoder(writerSchema)`, for example the latest schema in a registry. Values are then resolved into the writer schema, so fields missing in the @:api(org.typelevel.vulcan.Codec) use the defaults of the writer schema, and fields missing in the writer schema are left out.
+
+To identify schemas, `canonicalForm` and `fingerprint64` return the [Parsing Canonical Form](https://avro.apache.org/docs/1.12.0/specification/#parsing-canonical-form-for-schemas) of a @:api(org.typelevel.vulcan.Schema) and its 64-bit fingerprint.
+
+## Untrusted Input
+
+To protect against invalid input, decoding fails for values with records, arrays and maps nested more than 512 levels deep, for more than 1,000,000 array or map items encoded using zero bytes, and for maps and sets with more than 64 keys sharing a hash code. Similarly, parsing fails for schemas with JSON nested more than 256 levels deep. Make sure to also limit the size of values and schemas accepted, and to parse untrusted JSON with circe-jawn's `JawnParser(maxValueSize)`.
 
 [invariant]: https://typelevel.org/cats/typeclasses/invariant.html
