@@ -32,7 +32,7 @@ To upgrade from 1.x, refer to the [migration guide](migration.md).
 
 Following is an incomplete list of third-party integrations.
 
-- [fs2-kafka-vulcan](https://github.com/typelevel/fs2-kafka-vulcan) provides Avro support for [fs2-kafka](https://typelevel.org/fs2-kafka).
+- [fs2-kafka-vulcan](https://typelevel.org/fs2-kafka-vulcan) provides Avro support for [fs2-kafka](https://typelevel.org/fs2-kafka).
 
 ### Signatures
 
