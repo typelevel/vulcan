@@ -15,10 +15,6 @@ import java.time.*
 import java.time.temporal.ChronoUnit
 import java.util.UUID
 import org.scalacheck.Gen
-import org.typelevel.vulcan.Codec.InstantMicros
-import org.typelevel.vulcan.Codec.InstantNanos
-import org.typelevel.vulcan.Codec.LocalDateTimeMicros
-import org.typelevel.vulcan.Codec.LocalDateTimeNanos
 import org.typelevel.vulcan.Codec.TimePeriod
 import org.typelevel.vulcan.examples.*
 import scodec.bits.*
@@ -1404,134 +1400,133 @@ object CodecSpec extends BaseSuite {
     )
   }
 
-  pureTest("Codec instant micros schema should be encoded as long with logical type timestamp-micros") {
-    expectSchema[InstantMicros] {
-      """{"type":"long","logicalType":"timestamp-micros"}"""
+  locally {
+    implicit val codec: Codec[Instant] = Codec.instantMicros
+
+    pureTest("Codec instantMicros schema should be encoded as long with logical type timestamp-micros") {
+      expectSchema[Instant] {
+        """{"type":"long","logicalType":"timestamp-micros"}"""
+      }
+    }
+
+    pureTest("Codec instantMicros encode should encode as long") {
+      expectEncode[Instant](
+        Instant.ofEpochSecond(1L, 2000L),
+        AvroValue.Long(1000002L)
+      )
+    }
+
+    pureTest("Codec instantMicros encode should encode mid-term future Instant") {
+      // Epoch 10_000_000_000, or 2286-11-20T17:46:40Z, exceeds Long.MaxValue in nanos
+      val futureEpoch = 10L * 1000 * 1000 * 1000
+      expectEncode[Instant](
+        Instant.ofEpochSecond(futureEpoch, 0L),
+        AvroValue.Long(futureEpoch * 1000 * 1000)
+      )
+    }
+
+    pureTest("Codec instantMicros encode should error if epoch microseconds exceed a long") {
+      forEach(List(Instant.MIN, Instant.MAX)) { instant =>
+        expectEncodeError[Instant](
+          instant,
+          s"Error encoding Instant: Unable to encode $instant as epoch microseconds exceeding the maximum long size"
+        )
+      }
+    }
+
+    pureTest("Codec instantMicros decode should error if logical type is missing") {
+      expectDecodeError[Instant](
+        Codec[Instant].encode(Instant.now()),
+        Codec[Long].schema,
+        "Error decoding Instant: Got unexpected missing logical type"
+      )
+    }
+
+    pureTest("Codec instantMicros decode should error if logical type is not timestamp-micros") {
+      expectDecodeError[Instant](
+        Codec[Instant].encode(Instant.now()),
+        Right(Schema.Long.withLogicalType(LogicalType.timestampMillis)),
+        "Error decoding Instant: Got unexpected logical type timestamp-millis"
+      )
+    }
+
+    pureTest("Codec instantMicros decode should truncate Instant to micros") {
+      val instant = Instant.now()
+      expectDecode[Instant](
+        Codec[Instant].encode(instant),
+        instant.truncatedTo(ChronoUnit.MICROS)
+      )
+    }
+
+    pureTest("Codec instantMicros decode should roundtrip negative Instant with microsecond offsets") {
+      // 1969-12-31T23:59:59.999999Z is one microsecond before the epoch
+      val instant = Instant.ofEpochSecond(-1L, 999999L * 1000)
+      expectDecode[Instant](
+        Codec[Instant].encode(instant),
+        instant
+      )
+    }
+
+    pureTest("Codec instantMicros decode should roundtrip the minimum and maximum epoch microseconds") {
+      forEach(List(Long.MinValue, Long.MaxValue)) { micros =>
+        val decoded =
+          Codec[Instant].schema
+            .flatMap(Codec[Instant].decoder)
+            .flatMap(_.decode(AvroValue.Long(micros)))
+        expect.same(Right(AvroValue.Long(micros)), decoded.flatMap(Codec[Instant].encode))
+      }
     }
   }
 
-  pureTest("Codec instant micros encode should encode as long") {
-    expectEncode[InstantMicros](
-      InstantMicros(Instant.ofEpochSecond(1L, 2000L)),
-      AvroValue.Long(1000002L)
-    )
-  }
+  locally {
+    implicit val codec: Codec[Instant] = Codec.instantNanos
 
-  pureTest("Codec instant micros encode should encode mid-term future Instant") {
-    // Epoch 10_000_000_000, or 2286-11-20T17:46:40Z, exceeds Long.MaxValue in nanos
-    val futureEpoch = 10L * 1000 * 1000 * 1000
-    expectEncode[InstantMicros](
-      InstantMicros(Instant.ofEpochSecond(futureEpoch, 0L)),
-      AvroValue.Long(futureEpoch * 1000 * 1000)
-    )
-  }
-
-  pureTest("Codec instant micros encode should error if epoch microseconds exceed the maximum long size") {
-    expectEncodeError[InstantMicros](
-      InstantMicros(Instant.MAX),
-      s"Error encoding InstantMicros: Unable to encode ${Instant.MAX} as epoch microseconds exceeding the maximum long size"
-    )
-  }
-
-  pureTest("Codec instant micros toEpochMicro should return an error if exceeding a long") {
-    forEach(List(Instant.MIN, Instant.MAX)) { instant =>
-      matches(InstantMicros(instant).toEpochMicro) { case Left(_: ArithmeticException) => success }
+    pureTest("Codec instantNanos schema should be encoded as long with logical type timestamp-nanos") {
+      expectSchema[Instant] {
+        """{"type":"long","logicalType":"timestamp-nanos"}"""
+      }
     }
-  }
 
-  pureTest("Codec instant micros decode should error if logical type is missing") {
-    expectDecodeError[InstantMicros](
-      Codec[InstantMicros].encode(InstantMicros(Instant.now())),
-      Codec[Long].schema,
-      "Error decoding InstantMicros: Got unexpected missing logical type"
-    )
-  }
-
-  pureTest("Codec instant micros decode should error if logical type is not timestamp-micros") {
-    expectDecodeError[InstantMicros](
-      Codec[InstantMicros].encode(InstantMicros(Instant.now())),
-      Right(Schema.Long.withLogicalType(LogicalType.timestampMillis)),
-      "Error decoding InstantMicros: Got unexpected logical type timestamp-millis"
-    )
-  }
-
-  pureTest("Codec instant micros decode should truncate Instant to micros") {
-    val instant = Instant.now()
-    expectDecode[InstantMicros](
-      Codec[InstantMicros].encode(InstantMicros(instant)),
-      InstantMicros(instant.truncatedTo(ChronoUnit.MICROS))
-    )
-  }
-
-  pureTest("Codec instant micros decode should roundtrip negative Instant with microsecond offsets") {
-    // 1969-12-31T23:59:59.999999Z is one microsecond before the epoch
-    val instantMicros = InstantMicros(Instant.ofEpochSecond(-1L, 999999L * 1000))
-    expectDecode[InstantMicros](
-      Codec[InstantMicros].encode(instantMicros),
-      instantMicros
-    )
-  }
-
-  pureTest("Codec instant micros decode should roundtrip the minimum and maximum epoch microseconds") {
-    forEach(List(Long.MinValue, Long.MaxValue)) { micros =>
-      val decoded =
-        Codec[InstantMicros].schema
-          .flatMap(Codec[InstantMicros].decoder)
-          .flatMap(_.decode(AvroValue.Long(micros)))
-      expect.same(Right(AvroValue.Long(micros)), decoded.flatMap(Codec[InstantMicros].encode))
+    pureTest("Codec instantNanos encode should encode as long") {
+      expectEncode[Instant](
+        Instant.ofEpochSecond(1L, 2L),
+        AvroValue.Long(1000000002L)
+      )
     }
-  }
 
-  pureTest("Codec instant nanos schema should be encoded as long with logical type timestamp-nanos") {
-    expectSchema[InstantNanos] {
-      """{"type":"long","logicalType":"timestamp-nanos"}"""
+    pureTest("Codec instantNanos encode should error if epoch nanoseconds exceed a long") {
+      // 2286-11-20T17:46:40Z is after the maximum long in nanoseconds, in 2262
+      forEach(List(Instant.MIN, Instant.ofEpochSecond(10000000000L), Instant.MAX)) { instant =>
+        expectEncodeError[Instant](
+          instant,
+          s"Error encoding Instant: Unable to encode $instant as epoch nanoseconds exceeding the maximum long size"
+        )
+      }
     }
-  }
 
-  pureTest("Codec instant nanos encode should encode as long") {
-    expectEncode[InstantNanos](
-      InstantNanos(Instant.ofEpochSecond(1L, 2L)),
-      AvroValue.Long(1000000002L)
-    )
-  }
-
-  pureTest("Codec instant nanos encode should error if epoch nanoseconds exceed the maximum long size") {
-    // 2286-11-20T17:46:40Z is after the maximum long in nanoseconds, in 2262
-    val instant = Instant.ofEpochSecond(10000000000L)
-    expectEncodeError[InstantNanos](
-      InstantNanos(instant),
-      s"Error encoding InstantNanos: Unable to encode $instant as epoch nanoseconds exceeding the maximum long size"
-    )
-  }
-
-  pureTest("Codec instant nanos toEpochNano should return an error if exceeding a long") {
-    forEach(List(Instant.MIN, Instant.MAX)) { instant =>
-      matches(InstantNanos(instant).toEpochNano) { case Left(_: ArithmeticException) => success }
+    pureTest("Codec instantNanos decode should error if logical type is not timestamp-nanos") {
+      expectDecodeError[Instant](
+        Codec[Instant].encode(Instant.EPOCH),
+        Right(Schema.Long.withLogicalType(LogicalType.timestampMicros)),
+        "Error decoding Instant: Got unexpected logical type timestamp-micros"
+      )
     }
-  }
 
-  pureTest("Codec instant nanos decode should error if logical type is not timestamp-nanos") {
-    expectDecodeError[InstantNanos](
-      Codec[InstantNanos].encode(InstantNanos(Instant.EPOCH)),
-      Right(Schema.Long.withLogicalType(LogicalType.timestampMicros)),
-      "Error decoding InstantNanos: Got unexpected logical type timestamp-micros"
-    )
-  }
+    pureTest("Codec instantNanos decode should roundtrip negative Instant with nanosecond offsets") {
+      // 1969-12-31T23:59:59.999999999Z is one nanosecond before the epoch
+      val instant = Instant.ofEpochSecond(-1L, 999999999L)
+      expectEncode[Instant](instant, AvroValue.Long(-1L)) &&
+      expectDecode[Instant](Codec[Instant].encode(instant), instant)
+    }
 
-  pureTest("Codec instant nanos decode should roundtrip negative Instant with nanosecond offsets") {
-    // 1969-12-31T23:59:59.999999999Z is one nanosecond before the epoch
-    val instantNanos = InstantNanos(Instant.ofEpochSecond(-1L, 999999999L))
-    expectEncode[InstantNanos](instantNanos, AvroValue.Long(-1L)) &&
-    expectDecode[InstantNanos](Codec[InstantNanos].encode(instantNanos), instantNanos)
-  }
-
-  pureTest("Codec instant nanos decode should roundtrip the minimum and maximum epoch nanoseconds") {
-    forEach(List(Long.MinValue, Long.MaxValue)) { nanos =>
-      val decoded =
-        Codec[InstantNanos].schema
-          .flatMap(Codec[InstantNanos].decoder)
-          .flatMap(_.decode(AvroValue.Long(nanos)))
-      expect.same(Right(AvroValue.Long(nanos)), decoded.flatMap(Codec[InstantNanos].encode))
+    pureTest("Codec instantNanos decode should roundtrip the minimum and maximum epoch nanoseconds") {
+      forEach(List(Long.MinValue, Long.MaxValue)) { nanos =>
+        val decoded =
+          Codec[Instant].schema
+            .flatMap(Codec[Instant].decoder)
+            .flatMap(_.decode(AvroValue.Long(nanos)))
+        expect.same(Right(AvroValue.Long(nanos)), decoded.flatMap(Codec[Instant].encode))
+      }
     }
   }
 
@@ -1763,106 +1758,106 @@ object CodecSpec extends BaseSuite {
     )
   }
 
-  pureTest("Codec localDateTimeMicros schema should be long with logical type local-timestamp-micros") {
-    expectSchema[LocalDateTimeMicros] {
-      """{"type":"long","logicalType":"local-timestamp-micros"}"""
+  locally {
+    implicit val codec: Codec[LocalDateTime] = Codec.localDateTimeMicros
+
+    pureTest("Codec localDateTimeMicros schema should be long with logical type local-timestamp-micros") {
+      expectSchema[LocalDateTime] {
+        """{"type":"long","logicalType":"local-timestamp-micros"}"""
+      }
+    }
+
+    pureTest("Codec localDateTimeMicros encode should encode as long") {
+      expectEncode[LocalDateTime](
+        LocalDateTime.of(1970, 1, 1, 0, 0, 1, 2000),
+        AvroValue.Long(1000002L)
+      )
+    }
+
+    pureTest("Codec localDateTimeMicros encode should error if epoch microseconds exceed a long") {
+      forEach(List(LocalDateTime.MIN, LocalDateTime.MAX)) { dateTime =>
+        expectEncodeError[LocalDateTime](
+          dateTime,
+          s"Error encoding LocalDateTime: Unable to encode $dateTime as epoch microseconds exceeding the maximum long size"
+        )
+      }
+    }
+
+    pureTest("Codec localDateTimeMicros decode should error if logical type is not local-timestamp-micros") {
+      expectDecodeError[LocalDateTime](
+        Codec[LocalDateTime].encode(LocalDateTime.of(1970, 1, 1, 0, 0)),
+        Right(Schema.Long.withLogicalType(LogicalType.timestampMicros)),
+        "Error decoding LocalDateTime: Got unexpected logical type timestamp-micros"
+      )
+    }
+
+    pureTest("Codec localDateTimeMicros decode should truncate LocalDateTime to micros") {
+      val dateTime = LocalDateTime.of(2026, 12, 3, 8, 30, 15, 123456789)
+      expectDecode[LocalDateTime](
+        Codec[LocalDateTime].encode(dateTime),
+        dateTime.truncatedTo(ChronoUnit.MICROS)
+      )
+    }
+
+    pureTest("Codec localDateTimeMicros decode should roundtrip the minimum and maximum epoch microseconds") {
+      forEach(List(Long.MinValue, Long.MaxValue)) { micros =>
+        val decoded =
+          Codec[LocalDateTime].schema
+            .flatMap(Codec[LocalDateTime].decoder)
+            .flatMap(_.decode(AvroValue.Long(micros)))
+        expect.same(Right(AvroValue.Long(micros)), decoded.flatMap(Codec[LocalDateTime].encode))
+      }
     }
   }
 
-  pureTest("Codec localDateTimeMicros encode should encode as long") {
-    expectEncode[LocalDateTimeMicros](
-      LocalDateTimeMicros(LocalDateTime.of(1970, 1, 1, 0, 0, 1, 2000)),
-      AvroValue.Long(1000002L)
-    )
-  }
+  locally {
+    implicit val codec: Codec[LocalDateTime] = Codec.localDateTimeNanos
 
-  pureTest("Codec localDateTimeMicros encode should error if epoch microseconds exceed the maximum long") {
-    expectEncodeError[LocalDateTimeMicros](
-      LocalDateTimeMicros(LocalDateTime.MAX),
-      s"Error encoding LocalDateTimeMicros: Unable to encode ${LocalDateTime.MAX} as epoch microseconds exceeding the maximum long size"
-    )
-  }
-
-  pureTest("Codec localDateTimeMicros toEpochMicro should return an error if exceeding a long") {
-    forEach(List(LocalDateTime.MIN, LocalDateTime.MAX)) { dateTime =>
-      matches(LocalDateTimeMicros(dateTime).toEpochMicro) { case Left(_: ArithmeticException) => success }
+    pureTest("Codec localDateTimeNanos schema should be long with logical type local-timestamp-nanos") {
+      expectSchema[LocalDateTime] {
+        """{"type":"long","logicalType":"local-timestamp-nanos"}"""
+      }
     }
-  }
 
-  pureTest("Codec localDateTimeMicros decode should error if logical type is not local-timestamp-micros") {
-    expectDecodeError[LocalDateTimeMicros](
-      Codec[LocalDateTimeMicros].encode(LocalDateTimeMicros(LocalDateTime.of(1970, 1, 1, 0, 0))),
-      Right(Schema.Long.withLogicalType(LogicalType.timestampMicros)),
-      "Error decoding LocalDateTimeMicros: Got unexpected logical type timestamp-micros"
-    )
-  }
-
-  pureTest("Codec localDateTimeMicros decode should truncate LocalDateTime to micros") {
-    val dateTime = LocalDateTime.of(2026, 12, 3, 8, 30, 15, 123456789)
-    expectDecode[LocalDateTimeMicros](
-      Codec[LocalDateTimeMicros].encode(LocalDateTimeMicros(dateTime)),
-      LocalDateTimeMicros(dateTime.truncatedTo(ChronoUnit.MICROS))
-    )
-  }
-
-  pureTest("Codec localDateTimeMicros decode should roundtrip the minimum and maximum epoch microseconds") {
-    forEach(List(Long.MinValue, Long.MaxValue)) { micros =>
-      val decoded =
-        Codec[LocalDateTimeMicros].schema
-          .flatMap(Codec[LocalDateTimeMicros].decoder)
-          .flatMap(_.decode(AvroValue.Long(micros)))
-      expect.same(Right(AvroValue.Long(micros)), decoded.flatMap(Codec[LocalDateTimeMicros].encode))
+    pureTest("Codec localDateTimeNanos encode should encode as long") {
+      expectEncode[LocalDateTime](
+        LocalDateTime.of(1970, 1, 1, 0, 0, 1, 2),
+        AvroValue.Long(1000000002L)
+      )
     }
-  }
 
-  pureTest("Codec localDateTimeNanos schema should be long with logical type local-timestamp-nanos") {
-    expectSchema[LocalDateTimeNanos] {
-      """{"type":"long","logicalType":"local-timestamp-nanos"}"""
+    pureTest("Codec localDateTimeNanos encode should error if epoch nanoseconds exceed a long") {
+      forEach(List(LocalDateTime.MIN, LocalDateTime.MAX)) { dateTime =>
+        expectEncodeError[LocalDateTime](
+          dateTime,
+          s"Error encoding LocalDateTime: Unable to encode $dateTime as epoch nanoseconds exceeding the maximum long size"
+        )
+      }
     }
-  }
 
-  pureTest("Codec localDateTimeNanos encode should encode as long") {
-    expectEncode[LocalDateTimeNanos](
-      LocalDateTimeNanos(LocalDateTime.of(1970, 1, 1, 0, 0, 1, 2)),
-      AvroValue.Long(1000000002L)
-    )
-  }
-
-  pureTest("Codec localDateTimeNanos encode should error if epoch nanoseconds exceed the maximum long") {
-    expectEncodeError[LocalDateTimeNanos](
-      LocalDateTimeNanos(LocalDateTime.MAX),
-      s"Error encoding LocalDateTimeNanos: Unable to encode ${LocalDateTime.MAX} as epoch nanoseconds exceeding the maximum long size"
-    )
-  }
-
-  pureTest("Codec localDateTimeNanos toEpochNano should return an error if exceeding a long") {
-    forEach(List(LocalDateTime.MIN, LocalDateTime.MAX)) { dateTime =>
-      matches(LocalDateTimeNanos(dateTime).toEpochNano) { case Left(_: ArithmeticException) => success }
+    pureTest("Codec localDateTimeNanos decode should error if logical type is not local-timestamp-nanos") {
+      expectDecodeError[LocalDateTime](
+        Codec[LocalDateTime].encode(LocalDateTime.of(1970, 1, 1, 0, 0)),
+        Right(Schema.Long.withLogicalType(LogicalType.localTimestampMicros)),
+        "Error decoding LocalDateTime: Got unexpected logical type local-timestamp-micros"
+      )
     }
-  }
 
-  pureTest("Codec localDateTimeNanos decode should error if logical type is not local-timestamp-nanos") {
-    expectDecodeError[LocalDateTimeNanos](
-      Codec[LocalDateTimeNanos].encode(LocalDateTimeNanos(LocalDateTime.of(1970, 1, 1, 0, 0))),
-      Right(Schema.Long.withLogicalType(LogicalType.localTimestampMicros)),
-      "Error decoding LocalDateTimeNanos: Got unexpected logical type local-timestamp-micros"
-    )
-  }
+    pureTest("Codec localDateTimeNanos decode should roundtrip LocalDateTime before the epoch") {
+      // 1969-12-31T23:59:59.999999999 is one nanosecond before the epoch
+      val dateTime = LocalDateTime.of(1969, 12, 31, 23, 59, 59, 999999999)
+      expectEncode[LocalDateTime](dateTime, AvroValue.Long(-1L)) &&
+      expectDecode[LocalDateTime](Codec[LocalDateTime].encode(dateTime), dateTime)
+    }
 
-  pureTest("Codec localDateTimeNanos decode should roundtrip LocalDateTime before the epoch") {
-    // 1969-12-31T23:59:59.999999999 is one nanosecond before the epoch
-    val dateTime = LocalDateTimeNanos(LocalDateTime.of(1969, 12, 31, 23, 59, 59, 999999999))
-    expectEncode[LocalDateTimeNanos](dateTime, AvroValue.Long(-1L)) &&
-    expectDecode[LocalDateTimeNanos](Codec[LocalDateTimeNanos].encode(dateTime), dateTime)
-  }
-
-  pureTest("Codec localDateTimeNanos decode should roundtrip the minimum and maximum epoch nanoseconds") {
-    forEach(List(Long.MinValue, Long.MaxValue)) { nanos =>
-      val decoded =
-        Codec[LocalDateTimeNanos].schema
-          .flatMap(Codec[LocalDateTimeNanos].decoder)
-          .flatMap(_.decode(AvroValue.Long(nanos)))
-      expect.same(Right(AvroValue.Long(nanos)), decoded.flatMap(Codec[LocalDateTimeNanos].encode))
+    pureTest("Codec localDateTimeNanos decode should roundtrip the minimum and maximum epoch nanoseconds") {
+      forEach(List(Long.MinValue, Long.MaxValue)) { nanos =>
+        val decoded =
+          Codec[LocalDateTime].schema
+            .flatMap(Codec[LocalDateTime].decoder)
+            .flatMap(_.decode(AvroValue.Long(nanos)))
+        expect.same(Right(AvroValue.Long(nanos)), decoded.flatMap(Codec[LocalDateTime].encode))
+      }
     }
   }
 

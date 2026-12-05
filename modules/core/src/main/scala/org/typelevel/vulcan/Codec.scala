@@ -533,76 +533,26 @@ object Codec {
       .withTypeName("Instant")
 
   /**
-    * `Instant` with microsecond precision, encoded with logical type `timestamp-micros`.
-    *
     * @group JavaTime
     */
-  final case class InstantMicros(value: Instant) {
-
-    /** The microseconds since the epoch, or an error if they exceed a long. */
-    def toEpochMicro: Either[Throwable, Long] =
-      epochUnits(value.getEpochSecond, value.getNano, 1000000L)
-  }
-
-  object InstantMicros {
-    def fromEpochMicro(epochMicros: Long): InstantMicros =
-      InstantMicros(
-        Instant.ofEpochSecond(
-          Math.floorDiv(epochMicros, 1000000L),
-          Math.floorMod(epochMicros, 1000000L) * 1000L
-        )
-      )
-
-    override def toString: String =
-      "InstantMicros"
-  }
-
-  /**
-    * @group JavaTime
-    */
-  implicit lazy val instantMicros: Codec[InstantMicros] =
+  final lazy val instantMicros: Codec[Instant] =
     Codec.long
-      .widen(InstantMicros.fromEpochMicro(_)) { instantMicros =>
-        epochTime(instantMicros.value, "microseconds")(instantMicros.toEpochMicro)
+      .widen(epochInstant(_, 1000000L)) { instant =>
+        epochTime(instant, "microseconds")(epochUnits(instant.getEpochSecond, instant.getNano, 1000000L))
       }
       .withLogicalType(LogicalType.timestampMicros)
-      .withTypeName("InstantMicros")
-
-  /**
-    * `Instant` with nanosecond precision, encoded with logical type `timestamp-nanos`.
-    *
-    * @group JavaTime
-    */
-  final case class InstantNanos(value: Instant) {
-
-    /** The nanoseconds since the epoch, or an error if they exceed a long. */
-    def toEpochNano: Either[Throwable, Long] =
-      epochUnits(value.getEpochSecond, value.getNano, 1000000000L)
-  }
-
-  object InstantNanos {
-    def fromEpochNano(epochNanos: Long): InstantNanos =
-      InstantNanos(
-        Instant.ofEpochSecond(
-          Math.floorDiv(epochNanos, 1000000000L),
-          Math.floorMod(epochNanos, 1000000000L)
-        )
-      )
-
-    override def toString: String =
-      "InstantNanos"
-  }
+      .withTypeName("Instant")
 
   /**
     * @group JavaTime
     */
-  implicit lazy val instantNanos: Codec[InstantNanos] =
+  final lazy val instantNanos: Codec[Instant] =
     Codec.long
-      .widen(InstantNanos.fromEpochNano(_)) { instantNanos =>
-        epochTime(instantNanos.value, "nanoseconds")(instantNanos.toEpochNano)
+      .widen(epochInstant(_, 1000000000L)) { instant =>
+        epochTime(instant, "nanoseconds")(epochUnits(instant.getEpochSecond, instant.getNano, 1000000000L))
       }
       .withLogicalType(LogicalType.timestampNanos)
-      .withTypeName("InstantNanos")
+      .withTypeName("Instant")
 
   /**
     * @group General
@@ -650,70 +600,32 @@ object Codec {
       .withTypeName("LocalDateTime")
 
   /**
-    * `LocalDateTime` with microsecond precision, encoded with logical type `local-timestamp-micros`.
-    *
     * @group JavaTime
     */
-  final case class LocalDateTimeMicros(value: LocalDateTime) {
-
-    /** The microseconds since the epoch in UTC, or an error if they exceed a long. */
-    def toEpochMicro: Either[Throwable, Long] =
-      epochUnits(value.toEpochSecond(ZoneOffset.UTC), value.getNano, 1000000L)
-  }
-
-  object LocalDateTimeMicros {
-    def fromEpochMicro(epochMicros: Long): LocalDateTimeMicros =
-      LocalDateTimeMicros(
-        LocalDateTime.ofInstant(InstantMicros.fromEpochMicro(epochMicros).value, ZoneOffset.UTC)
-      )
-
-    override def toString: String =
-      "LocalDateTimeMicros"
-  }
-
-  /**
-    * @group JavaTime
-    */
-  implicit lazy val localDateTimeMicros: Codec[LocalDateTimeMicros] =
+  final lazy val localDateTimeMicros: Codec[LocalDateTime] =
     Codec.long
-      .widen(LocalDateTimeMicros.fromEpochMicro(_)) { dateTime =>
-        epochTime(dateTime.value, "microseconds")(dateTime.toEpochMicro)
+      .widen { micros =>
+        LocalDateTime.ofInstant(epochInstant(micros, 1000000L), ZoneOffset.UTC)
+      } { dateTime =>
+        val seconds = dateTime.toEpochSecond(ZoneOffset.UTC)
+        epochTime(dateTime, "microseconds")(epochUnits(seconds, dateTime.getNano, 1000000L))
       }
       .withLogicalType(LogicalType.localTimestampMicros)
-      .withTypeName("LocalDateTimeMicros")
-
-  /**
-    * `LocalDateTime` with nanosecond precision, encoded with logical type `local-timestamp-nanos`.
-    *
-    * @group JavaTime
-    */
-  final case class LocalDateTimeNanos(value: LocalDateTime) {
-
-    /** The nanoseconds since the epoch in UTC, or an error if they exceed a long. */
-    def toEpochNano: Either[Throwable, Long] =
-      epochUnits(value.toEpochSecond(ZoneOffset.UTC), value.getNano, 1000000000L)
-  }
-
-  object LocalDateTimeNanos {
-    def fromEpochNano(epochNanos: Long): LocalDateTimeNanos =
-      LocalDateTimeNanos(
-        LocalDateTime.ofInstant(InstantNanos.fromEpochNano(epochNanos).value, ZoneOffset.UTC)
-      )
-
-    override def toString: String =
-      "LocalDateTimeNanos"
-  }
+      .withTypeName("LocalDateTime")
 
   /**
     * @group JavaTime
     */
-  implicit lazy val localDateTimeNanos: Codec[LocalDateTimeNanos] =
+  final lazy val localDateTimeNanos: Codec[LocalDateTime] =
     Codec.long
-      .widen(LocalDateTimeNanos.fromEpochNano(_)) { dateTime =>
-        epochTime(dateTime.value, "nanoseconds")(dateTime.toEpochNano)
+      .widen { nanos =>
+        LocalDateTime.ofInstant(epochInstant(nanos, 1000000000L), ZoneOffset.UTC)
+      } { dateTime =>
+        val seconds = dateTime.toEpochSecond(ZoneOffset.UTC)
+        epochTime(dateTime, "nanoseconds")(epochUnits(seconds, dateTime.getNano, 1000000000L))
       }
       .withLogicalType(LogicalType.localTimestampNanos)
-      .withTypeName("LocalDateTimeNanos")
+      .withTypeName("LocalDateTime")
 
   /**
     * @group JavaTime
@@ -2362,6 +2274,13 @@ object Codec {
   private def uuidBytes(uuid: UUID): ByteVector =
     ByteVector.fromLong(uuid.getMostSignificantBits) ++
       ByteVector.fromLong(uuid.getLeastSignificantBits)
+
+  /** The instant at the time since the epoch in units with the number per second. */
+  private def epochInstant(units: Long, unitsPerSecond: Long): Instant =
+    Instant.ofEpochSecond(
+      Math.floorDiv(units, unitsPerSecond),
+      Math.floorMod(units, unitsPerSecond) * (1000000000L / unitsPerSecond)
+    )
 
   /** The time since the epoch in the unit, or an error if it exceeds a long. */
   private def epochTime(value: Any, unit: String)(

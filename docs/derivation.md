@@ -80,6 +80,25 @@ final case class Person(firstName: String, lastName: String, age: Option[Int])
 Codec.derive[Person]
 ```
 
+Derived @:api(org.typelevel.vulcan.Codec)s use the implicit @:api(org.typelevel.vulcan.Codec)s of the field types. To use another @:api(org.typelevel.vulcan.Codec), like `Codec.instantMicros` for [timestamps](codecs.md#timestamps) in microseconds, define it using `given` (or `implicit lazy val`) where the @:api(org.typelevel.vulcan.Codec) is derived.
+
+```scala mdoc
+import java.time.Instant
+
+@AvroNamespace("com.example")
+final case class Reading(value: Double, time: Instant)
+
+object Reading {
+  private given Codec[Instant] =
+    Codec.instantMicros
+
+  given Codec[Reading] =
+    Codec.derive
+}
+
+Codec[Reading]
+```
+
 ## Recursive Types
 
 Derived @:api(org.typelevel.vulcan.Codec)s support [recursive types](codecs.md#recursive-types), as long as they refer to themselves. Define them using `given` (or `implicit lazy val`) in the companion object, so derivation reuses the @:api(org.typelevel.vulcan.Codec) for the recursive reference.
