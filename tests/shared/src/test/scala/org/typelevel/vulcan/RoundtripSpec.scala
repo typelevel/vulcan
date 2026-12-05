@@ -14,14 +14,11 @@ import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.LocalTime
 import java.time.ZoneOffset
+import java.time.temporal.ChronoUnit
 import java.util.UUID
 import org.scalacheck.Arbitrary
 import org.scalacheck.Arbitrary.arbitrary
 import org.scalacheck.Gen
-import org.typelevel.vulcan.Codec.InstantMicros
-import org.typelevel.vulcan.Codec.InstantNanos
-import org.typelevel.vulcan.Codec.LocalDateTimeMicros
-import org.typelevel.vulcan.Codec.LocalDateTimeNanos
 import org.typelevel.vulcan.Codec.TimePeriod
 import org.typelevel.vulcan.examples.*
 import scodec.bits.ByteVector
@@ -109,18 +106,24 @@ object RoundtripSpec extends BaseSuite {
     forallRoundtrip[Instant]
   }
 
-  test("InstantMicros roundtrip") {
-    implicit val instantMicrosArbitrary: Arbitrary[InstantMicros] =
-      Arbitrary(arbitrary[Long].map(InstantMicros.fromEpochMicro))
+  test("Instant roundtrip micros") {
+    implicit val instantCodec: Codec[Instant] =
+      Codec.instantMicros
 
-    forallRoundtrip[InstantMicros]
+    implicit val instantArbitrary: Arbitrary[Instant] =
+      Arbitrary(arbitrary[Long].map(Instant.EPOCH.plus(_, ChronoUnit.MICROS)))
+
+    forallRoundtrip[Instant]
   }
 
-  test("InstantNanos roundtrip") {
-    implicit val instantNanosArbitrary: Arbitrary[InstantNanos] =
-      Arbitrary(arbitrary[Long].map(InstantNanos.fromEpochNano))
+  test("Instant roundtrip nanos") {
+    implicit val instantCodec: Codec[Instant] =
+      Codec.instantNanos
 
-    forallRoundtrip[InstantNanos]
+    implicit val instantArbitrary: Arbitrary[Instant] =
+      Arbitrary(arbitrary[Long].map(Instant.EPOCH.plus(_, ChronoUnit.NANOS)))
+
+    forallRoundtrip[Instant]
   }
 
   test("Int roundtrip") { forallRoundtrip[Int] }
@@ -143,18 +146,28 @@ object RoundtripSpec extends BaseSuite {
     forallRoundtrip[LocalDateTime]
   }
 
-  test("LocalDateTimeMicros roundtrip") {
-    implicit val localDateTimeMicrosArbitrary: Arbitrary[LocalDateTimeMicros] =
-      Arbitrary(arbitrary[Long].map(LocalDateTimeMicros.fromEpochMicro))
+  test("LocalDateTime roundtrip micros") {
+    implicit val localDateTimeCodec: Codec[LocalDateTime] =
+      Codec.localDateTimeMicros
 
-    forallRoundtrip[LocalDateTimeMicros]
+    implicit val localDateTimeArbitrary: Arbitrary[LocalDateTime] =
+      Arbitrary(arbitrary[Long].map { micros =>
+        LocalDateTime.ofInstant(Instant.EPOCH.plus(micros, ChronoUnit.MICROS), ZoneOffset.UTC)
+      })
+
+    forallRoundtrip[LocalDateTime]
   }
 
-  test("LocalDateTimeNanos roundtrip") {
-    implicit val localDateTimeNanosArbitrary: Arbitrary[LocalDateTimeNanos] =
-      Arbitrary(arbitrary[Long].map(LocalDateTimeNanos.fromEpochNano))
+  test("LocalDateTime roundtrip nanos") {
+    implicit val localDateTimeCodec: Codec[LocalDateTime] =
+      Codec.localDateTimeNanos
 
-    forallRoundtrip[LocalDateTimeNanos]
+    implicit val localDateTimeArbitrary: Arbitrary[LocalDateTime] =
+      Arbitrary(arbitrary[Long].map { nanos =>
+        LocalDateTime.ofInstant(Instant.EPOCH.plus(nanos, ChronoUnit.NANOS), ZoneOffset.UTC)
+      })
+
+    forallRoundtrip[LocalDateTime]
   }
 
   test("LocalTime roundtrip micros") {

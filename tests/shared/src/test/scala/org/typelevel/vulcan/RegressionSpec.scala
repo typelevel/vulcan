@@ -12,7 +12,7 @@ import io.circe.Json
 import java.nio.charset.StandardCharsets
 import java.time.Instant
 import java.time.LocalDate
-import org.typelevel.vulcan.Codec.InstantMicros
+import java.time.temporal.ChronoUnit
 import org.typelevel.vulcan.examples.*
 import scodec.bits.ByteVector
 
@@ -526,16 +526,19 @@ object RegressionSpec extends BaseSuite {
   }
 
   pureTest("#789: microsecond timestamps should roundtrip negative and large timestamps") {
+    implicit val instantCodec: Codec[Instant] =
+      Codec.instantMicros
+
     forEach(List(Long.MinValue, -1L, Long.MaxValue)) { micros =>
-      val value = InstantMicros.fromEpochMicro(micros)
-      expect.same(Right(micros), value.toEpochMicro) &&
-      expect.same(Right(value), writeRead[InstantMicros, InstantMicros](value))
+      val value = Instant.EPOCH.plus(micros, ChronoUnit.MICROS)
+      expect.same(Right(AvroValue.Long(micros)), instantCodec.encoder.flatMap(_.encode(value))) &&
+      expect.same(Right(value), writeRead[Instant, Instant](value))
     }
   }
 
   pureTest("#789: microsecond timestamps should encode timestamps after the year 2262") {
-    val value = InstantMicros(Instant.parse("3000-01-01T00:00:00.000001Z"))
-    val encoded = Codec[InstantMicros].encoder.flatMap(_.encode(value))
+    val value = Instant.parse("3000-01-01T00:00:00.000001Z")
+    val encoded = Codec.instantMicros.encoder.flatMap(_.encode(value))
     expect.same(Right(AvroValue.Long(32503680000000001L)), encoded)
   }
 

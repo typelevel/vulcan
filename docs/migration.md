@@ -40,7 +40,7 @@ The following table shows what has changed from 1.x, and what to use instead in 
 | `Codec.BooleanCodec`, `Codec.FloatCodec`, `Codec.LongCodec`                          | `Codec.boolean`, `Codec.float`, `Codec.long`                                                                      |
 | Shapeless coproduct codecs                                                           | `Codec.union`, or a derived `sealed trait`                                                                        |
 | `Alt#imap`, `Prism#imap`                                                             | Removed                                                                                                           |
-| `InstantMicros#toEpochMicro`, returning `Long`                                       | `toEpochMicro`, returning `Either[Throwable, Long]`, with an error if the microseconds exceed a `Long`            |
+| `Codec.InstantMicros`                                                                | `Instant`, with the non-implicit `Codec.instantMicros`; see [timestamps](codecs.md#timestamps)                    |
 | `Codec[Array[Byte]]`                                                                 | `Codec[ByteVector]`; for `Array[Byte]` fields, use `Codec[ByteVector].imap(_.toArray)(ByteVector.view(_))`        |
 | `Codec.fixed`, `deriveFixed` with `Array[Byte]` functions                            | The same, with `ByteVector` functions                                                                             |
 | `org.apache.avro.Schema`                                                             | `org.typelevel.vulcan.Schema`; for Java tooling, use `new org.apache.avro.Schema.Parser().parse(schema.toString)` |
@@ -70,7 +70,7 @@ The following table shows what has changed from 1.x, and what to use instead in 
 ## New Features
 
 - [Recursive types](codecs.md#recursive-types), where record codecs refer to themselves, and `Codec.recursive` for `def` codecs.
-- Codecs for additional logical types: `Codec.decimalFixed`, `Codec.bigDecimal`, `Codec.uuidFixed` and `Codec.duration`, and `Codec.InstantNanos`, `Codec.LocalDateTimeMicros` and `Codec.LocalDateTimeNanos` for timestamps.
+- Codecs for additional logical types: `Codec.decimalFixed`, `Codec.bigDecimal`, `Codec.uuidFixed` and `Codec.duration`, and `Codec.instantNanos`, `Codec.localDateTimeMicros` and `Codec.localDateTimeNanos` for [timestamps](codecs.md#timestamps).
 - `Codec#widen` for mappings where only encoding can fail, `withLogicalType` and `withTypeName` for custom codecs, and `Codec.fail`.
 - `binaryEncoder(writerSchema)`, to encode values using a different writer schema, see [schema resolution](codecs.md#schema-resolution).
 - `canonicalForm` and `fingerprint64` on @:api(org.typelevel.vulcan.Schema)s.

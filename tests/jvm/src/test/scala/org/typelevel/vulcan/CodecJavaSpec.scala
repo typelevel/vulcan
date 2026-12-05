@@ -25,10 +25,6 @@ import org.apache.avro.generic.GenericRecord
 import org.scalacheck.Arbitrary
 import org.scalacheck.Arbitrary.arbitrary
 import org.scalacheck.Gen
-import org.typelevel.vulcan.Codec.InstantMicros
-import org.typelevel.vulcan.Codec.InstantNanos
-import org.typelevel.vulcan.Codec.LocalDateTimeMicros
-import org.typelevel.vulcan.Codec.LocalDateTimeNanos
 import org.typelevel.vulcan.Codec.TimePeriod
 import org.typelevel.vulcan.examples.CaseClassRecursive
 import org.typelevel.vulcan.examples.SealedTraitRecursive
@@ -43,12 +39,6 @@ object CodecJavaSpec extends BaseSuite {
   implicit val instantShow: Show[Instant] =
     Show.fromToString
 
-  implicit val instantMicrosShow: Show[InstantMicros] =
-    Show.fromToString
-
-  implicit val instantNanosShow: Show[InstantNanos] =
-    Show.fromToString
-
   implicit val javaBigDecimalShow: Show[java.math.BigDecimal] =
     Show.fromToString
 
@@ -56,12 +46,6 @@ object CodecJavaSpec extends BaseSuite {
     Show.fromToString
 
   implicit val localDateTimeShow: Show[LocalDateTime] =
-    Show.fromToString
-
-  implicit val localDateTimeMicrosShow: Show[LocalDateTimeMicros] =
-    Show.fromToString
-
-  implicit val localDateTimeNanosShow: Show[LocalDateTimeNanos] =
     Show.fromToString
 
   implicit val localTimeShow: Show[LocalTime] =
@@ -315,15 +299,15 @@ object CodecJavaSpec extends BaseSuite {
     val conversion = new TimeConversions.TimestampMicrosConversion
 
     for {
-      encode <- forall(genInstant.map(InstantMicros(_))) { instantMicros =>
-        expectEncodeSameAsJava(Codec.instantMicros, instantMicros) { instantMicros =>
-          AvroValue.Long(conversion.toLong(instantMicros.value, null, null))
+      encode <- forall(genInstant) { instant =>
+        expectEncodeSameAsJava(Codec.instantMicros, instant) { instant =>
+          AvroValue.Long(conversion.toLong(instant, null, null))
         }
       }
 
       decode <- forall(arbitrary[Long]) { micros =>
         expectDecodeSameAsJava(Codec.instantMicros, AvroValue.Long(micros)) { _ =>
-          InstantMicros(conversion.fromLong(micros, null, null))
+          conversion.fromLong(micros, null, null)
         }
       }
     } yield encode && decode
@@ -483,15 +467,15 @@ object CodecJavaSpec extends BaseSuite {
     val genInstantNanos = Gen.oneOf(genInstant, arbitrary[Long].map(Instant.ofEpochSecond(0L, _)))
 
     for {
-      encode <- forall(genInstantNanos.map(InstantNanos(_))) { instantNanos =>
-        expectEncodeSameAsJava(Codec.instantNanos, instantNanos) { instantNanos =>
-          AvroValue.Long(conversion.toLong(instantNanos.value, null, null))
+      encode <- forall(genInstantNanos) { instant =>
+        expectEncodeSameAsJava(Codec.instantNanos, instant) { instant =>
+          AvroValue.Long(conversion.toLong(instant, null, null))
         }
       }
 
       decode <- forall(arbitrary[Long]) { nanos =>
         expectDecodeSameAsJava(Codec.instantNanos, AvroValue.Long(nanos)) { _ =>
-          InstantNanos(conversion.fromLong(nanos, null, null))
+          conversion.fromLong(nanos, null, null)
         }
       }
     } yield encode && decode
@@ -500,18 +484,18 @@ object CodecJavaSpec extends BaseSuite {
   test("logical types should encode and decode local-timestamp-micros the same as the Java Avro library") {
     val conversion = new TimeConversions.LocalTimestampMicrosConversion
     val genDateTime =
-      Gen.oneOf(genLocalDateTime, arbitrary[Long].map(LocalDateTimeMicros.fromEpochMicro(_).value))
+      Gen.oneOf(genLocalDateTime, arbitrary[Long].map(conversion.fromLong(_, null, null)))
 
     for {
-      encode <- forall(genDateTime.map(LocalDateTimeMicros(_))) { dateTime =>
+      encode <- forall(genDateTime) { dateTime =>
         expectEncodeSameAsJava(Codec.localDateTimeMicros, dateTime) { dateTime =>
-          AvroValue.Long(conversion.toLong(dateTime.value, null, null))
+          AvroValue.Long(conversion.toLong(dateTime, null, null))
         }
       }
 
       decode <- forall(arbitrary[Long]) { micros =>
         expectDecodeSameAsJava(Codec.localDateTimeMicros, AvroValue.Long(micros)) { _ =>
-          LocalDateTimeMicros(conversion.fromLong(micros, null, null))
+          conversion.fromLong(micros, null, null)
         }
       }
     } yield encode && decode
@@ -520,18 +504,18 @@ object CodecJavaSpec extends BaseSuite {
   test("logical types should encode and decode local-timestamp-nanos the same as the Java Avro library") {
     val conversion = new TimeConversions.LocalTimestampNanosConversion
     val genDateTime =
-      Gen.oneOf(genLocalDateTime, arbitrary[Long].map(LocalDateTimeNanos.fromEpochNano(_).value))
+      Gen.oneOf(genLocalDateTime, arbitrary[Long].map(conversion.fromLong(_, null, null)))
 
     for {
-      encode <- forall(genDateTime.map(LocalDateTimeNanos(_))) { dateTime =>
+      encode <- forall(genDateTime) { dateTime =>
         expectEncodeSameAsJava(Codec.localDateTimeNanos, dateTime) { dateTime =>
-          AvroValue.Long(conversion.toLong(dateTime.value, null, null))
+          AvroValue.Long(conversion.toLong(dateTime, null, null))
         }
       }
 
       decode <- forall(arbitrary[Long]) { nanos =>
         expectDecodeSameAsJava(Codec.localDateTimeNanos, AvroValue.Long(nanos)) { _ =>
-          LocalDateTimeNanos(conversion.fromLong(nanos, null, null))
+          conversion.fromLong(nanos, null, null)
         }
       }
     } yield encode && decode

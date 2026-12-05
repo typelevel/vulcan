@@ -250,6 +250,28 @@ object Node {
 Codec[Node[Int]]
 ```
 
+## Timestamps
+
+Avro timestamps closely correspond to `Instant`s, and local timestamps to `LocalDateTime`s. The default @:api(org.typelevel.vulcan.Codec)s for these types encode milliseconds since the epoch, with the `timestamp-millis` and `local-timestamp-millis` logical types.
+
+For microseconds and nanoseconds, we can use `Codec.instantMicros` and `Codec.instantNanos`, or `Codec.localDateTimeMicros` and `Codec.localDateTimeNanos`. When encoding, values are truncated to the precision of the logical type.
+
+These @:api(org.typelevel.vulcan.Codec)s are not implicitly available, so we pass them explicitly, for example to record fields.
+
+```scala mdoc
+final case class Reading(value: Double, time: Instant)
+
+Codec.record[Reading](
+  name = "Reading",
+  namespace = "com.example"
+) { field =>
+  (
+    field("value", _.value),
+    field("time", _.time)(Codec.instantMicros)
+  ).mapN(Reading(_, _))
+}
+```
+
 ## Unions
 
 Avro unions closely correspond to `sealed trait`s.
