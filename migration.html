@@ -296,8 +296,8 @@
               <td>Removed</td>
             </tr>
             <tr>
-              <td><code>InstantMicros#toEpochMicro</code>, returning <code>Long</code></td>
-              <td><code>toEpochMicro</code>, returning <code>Either[Throwable, Long]</code>, with an error if the microseconds exceed a <code>Long</code></td>
+              <td><code>Codec.InstantMicros</code></td>
+              <td><code>Instant</code>, with the non-implicit <code>Codec.instantMicros</code>; see <a href="codecs.html#timestamps">timestamps</a></td>
             </tr>
             <tr>
               <td><code>Codec[Array[Byte]]</code></td>
@@ -379,7 +379,7 @@
         <h2 id="new-features" class="section"><a class="anchor-link left" href="#new-features"><i class="icofont-laika link">&#xef71;</i></a>New Features</h2>
         <ul>
           <li><a href="codecs.html#recursive-types">Recursive types</a>, where record codecs refer to themselves, and <code>Codec.recursive</code> for <code>def</code> codecs.</li>
-          <li>Codecs for additional logical types: <code>Codec.decimalFixed</code>, <code>Codec.bigDecimal</code>, <code>Codec.uuidFixed</code> and <code>Codec.duration</code>, and <code>Codec.InstantNanos</code>, <code>Codec.LocalDateTimeMicros</code> and <code>Codec.LocalDateTimeNanos</code> for timestamps.</li>
+          <li>Codecs for additional logical types: <code>Codec.decimalFixed</code>, <code>Codec.bigDecimal</code>, <code>Codec.uuidFixed</code> and <code>Codec.duration</code>, and <code>Codec.instantNanos</code>, <code>Codec.localDateTimeMicros</code> and <code>Codec.localDateTimeNanos</code> for <a href="codecs.html#timestamps">timestamps</a>.</li>
           <li><code>Codec#widen</code> for mappings where only encoding can fail, <code>withLogicalType</code> and <code>withTypeName</code> for custom codecs, and <code>Codec.fail</code>.</li>
           <li><code>binaryEncoder(writerSchema)</code>, to encode values using a different writer schema, see <a href="codecs.html#schema-resolution">schema resolution</a>.</li>
           <li><code>canonicalForm</code> and <code>fingerprint64</code> on <a class="api" href="api/org/typelevel/vulcan/Schema.html">Schema</a>s.</li>

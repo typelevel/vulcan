@@ -189,6 +189,7 @@
     <li class="level1 nav-leaf"><a href="#fixed">Fixed</a></li>
     <li class="level1 nav-leaf"><a href="#records">Records</a></li>
     <li class="level1 nav-leaf"><a href="#recursive-types">Recursive Types</a></li>
+    <li class="level1 nav-leaf"><a href="#timestamps">Timestamps</a></li>
     <li class="level1 nav-leaf"><a href="#unions">Unions</a></li>
     <li class="level1 nav-leaf"><a href="#schema-resolution">Schema Resolution</a></li>
     <li class="level1 nav-leaf"><a href="#untrusted-input">Untrusted Input</a></li>
@@ -513,6 +514,40 @@
 //   ]
 // })</span></code></pre>
         
+        <h2 id="timestamps" class="section"><a class="anchor-link left" href="#timestamps"><i class="icofont-laika link">&#xef71;</i></a>Timestamps</h2>
+        <p>Avro timestamps closely correspond to <code>Instant</code>s, and local timestamps to <code>LocalDateTime</code>s. The default <a class="api" href="api/org/typelevel/vulcan/Codec.html">Codec</a>s for these types encode milliseconds since the epoch, with the <code>timestamp-millis</code> and <code>local-timestamp-millis</code> logical types.</p>
+        <p>For microseconds and nanoseconds, we can use <code>Codec.instantMicros</code> and <code>Codec.instantNanos</code>, or <code>Codec.localDateTimeMicros</code> and <code>Codec.localDateTimeNanos</code>. When encoding, values are truncated to the precision of the logical type.</p>
+        <p>These <a class="api" href="api/org/typelevel/vulcan/Codec.html">Codec</a>s are not implicitly available, so we pass them explicitly, for example to record fields.</p>
+        <pre><code class="nohighlight"><span class="keyword">final</span><span> </span><span class="keyword">case</span><span> </span><span class="keyword">class</span><span> </span><span class="type-name">Reading</span><span>(</span><span class="identifier">value</span><span>: </span><span class="type-name">Double</span><span>, </span><span class="identifier">time</span><span>: </span><span class="type-name">Instant</span><span>)
+
+</span><span class="type-name">Codec</span><span>.</span><span class="identifier">record</span><span>[</span><span class="type-name">Reading</span><span>](
+  </span><span class="identifier">name</span><span> = </span><span class="string-literal">&quot;Reading&quot;</span><span>,
+  </span><span class="identifier">namespace</span><span> = </span><span class="string-literal">&quot;com.example&quot;</span><span>
+) { </span><span class="identifier">field</span><span> =&gt;
+  (
+    </span><span class="identifier">field</span><span>(</span><span class="string-literal">&quot;value&quot;</span><span>, </span><span class="identifier">_</span><span>.</span><span class="identifier">value</span><span>),
+    </span><span class="identifier">field</span><span>(</span><span class="string-literal">&quot;time&quot;</span><span>, </span><span class="identifier">_</span><span>.</span><span class="identifier">time</span><span>)(</span><span class="type-name">Codec</span><span>.</span><span class="identifier">instantMicros</span><span>)
+  ).</span><span class="identifier">mapN</span><span>(</span><span class="type-name">Reading</span><span>(</span><span class="identifier">_</span><span>, </span><span class="identifier">_</span><span>))
+}
+</span><span class="comment">// res16: Codec[Reading] = Codec({
+//   &quot;type&quot; : &quot;record&quot;,
+//   &quot;name&quot; : &quot;Reading&quot;,
+//   &quot;namespace&quot; : &quot;com.example&quot;,
+//   &quot;fields&quot; : [
+//     {
+//       &quot;name&quot; : &quot;value&quot;,
+//       &quot;type&quot; : &quot;double&quot;
+//     },
+//     {
+//       &quot;name&quot; : &quot;time&quot;,
+//       &quot;type&quot; : {
+//         &quot;type&quot; : &quot;long&quot;,
+//         &quot;logicalType&quot; : &quot;timestamp-micros&quot;
+//       }
+//     }
+//   ]
+// })</span></code></pre>
+        
         <h2 id="unions" class="section"><a class="anchor-link left" href="#unions"><i class="icofont-laika link">&#xef71;</i></a>Unions</h2>
         <p>Avro unions closely correspond to <code>sealed trait</code>s.</p>
         <p>We can use <code>Codec.union</code> to specify a union encoding.</p>
@@ -533,7 +568,7 @@
 </span><span class="type-name">Codec</span><span>.</span><span class="identifier">union</span><span>[</span><span class="type-name">FirstOrSecond</span><span>] { </span><span class="identifier">alt</span><span> =&gt;
   </span><span class="identifier">alt</span><span>[</span><span class="type-name">First</span><span>] |+| </span><span class="identifier">alt</span><span>[</span><span class="type-name">Second</span><span>]
 }
-</span><span class="comment">// res16: Codec[FirstOrSecond] = Codec([
+</span><span class="comment">// res17: Codec[FirstOrSecond] = Codec([
 //   &quot;int&quot;,
 //   &quot;string&quot;
 // ])</span></code></pre>
@@ -586,7 +621,7 @@
   </span><span class="identifier">decoder</span><span> &lt;- </span><span class="identifier">pointCodec</span><span>.</span><span class="identifier">binaryDecoder</span><span>(</span><span class="identifier">writerSchema</span><span>)
   </span><span class="identifier">point</span><span> &lt;- </span><span class="identifier">decoder</span><span>.</span><span class="identifier">decode</span><span>(</span><span class="type-name">ByteVector</span><span>.</span><span class="identifier">fromValidHex</span><span>(</span><span class="string-literal">&quot;0204&quot;</span><span>))
 } </span><span class="keyword">yield</span><span> </span><span class="identifier">point</span><span>
-</span><span class="comment">// res17: Either[AvroException, Point] = Right(
+</span><span class="comment">// res18: Either[AvroException, Point] = Right(
 //   Point(x = 1.0, y = 2.0, z = 0.0)
 // )</span></code></pre>
         <p>Binary decoders decode <code>ByteVector</code>s, so values written after a header can be decoded without copying. For example, values in the Confluent wire format, which starts with a five byte header, can be decoded using <code>decoder.decode(ByteVector.view(bytes).drop(5))</code>.</p>

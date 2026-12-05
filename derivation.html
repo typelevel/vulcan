@@ -302,6 +302,39 @@
 //     }
 //   ]
 // })</span></code></pre>
+        <p>Derived <a class="api" href="api/org/typelevel/vulcan/Codec.html">Codec</a>s use the implicit <a class="api" href="api/org/typelevel/vulcan/Codec.html">Codec</a>s of the field types. To use another <a class="api" href="api/org/typelevel/vulcan/Codec.html">Codec</a>, like <code>Codec.instantMicros</code> for <a href="codecs.html#timestamps">timestamps</a> in microseconds, define it using <code>given</code> (or <code>implicit lazy val</code>) where the <a class="api" href="api/org/typelevel/vulcan/Codec.html">Codec</a> is derived.</p>
+        <pre><code class="nohighlight"><span class="keyword">import</span><span> </span><span class="identifier">java</span><span>.</span><span class="identifier">time</span><span>.</span><span class="type-name">Instant</span><span>
+
+</span><span class="annotation">@AvroNamespace</span><span>(</span><span class="string-literal">&quot;com.example&quot;</span><span>)
+</span><span class="keyword">final</span><span> </span><span class="keyword">case</span><span> </span><span class="keyword">class</span><span> </span><span class="type-name">Reading</span><span>(</span><span class="identifier">value</span><span>: </span><span class="type-name">Double</span><span>, </span><span class="identifier">time</span><span>: </span><span class="type-name">Instant</span><span>)
+
+</span><span class="keyword">object</span><span> </span><span class="type-name">Reading</span><span> {
+  </span><span class="keyword">private</span><span> </span><span class="keyword">given</span><span> </span><span class="type-name">Codec</span><span>[</span><span class="type-name">Instant</span><span>] =
+    </span><span class="type-name">Codec</span><span>.</span><span class="identifier">instantMicros</span><span>
+
+  </span><span class="keyword">given</span><span> </span><span class="type-name">Codec</span><span>[</span><span class="type-name">Reading</span><span>] =
+    </span><span class="type-name">Codec</span><span>.</span><span class="identifier">derive</span><span>
+}
+
+</span><span class="type-name">Codec</span><span>[</span><span class="type-name">Reading</span><span>]
+</span><span class="comment">// res4: Codec[Reading] = Codec({
+//   &quot;type&quot; : &quot;record&quot;,
+//   &quot;name&quot; : &quot;Reading&quot;,
+//   &quot;namespace&quot; : &quot;com.example&quot;,
+//   &quot;fields&quot; : [
+//     {
+//       &quot;name&quot; : &quot;value&quot;,
+//       &quot;type&quot; : &quot;double&quot;
+//     },
+//     {
+//       &quot;name&quot; : &quot;time&quot;,
+//       &quot;type&quot; : {
+//         &quot;type&quot; : &quot;long&quot;,
+//         &quot;logicalType&quot; : &quot;timestamp-micros&quot;
+//       }
+//     }
+//   ]
+// })</span></code></pre>
         
         <h2 id="recursive-types" class="section"><a class="anchor-link left" href="#recursive-types"><i class="icofont-laika link">&#xef71;</i></a>Recursive Types</h2>
         <p>Derived <a class="api" href="api/org/typelevel/vulcan/Codec.html">Codec</a>s support <a href="codecs.html#recursive-types">recursive types</a>, as long as they refer to themselves. Define them using <code>given</code> (or <code>implicit lazy val</code>) in the companion object, so derivation reuses the <a class="api" href="api/org/typelevel/vulcan/Codec.html">Codec</a> for the recursive reference.</p>
@@ -314,7 +347,7 @@
 }
 
 </span><span class="type-name">Codec</span><span>[</span><span class="type-name">Comment</span><span>]
-</span><span class="comment">// res4: Codec[Comment] = Codec({
+</span><span class="comment">// res5: Codec[Comment] = Codec({
 //   &quot;type&quot; : &quot;record&quot;,
 //   &quot;name&quot; : &quot;Comment&quot;,
 //   &quot;namespace&quot; : &quot;com.example&quot;,
@@ -344,7 +377,7 @@
 </span><span class="keyword">final</span><span> </span><span class="keyword">case</span><span> </span><span class="keyword">class</span><span> </span><span class="type-name">Second</span><span>(</span><span class="identifier">value</span><span>: </span><span class="type-name">String</span><span>) </span><span class="keyword">extends</span><span> </span><span class="type-name">FirstOrSecond</span><span>
 
 </span><span class="type-name">Codec</span><span>.</span><span class="identifier">derive</span><span>[</span><span class="type-name">FirstOrSecond</span><span>]
-</span><span class="comment">// res5: Codec[FirstOrSecond] = Codec([
+</span><span class="comment">// res6: Codec[FirstOrSecond] = Codec([
 //   {
 //     &quot;type&quot; : &quot;record&quot;,
 //     &quot;name&quot; : &quot;First&quot;,
