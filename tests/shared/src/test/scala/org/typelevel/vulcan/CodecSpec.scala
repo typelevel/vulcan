@@ -1353,11 +1353,25 @@ object CodecSpec extends BaseSuite {
     )
   }
 
-  pureTest("Codec instant decode should error if logical type is not timestamp-millis") {
+  pureTest("Codec instant decode should error if logical type is not a timestamp") {
     expectDecodeError[Instant](
       Codec[Instant].encode(Instant.now()),
-      Right(Schema.Long.withLogicalType(LogicalType.timestampMicros)),
-      "Error decoding Instant: Got unexpected logical type timestamp-micros"
+      Right(Schema.Long.withLogicalType(LogicalType.localTimestampMillis)),
+      "Error decoding Instant: Got unexpected logical type local-timestamp-millis"
+    )
+  }
+
+  pureTest("Codec instant decode should decode using the precision of the writer schema") {
+    val value = Instant.ofEpochSecond(1767225600L, 123456789L)
+    expectDecode[Instant](
+      Codec.instantMicros.encode(value),
+      Codec.instantMicros.schema,
+      value.truncatedTo(ChronoUnit.MICROS)
+    ) &&
+    expectDecode[Instant](
+      Codec.instantNanos.encode(value),
+      Codec.instantNanos.schema,
+      value
     )
   }
 
@@ -1442,11 +1456,17 @@ object CodecSpec extends BaseSuite {
       )
     }
 
-    pureTest("Codec instantMicros decode should error if logical type is not timestamp-micros") {
-      expectDecodeError[Instant](
-        Codec[Instant].encode(Instant.now()),
-        Right(Schema.Long.withLogicalType(LogicalType.timestampMillis)),
-        "Error decoding Instant: Got unexpected logical type timestamp-millis"
+    pureTest("Codec instantMicros decode should decode using the precision of the writer schema") {
+      val value = Instant.ofEpochSecond(1767225600L, 123456789L)
+      expectDecode[Instant](
+        Codec.instant.encode(value),
+        Codec.instant.schema,
+        value.truncatedTo(ChronoUnit.MILLIS)
+      ) &&
+      expectDecode[Instant](
+        Codec.instantNanos.encode(value),
+        Codec.instantNanos.schema,
+        value
       )
     }
 
@@ -1504,11 +1524,25 @@ object CodecSpec extends BaseSuite {
       }
     }
 
-    pureTest("Codec instantNanos decode should error if logical type is not timestamp-nanos") {
-      expectDecodeError[Instant](
-        Codec[Instant].encode(Instant.EPOCH),
-        Right(Schema.Long.withLogicalType(LogicalType.timestampMicros)),
-        "Error decoding Instant: Got unexpected logical type timestamp-micros"
+    pureTest("Codec instantNanos decode should decode using the precision of the writer schema") {
+      val value = Instant.ofEpochSecond(1767225600L, 123456789L)
+      expectDecode[Instant](
+        Codec.instant.encode(value),
+        Codec.instant.schema,
+        value.truncatedTo(ChronoUnit.MILLIS)
+      ) &&
+      expectDecode[Instant](
+        Codec.instantMicros.encode(value),
+        Codec.instantMicros.schema,
+        value.truncatedTo(ChronoUnit.MICROS)
+      )
+    }
+
+    pureTest("Codec instantNanos decode should decode timestamps exceeding the range of epoch nanoseconds") {
+      expectDecode[Instant](
+        Right(AvroValue.Long(Long.MaxValue)),
+        Codec.instant.schema,
+        Instant.ofEpochMilli(Long.MaxValue)
       )
     }
 
@@ -1742,11 +1776,25 @@ object CodecSpec extends BaseSuite {
     )
   }
 
-  pureTest("Codec localDateTime decode should error if logical type is not local-timestamp-millis") {
+  pureTest("Codec localDateTime decode should error if logical type is not a local timestamp") {
     expectDecodeError[LocalDateTime](
       Codec[LocalDateTime].encode(LocalDateTime.now(ZoneOffset.UTC)),
       Right(Schema.Long.withLogicalType(LogicalType.timestampMillis)),
       "Error decoding LocalDateTime: Got unexpected logical type timestamp-millis"
+    )
+  }
+
+  pureTest("Codec localDateTime decode should decode using the precision of the writer schema") {
+    val value = LocalDateTime.of(2026, 1, 1, 0, 0, 0, 123456789)
+    expectDecode[LocalDateTime](
+      Codec.localDateTimeMicros.encode(value),
+      Codec.localDateTimeMicros.schema,
+      value.truncatedTo(ChronoUnit.MICROS)
+    ) &&
+    expectDecode[LocalDateTime](
+      Codec.localDateTimeNanos.encode(value),
+      Codec.localDateTimeNanos.schema,
+      value
     )
   }
 
@@ -1783,11 +1831,25 @@ object CodecSpec extends BaseSuite {
       }
     }
 
-    pureTest("Codec localDateTimeMicros decode should error if logical type is not local-timestamp-micros") {
+    pureTest("Codec localDateTimeMicros decode should error if logical type is not a local timestamp") {
       expectDecodeError[LocalDateTime](
         Codec[LocalDateTime].encode(LocalDateTime.of(1970, 1, 1, 0, 0)),
         Right(Schema.Long.withLogicalType(LogicalType.timestampMicros)),
         "Error decoding LocalDateTime: Got unexpected logical type timestamp-micros"
+      )
+    }
+
+    pureTest("Codec localDateTimeMicros decode should decode using the precision of the writer schema") {
+      val value = LocalDateTime.of(2026, 1, 1, 0, 0, 0, 123456789)
+      expectDecode[LocalDateTime](
+        Codec.localDateTime.encode(value),
+        Codec.localDateTime.schema,
+        value.truncatedTo(ChronoUnit.MILLIS)
+      ) &&
+      expectDecode[LocalDateTime](
+        Codec.localDateTimeNanos.encode(value),
+        Codec.localDateTimeNanos.schema,
+        value
       )
     }
 
@@ -1835,11 +1897,25 @@ object CodecSpec extends BaseSuite {
       }
     }
 
-    pureTest("Codec localDateTimeNanos decode should error if logical type is not local-timestamp-nanos") {
+    pureTest("Codec localDateTimeNanos decode should error if logical type is not a local timestamp") {
       expectDecodeError[LocalDateTime](
         Codec[LocalDateTime].encode(LocalDateTime.of(1970, 1, 1, 0, 0)),
-        Right(Schema.Long.withLogicalType(LogicalType.localTimestampMicros)),
-        "Error decoding LocalDateTime: Got unexpected logical type local-timestamp-micros"
+        Right(Schema.Long.withLogicalType(LogicalType.timestampNanos)),
+        "Error decoding LocalDateTime: Got unexpected logical type timestamp-nanos"
+      )
+    }
+
+    pureTest("Codec localDateTimeNanos decode should decode using the precision of the writer schema") {
+      val value = LocalDateTime.of(2026, 1, 1, 0, 0, 0, 123456789)
+      expectDecode[LocalDateTime](
+        Codec.localDateTime.encode(value),
+        Codec.localDateTime.schema,
+        value.truncatedTo(ChronoUnit.MILLIS)
+      ) &&
+      expectDecode[LocalDateTime](
+        Codec.localDateTimeMicros.encode(value),
+        Codec.localDateTimeMicros.schema,
+        value.truncatedTo(ChronoUnit.MICROS)
       )
     }
 
@@ -1878,11 +1954,28 @@ object CodecSpec extends BaseSuite {
       )
     }
 
-    pureTest("Codec localTimeMicros decode should error if logical type is not time-micros") {
+    pureTest("Codec localTimeMicros decode should error if logical type is missing") {
       expectDecodeError[LocalTime](
         Codec[LocalTime].encode(LocalTime.now(ZoneOffset.UTC)),
         Codec[Long].schema,
         "Error decoding LocalTime: Got unexpected missing logical type"
+      )
+    }
+
+    pureTest("Codec localTimeMicros decode should decode time-millis using milliseconds") {
+      val value = LocalTime.of(12, 30, 15, 123456789)
+      expectDecode[LocalTime](
+        Codec.localTimeMillis.encode(value),
+        Codec.localTimeMillis.schema,
+        value.truncatedTo(ChronoUnit.MILLIS)
+      )
+    }
+
+    pureTest("Codec localTimeMicros decode should error if time-millis is outside of the day") {
+      expectDecodeError[LocalTime](
+        Right(AvroValue.Int(86400000)),
+        Codec.localTimeMillis.schema,
+        "Error decoding LocalTime: Got unexpected Int value 86400000, expected value in range 0 to 86399999"
       )
     }
 
@@ -1926,6 +2019,14 @@ object CodecSpec extends BaseSuite {
         Codec[LocalTime].encode(LocalTime.now(ZoneOffset.UTC)),
         Codec[Int].schema,
         "Error decoding LocalTime: Got unexpected missing logical type"
+      )
+    }
+
+    pureTest("Codec localTimeMillis decode should error if writer schema is time-micros") {
+      expectDecodeError[LocalTime](
+        Codec.localTimeMicros.encode(LocalTime.NOON),
+        Codec.localTimeMicros.schema,
+        "Error decoding LocalTime: Error decoding Int: Got unexpected schema type long, expected schema type int"
       )
     }
 

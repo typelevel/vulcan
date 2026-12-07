@@ -204,7 +204,7 @@ sealed abstract class Codec[A] {
     * Decoding requires writer schemas to have the same logical type.
     */
   final def withLogicalType(logicalType: LogicalType): Codec[A] =
-    new Codec.LogicalTypeCodec(this, logicalType)
+    new Codec.LogicalTypeCodec(this, logicalType, Map.empty)
 
   /** Returns a new [[Codec]] that includes the type name in errors when encoding and decoding. */
   final def withTypeName(typeName: String): Codec[A] =
@@ -525,33 +525,21 @@ object Codec {
     * @group JavaTime
     */
   implicit lazy val instant: Codec[Instant] =
-    Codec.long
-      .widen(Instant.ofEpochMilli(_)) { instant =>
-        epochTime(instant, "milliseconds")(exact(instant.toEpochMilli))
-      }
-      .withLogicalType(LogicalType.timestampMillis)
+    timeCodec(instantCodecs, LogicalType.timestampMillis)
       .withTypeName("Instant")
 
   /**
     * @group JavaTime
     */
   final lazy val instantMicros: Codec[Instant] =
-    Codec.long
-      .widen(epochInstant(_, 1000000L)) { instant =>
-        epochTime(instant, "microseconds")(epochUnits(instant.getEpochSecond, instant.getNano, 1000000L))
-      }
-      .withLogicalType(LogicalType.timestampMicros)
+    timeCodec(instantCodecs, LogicalType.timestampMicros)
       .withTypeName("Instant")
 
   /**
     * @group JavaTime
     */
   final lazy val instantNanos: Codec[Instant] =
-    Codec.long
-      .widen(epochInstant(_, 1000000000L)) { instant =>
-        epochTime(instant, "nanoseconds")(epochUnits(instant.getEpochSecond, instant.getNano, 1000000000L))
-      }
-      .withLogicalType(LogicalType.timestampNanos)
+    timeCodec(instantCodecs, LogicalType.timestampNanos)
       .withTypeName("Instant")
 
   /**
@@ -590,64 +578,35 @@ object Codec {
     * @group JavaTime
     */
   implicit lazy val localDateTime: Codec[LocalDateTime] =
-    Codec.long
-      .widen { millis =>
-        LocalDateTime.ofInstant(Instant.ofEpochMilli(millis), ZoneOffset.UTC)
-      } { dateTime =>
-        epochTime(dateTime, "milliseconds")(exact(dateTime.toInstant(ZoneOffset.UTC).toEpochMilli))
-      }
-      .withLogicalType(LogicalType.localTimestampMillis)
+    timeCodec(localDateTimeCodecs, LogicalType.localTimestampMillis)
       .withTypeName("LocalDateTime")
 
   /**
     * @group JavaTime
     */
   final lazy val localDateTimeMicros: Codec[LocalDateTime] =
-    Codec.long
-      .widen { micros =>
-        LocalDateTime.ofInstant(epochInstant(micros, 1000000L), ZoneOffset.UTC)
-      } { dateTime =>
-        val seconds = dateTime.toEpochSecond(ZoneOffset.UTC)
-        epochTime(dateTime, "microseconds")(epochUnits(seconds, dateTime.getNano, 1000000L))
-      }
-      .withLogicalType(LogicalType.localTimestampMicros)
+    timeCodec(localDateTimeCodecs, LogicalType.localTimestampMicros)
       .withTypeName("LocalDateTime")
 
   /**
     * @group JavaTime
     */
   final lazy val localDateTimeNanos: Codec[LocalDateTime] =
-    Codec.long
-      .widen { nanos =>
-        LocalDateTime.ofInstant(epochInstant(nanos, 1000000000L), ZoneOffset.UTC)
-      } { dateTime =>
-        val seconds = dateTime.toEpochSecond(ZoneOffset.UTC)
-        epochTime(dateTime, "nanoseconds")(epochUnits(seconds, dateTime.getNano, 1000000000L))
-      }
-      .withLogicalType(LogicalType.localTimestampNanos)
+    timeCodec(localDateTimeCodecs, LogicalType.localTimestampNanos)
       .withTypeName("LocalDateTime")
 
   /**
     * @group JavaTime
     */
   final lazy val localTimeMicros: Codec[LocalTime] =
-    Codec.long
-      .narrow { micros =>
-        if (micros >= 0 && micros < MicrosPerDay) Right(LocalTime.ofNanoOfDay(micros * 1000L))
-        else Left(new ValueOutOfRange("Long", micros, 0L, MicrosPerDay - 1L))
-      }(_.toNanoOfDay / 1000L)
-      .withLogicalType(LogicalType.timeMicros)
+    timeCodec(localTimeCodecs, LogicalType.timeMicros)
       .withTypeName("LocalTime")
 
   /**
     * @group JavaTime
     */
   final lazy val localTimeMillis: Codec[LocalTime] =
-    Codec.int
-      .narrow { millis =>
-        if (millis >= 0 && millis < MillisPerDay) Right(LocalTime.ofNanoOfDay(millis * 1000000L))
-        else Left(new ValueOutOfRange("Int", millis.toLong, 0L, MillisPerDay - 1L))
-      }(time => (time.toNanoOfDay / 1000000L).toInt)
+    localTimeCodecs(LogicalType.timeMillis)
       .withLogicalType(LogicalType.timeMillis)
       .withTypeName("LocalTime")
 
@@ -1580,10 +1539,14 @@ object Codec {
       }
   }
 
-  /** Codec for a logical type, which must be the logical type of writer schemas. */
+  /**
+    * Codec for a logical type, which must be the logical type of writer schemas,
+    * or one of the related logical types, which are decoded using their codecs.
+    */
   private[vulcan] final class LogicalTypeCodec[A](
     val codec: Codec[A],
-    val logicalType: LogicalType
+    val logicalType: LogicalType,
+    val related: Map[LogicalType, Codec[A]]
   ) extends Codec[A] {
     override def schemaIn(context: SchemaContext): Either[AvroException, Schema] =
       codec.schemaIn(context).flatMap(addLogicalType(_, logicalType))
@@ -1595,15 +1558,18 @@ object Codec {
     override def resolve(
       writerSchema: Schema,
       definitions: Definitions
-    ): Decoder[A] = {
-      val decoder = codec.resolve(writerSchema, definitions)
+    ): Decoder[A] =
       writerSchema.logicalType match {
         case Some(writerLogicalType) if writerLogicalType == logicalType =>
-          decoder
+          codec.resolve(writerSchema, definitions)
+
+        case Some(writerLogicalType) if related.contains(writerLogicalType) =>
+          related(writerLogicalType).resolve(writerSchema, definitions)
+
         case _ =>
+          val decoder = codec.resolve(writerSchema, definitions)
           value => decoder.decode(value) >> Left(new UnexpectedLogicalType(writerSchema))
       }
-    }
   }
 
   /** Codec for a primitive type, which also decodes types which can be promoted to the type. */
@@ -2274,6 +2240,71 @@ object Codec {
   private def uuidBytes(uuid: UUID): ByteVector =
     ByteVector.fromLong(uuid.getMostSignificantBits) ++
       ByteVector.fromLong(uuid.getLeastSignificantBits)
+
+  /**
+    * Codec for the logical type using its codec, which decodes values with the
+    * other logical types using their codecs, so values are decoded using the
+    * precision of the writer schema.
+    */
+  private def timeCodec[A](codecs: Map[LogicalType, Codec[A]], logicalType: LogicalType): Codec[A] =
+    new LogicalTypeCodec(codecs(logicalType), logicalType, codecs - logicalType)
+
+  /** Codecs for instants without logical types, for each timestamp logical type. */
+  private lazy val instantCodecs: Map[LogicalType, Codec[Instant]] =
+    Map(
+      LogicalType.timestampMillis ->
+        Codec.long.widen(Instant.ofEpochMilli(_)) { instant =>
+          epochTime(instant, "milliseconds")(exact(instant.toEpochMilli))
+        },
+      LogicalType.timestampMicros ->
+        Codec.long.widen(epochInstant(_, 1000000L)) { instant =>
+          epochTime(instant, "microseconds")(epochUnits(instant.getEpochSecond, instant.getNano, 1000000L))
+        },
+      LogicalType.timestampNanos ->
+        Codec.long.widen(epochInstant(_, 1000000000L)) { instant =>
+          epochTime(instant, "nanoseconds")(epochUnits(instant.getEpochSecond, instant.getNano, 1000000000L))
+        }
+    )
+
+  /** Codecs for local date-times without logical types, for each local timestamp logical type. */
+  private lazy val localDateTimeCodecs: Map[LogicalType, Codec[LocalDateTime]] =
+    Map(
+      LogicalType.localTimestampMillis ->
+        Codec.long.widen { millis =>
+          LocalDateTime.ofInstant(Instant.ofEpochMilli(millis), ZoneOffset.UTC)
+        } { dateTime =>
+          epochTime(dateTime, "milliseconds")(exact(dateTime.toInstant(ZoneOffset.UTC).toEpochMilli))
+        },
+      LogicalType.localTimestampMicros ->
+        Codec.long.widen { micros =>
+          LocalDateTime.ofInstant(epochInstant(micros, 1000000L), ZoneOffset.UTC)
+        } { dateTime =>
+          val seconds = dateTime.toEpochSecond(ZoneOffset.UTC)
+          epochTime(dateTime, "microseconds")(epochUnits(seconds, dateTime.getNano, 1000000L))
+        },
+      LogicalType.localTimestampNanos ->
+        Codec.long.widen { nanos =>
+          LocalDateTime.ofInstant(epochInstant(nanos, 1000000000L), ZoneOffset.UTC)
+        } { dateTime =>
+          val seconds = dateTime.toEpochSecond(ZoneOffset.UTC)
+          epochTime(dateTime, "nanoseconds")(epochUnits(seconds, dateTime.getNano, 1000000000L))
+        }
+    )
+
+  /** Codecs for local times without logical types, for each time logical type. */
+  private lazy val localTimeCodecs: Map[LogicalType, Codec[LocalTime]] =
+    Map(
+      LogicalType.timeMillis ->
+        Codec.int.narrow { millis =>
+          if (millis >= 0 && millis < MillisPerDay) Right(LocalTime.ofNanoOfDay(millis * 1000000L))
+          else Left(new ValueOutOfRange("Int", millis.toLong, 0L, MillisPerDay - 1L))
+        }(time => (time.toNanoOfDay / 1000000L).toInt),
+      LogicalType.timeMicros ->
+        Codec.long.narrow { micros =>
+          if (micros >= 0 && micros < MicrosPerDay) Right(LocalTime.ofNanoOfDay(micros * 1000L))
+          else Left(new ValueOutOfRange("Long", micros, 0L, MicrosPerDay - 1L))
+        }(_.toNanoOfDay / 1000L)
+    )
 
   /** The instant at the time since the epoch in units with the number per second. */
   private def epochInstant(units: Long, unitsPerSecond: Long): Instant =

@@ -542,6 +542,26 @@ object RegressionSpec extends BaseSuite {
     expect.same(Right(AvroValue.Long(32503680000000001L)), encoded)
   }
 
+  pureTest("#917: timestamps should decode using the precision of the writer schema") {
+    final case class Millis(time: Instant)
+    final case class Micros(time: Instant)
+
+    implicit val millisCodec: Codec[Millis] =
+      Codec.record("Example", "") { field =>
+        field("time", _.time).map(Millis(_))
+      }
+
+    implicit val microsCodec: Codec[Micros] =
+      Codec.record("Example", "") { field =>
+        field("time", _.time)(Codec.instantMicros).map(Micros(_))
+      }
+
+    val time = Instant.parse("2026-01-01T00:00:00.123456Z")
+
+    expect.same(Right(Millis(time)), writeRead[Micros, Millis](Micros(time))) &&
+    expect.same(Right(Micros(time.truncatedTo(ChronoUnit.MILLIS))), writeRead[Millis, Micros](Millis(time)))
+  }
+
   /**
     * Writes the value as Avro binary using the writer codec, and reads it using the reader codec, with
     * the writer schema parsed from JSON.
