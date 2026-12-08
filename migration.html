@@ -368,7 +368,7 @@
         
         <h2 id="behaviour-changes" class="section"><a class="anchor-link left" href="#behaviour-changes"><i class="icofont-laika link">&#xef71;</i></a>Behaviour Changes</h2>
         <ul>
-          <li>Logical types are checked at every level, so decoding a field with a logical type, like an <code>Instant</code>, fails if the writer field doesn&#39;t have the same logical type. To decode values written without the logical type, use a codec without one, like <code>Codec[Long].imap(Instant.ofEpochMilli)(_.toEpochMilli)</code>.</li>
+          <li>Logical types are checked at every level, so decoding a field with a logical type, like an <code>Instant</code>, fails if the writer field doesn&#39;t have the same logical type. Timestamps are the exception, and are decoded using the precision of the writer schema, so <code>Codec.instant</code> also decodes <code>timestamp-micros</code> values. To decode values written without the logical type, use a codec without one, like <code>Codec[Long].imap(Instant.ofEpochMilli)(_.toEpochMilli)</code>.</li>
           <li>Unions also match writer types to reader types by promotion, so an <code>int</code> can be read as a union&#39;s <code>long</code>.</li>
           <li>Error messages have changed. Errors have a subclass per case, like <code>AvroException.MissingField</code>.</li>
           <li>To protect against invalid input, decoding and schema parsing have limits, see <a href="codecs.html#untrusted-input">untrusted input</a>.</li>
