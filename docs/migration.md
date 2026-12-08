@@ -60,7 +60,7 @@ The following table shows what has changed from 1.x, and what to use instead in 
 
 ## Behaviour Changes
 
-- Logical types are checked at every level, so decoding a field with a logical type, like an `Instant`, fails if the writer field doesn't have the same logical type. To decode values written without the logical type, use a codec without one, like `Codec[Long].imap(Instant.ofEpochMilli)(_.toEpochMilli)`.
+- Logical types are checked at every level, so decoding a field with a logical type, like an `Instant`, fails if the writer field doesn't have the same logical type. Timestamps are the exception, and are decoded using the precision of the writer schema, so `Codec.instant` also decodes `timestamp-micros` values. To decode values written without the logical type, use a codec without one, like `Codec[Long].imap(Instant.ofEpochMilli)(_.toEpochMilli)`.
 - Unions also match writer types to reader types by promotion, so an `int` can be read as a union's `long`.
 - Error messages have changed. Errors have a subclass per case, like `AvroException.MissingField`.
 - To protect against invalid input, decoding and schema parsing have limits, see [untrusted input](codecs.md#untrusted-input).

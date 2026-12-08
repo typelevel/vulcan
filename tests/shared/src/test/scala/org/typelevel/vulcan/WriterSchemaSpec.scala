@@ -259,6 +259,9 @@ object WriterSchemaSpec extends BaseSuite {
     expectIncompatible[Instant](
       "\"long\"",
       "long with logical type timestamp-millis has no logical type in writer schema"
+    ) and expectIncompatible[Instant](
+      """{"type":"long","logicalType":"timestamp-micros"}""",
+      "long with logical type timestamp-millis has logical type timestamp-micros in writer schema"
     ) and expectIncompatible[Long](
       """{"type":"long","logicalType":"timestamp-millis"}""",
       "long has logical type timestamp-millis in writer schema"

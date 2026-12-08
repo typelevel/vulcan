@@ -254,7 +254,7 @@ Codec[Node[Int]]
 
 Avro timestamps closely correspond to `Instant`s, and local timestamps to `LocalDateTime`s. The default @:api(org.typelevel.vulcan.Codec)s for these types encode milliseconds since the epoch, with the `timestamp-millis` and `local-timestamp-millis` logical types.
 
-For microseconds and nanoseconds, we can use `Codec.instantMicros` and `Codec.instantNanos`, or `Codec.localDateTimeMicros` and `Codec.localDateTimeNanos`. When encoding, values are truncated to the precision of the logical type.
+For microseconds and nanoseconds, we can use `Codec.instantMicros` and `Codec.instantNanos`, or `Codec.localDateTimeMicros` and `Codec.localDateTimeNanos`. When encoding, values are truncated to the precision of the logical type. When decoding, values are decoded using the precision of the writer schema, so for example `Codec.instant` also decodes `timestamp-micros` and `timestamp-nanos` values, without truncating them.
 
 These @:api(org.typelevel.vulcan.Codec)s are not implicitly available, so we pass them explicitly, for example to record fields.
 
@@ -304,7 +304,7 @@ For generic derivation support, refer to the [generic module](derivation.md#unio
 
 Values are decoded using the schema they were written with, called the writer schema, which might be different from the schema of the @:api(org.typelevel.vulcan.Codec). For example, when using a schema registry, the writer schema is looked up in the registry with an identifier written together with the value. @:api(org.typelevel.vulcan.Schema)s can be parsed from JSON using `Schema.parse` or `Schema.fromJson`. Decoders are compiled for a writer schema, so keep one decoder per writer schema, rather than requesting a new decoder for every value.
 
-Decoders follow Avro's [schema resolution](https://avro.apache.org/docs/1.12.0/specification/#schema-resolution) to decode values written with a different schema. For example, record fields are matched by name or alias, fields missing in the writer schema are decoded using their default values, and numbers can be promoted, like `int`s to `double`s. Logical types have to match, so for example, a `long` without the `timestamp-millis` logical type can't be decoded as an `Instant`. In the following example, we decode a `Point` written with `int` coordinates, before the `z` field was added.
+Decoders follow Avro's [schema resolution](https://avro.apache.org/docs/1.12.0/specification/#schema-resolution) to decode values written with a different schema. For example, record fields are matched by name or alias, fields missing in the writer schema are decoded using their default values, and numbers can be promoted, like `int`s to `double`s. Logical types have to match, except for the precision of [timestamps](#timestamps), so for example, a `long` without a timestamp logical type can't be decoded as an `Instant`. In the following example, we decode a `Point` written with `int` coordinates, before the `z` field was added.
 
 ```scala mdoc
 final case class Point(x: Double, y: Double, z: Double)
