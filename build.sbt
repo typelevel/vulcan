@@ -18,6 +18,7 @@ inThisBuild(
     crossScalaVersions := Seq(scala213Version, scala3Version),
     developers := List(tlGitHubDev("vlovgr", "Viktor Rudebeck")),
     githubWorkflowJavaVersions := Seq(JavaSpec.temurin("21")),
+    githubWorkflowOSes := Seq("ubuntu-latest"),
     mergifyLabelPaths := Map.empty,
     mergifyRequiredJobs += "site",
     mergifyStewardConfig ~= (_.map(_.withAuthor("typelevel-steward[bot]"))),
